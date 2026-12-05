@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "../../design/tokens.css";
+
+/* The desktop layout (see DESKTOP_QUERY in src/lib/constants.ts); the phone layout is the default. */
+@custom-variant desktop (@media (min-width: 900px) and (orientation: landscape));
+
+/* Tailwind theme mapped onto tokens. Defaults are cleared so only token values exist as utilities. */
+/* Colours are inline so utilities read var(--text) etc. at each element: data-scheme surfaces and page rooms
+   re-declare the tokens locally, and a :root-resolved --color-* would ignore them. */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-focus: var(--focus);
+  --color-on-accent: var(--text-on-accent);
+  --color-muted-2: var(--muted-2);
+  --color-accent-on-dark: var(--accent-on-dark);
+  --color-nav-bg: var(--nav-bg);
+  --color-nav-text: var(--nav-text);
+  --color-scrim: var(--scrim);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-text-on-intro: var(--text-on-intro);
+  --color-pop-bg: var(--pop-bg);
+  --color-globe-sphere: var(--globe-sphere);
+  --color-globe-land: var(--globe-land);
+  --color-globe-marker: var(--globe-marker);
+  --color-tone-1: var(--tone-1);
+  --color-tone-2: var(--tone-2);
+  --color-tone-3: var(--tone-3);
+  --color-tone-4: var(--tone-4);
+  --color-tone-5: var(--tone-5);
+  --color-btn-fill: var(--btn-fill);
+  --color-media: var(--media);
+  --color-on-media: var(--on-media);
+}
+
+@theme {
+  --breakpoint-*: initial;
+
+  --font-*: initial;
+  --font-sans: var(--font-sans);
+  --font-body: var(--font-body);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --font-apple: var(--font-apple);
+  --font-script: var(--font-script);
+  --font-accent: var(--font-accent);
+
+  --text-*: initial;
+  --text-label: var(--fs-label);
+  --text-small: var(--fs-small);
+  --text-body: var(--fs-body);
+  --text-lead: var(--fs-lead);
+  --text-h3: var(--fs-h3);
+  --text-h2: var(--fs-h2);
+  --text-display: var(--fs-display);
+
+  --leading-*: initial;
+  --leading-tight: var(--lh-tight);
+  --leading-heading: var(--lh-heading);
+  --leading-body: var(--lh-body);
+
+  --tracking-*: initial;
+  --tracking-display: var(--tracking-display);
+  --tracking-label: var(--tracking-label);
+  --tracking-normal: 0;
+
+  --font-weight-*: initial;
+  --font-weight-regular: var(--fw-regular);
+  --font-weight-medium: var(--fw-medium);
+
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+  --spacing-8: var(--space-8);
+  --spacing-9: var(--space-9);
+  --spacing-10: var(--space-10);
+  --spacing-gutter: var(--gutter);
+
+
+  --radius-*: initial;
+  --radius-0: var(--radius-0);
+  --radius-1: var(--radius-1);
+  --radius-2: var(--radius-2);
+  --radius-pill: var(--radius-pill);
+
+  --ease-*: initial;
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+
+  --shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+}
+
+/* next/font loads the faces under generated names; point the font tokens at them. */
+:root {
+  --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  --font-body: var(--font-hedvig), "Hedvig Letters Serif", "Times New Roman", serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-script: var(--font-imperial), "Imperial Script", cursive;
+  --font-accent: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-size: var(--root-size);
+    overscroll-behavior-y: contain;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100svh;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    font-weight: var(--fw-regular);
+  }
+  h1, h2, h3 {
+    line-height: var(--lh-heading);
+    font-weight: var(--fw-medium);
+  }
+  :focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-width);
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* An open project panel locks the page (lib/scroll lockScroll); the gutter stays so nothing shifts sideways. */
+html[data-scroll-lock] {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+/* Scrollers inside the page (the project panel, the places list) keep their overscroll to themselves. */
+[data-scroll-contain] {
+  overscroll-behavior: contain;
+}

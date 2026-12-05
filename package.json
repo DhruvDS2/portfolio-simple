@@ -1,0 +1,39 @@
+{
+  "name": "portfolio-simple",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "scripts": {
+    "media": "node scripts/media-manifest.mjs",
+    "predev": "node scripts/media-manifest.mjs",
+    "dev": "next dev -p 3001",
+    "prebuild": "node scripts/media-manifest.mjs",
+    "build": "next build",
+    "start": "next start",
+    "preview": "pnpm build && next start -p 3000",
+    "typecheck": "node scripts/media-manifest.mjs && tsc --noEmit",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "screens": "node scripts/media-manifest.mjs && playwright test tests/screens.spec.ts",
+    "postinstall": "node scripts/media-manifest.mjs"
+  },
+  "dependencies": {
+    "d3-geo": "3.1.2",
+    "gsap": "3.15.1",
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/d3-geo": "3.1.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/topojson-client": "3.1.5",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,62 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-preloader) + 1);
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+.dot,
+.ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  will-change: transform;
+}
+
+.dot {
+  width: var(--cursor-dot);
+  height: var(--cursor-dot);
+  margin: calc(var(--cursor-dot) / -2) 0 0 calc(var(--cursor-dot) / -2);
+  border-radius: 50%;
+  background: var(--text-on-dark);
+}
+
+.ring {
+  width: var(--cursor-ring);
+  height: var(--cursor-ring);
+  margin: calc(var(--cursor-ring) / -2) 0 0 calc(var(--cursor-ring) / -2);
+}
+
+.disc,
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.disc {
+  border: 1.5px solid var(--text-on-dark);
+  will-change: transform;
+}
+
+.fill {
+  background: var(--text-on-dark);
+  opacity: 0;
+  margin: -1.5px;
+}
+
+.label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-base);
+  opacity: 0;
+}

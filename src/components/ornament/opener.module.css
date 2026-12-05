@@ -1,0 +1,59 @@
+.opener {
+  position: relative;
+  padding: var(--opener-pad-top) var(--gutter) var(--opener-pad-bottom);
+  text-align: center;
+}
+
+.globe {
+  display: none;
+  position: absolute;
+  top: var(--opener-globe-top);
+  pointer-events: none;
+}
+
+.left {
+  left: var(--opener-globe-inset);
+}
+
+.right {
+  right: var(--opener-globe-inset);
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .globe {
+    display: block;
+  }
+}
+
+/* level with the globes' centres: their top, plus half their height */
+.rule {
+  position: absolute;
+  left: var(--opener-rule-inset);
+  right: var(--opener-rule-inset);
+  top: calc(var(--opener-globe-top) + var(--opener-globe-r));
+}
+
+.title {
+  position: relative;
+  font-family: var(--font-script);
+  font-size: var(--fs-opener-title);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-script);
+  color: var(--script-color);
+}
+
+.sub {
+  position: relative;
+  margin-top: var(--opener-sub-gap);
+  font-family: var(--font-sans);
+  font-size: var(--fs-opener-sub);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--opener-sub-color);
+}
+
+.ornament {
+  display: block;
+  margin: var(--opener-orn-gap) auto 0;
+}

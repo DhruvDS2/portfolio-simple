@@ -1,0 +1,126 @@
+/* The dark ticker strip, a band along the top of the footer (SAY HI v3). */
+
+.strip {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  height: var(--ticker-h-mobile);
+  background: var(--ticker-bg);
+  color: var(--ticker-value);
+  font-family: var(--font-mono);
+  font-size: var(--ticker-fs-mobile);
+  line-height: 1;
+  overflow: hidden;
+}
+
+.label {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  padding: 0 var(--space-4);
+  border-right: 1px solid var(--ticker-divider);
+}
+
+.labelText {
+  color: var(--ticker-name);
+  font-weight: 600;
+  letter-spacing: var(--ticker-label-track);
+}
+
+.pulse {
+  width: var(--ticker-dot-size);
+  height: var(--ticker-dot-size);
+  border-radius: var(--radius-pill);
+  background: var(--ticker-dot);
+  animation: pulse var(--ticker-pulse) ease-in-out infinite;
+}
+
+.strip[data-near="false"] .pulse {
+  animation-play-state: paused;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black var(--ticker-fade), black calc(100% - var(--ticker-fade)), transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ticker-sep-gap);
+  min-width: 100vw;
+  margin: 0;
+  padding: 0 var(--ticker-sep-gap) 0 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.item::after {
+  content: "·";
+  margin-left: var(--ticker-sep-gap);
+  color: var(--ticker-sep);
+}
+
+.strip[data-reduced] .item:last-child::after {
+  content: none;
+}
+
+.name {
+  color: var(--ticker-label);
+  font-weight: 600;
+}
+
+.value {
+  color: var(--ticker-value);
+}
+
+.clock {
+  min-width: 11ch;
+}
+
+.up {
+  color: var(--ticker-up);
+}
+
+.strip[data-reduced] .viewport {
+  overflow-x: auto;
+  mask-image: none;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .strip {
+    height: var(--ticker-h);
+    font-size: var(--ticker-fs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

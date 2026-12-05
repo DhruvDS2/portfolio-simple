@@ -1,0 +1,322 @@
+.block {
+  position: relative;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spotify-grid-gap);
+  align-items: start;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .block {
+    grid-template-columns: 1fr var(--spotify-card-w);
+  }
+}
+
+.kicker {
+  font-size: var(--section-kicker);
+}
+
+.h {
+  font-size: var(--spotify-h);
+  line-height: var(--lh-heading);
+}
+
+.sub {
+  margin-top: var(--space-4);
+  max-width: var(--spotify-sub-max);
+  font-size: var(--spotify-sub);
+  color: var(--text-body);
+}
+
+.widget {
+  pointer-events: auto;
+  width: 100%;
+  max-width: var(--spotify-card-w);
+  justify-self: start;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .widget {
+    justify-self: end;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--spotify-card-h);
+  padding: var(--spotify-card-pad);
+  border-radius: var(--spotify-card-radius);
+  background: var(--spotify-card-bg);
+  color: var(--spotify-text);
+  box-shadow: var(--spotify-card-shadow);
+}
+
+.card :where(button) {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card button:focus-visible {
+  outline: var(--focus-width) solid var(--spotify-focus);
+  outline-offset: var(--focus-width);
+}
+
+.nap {
+  margin: auto;
+  max-width: 24ch;
+  text-align: center;
+  font-size: var(--spotify-artist-size);
+  color: var(--spotify-muted);
+}
+
+.hero {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: var(--spotify-head-gap);
+  font-family: var(--font-mono);
+  font-size: var(--spotify-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.live {
+  color: var(--spotify-live);
+}
+
+.last {
+  color: var(--spotify-muted);
+}
+
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--spotify-eq-gap);
+  height: var(--spotify-eq-h);
+}
+
+.eq i {
+  display: block;
+  width: var(--spotify-eq-w);
+  height: 100%;
+  border-radius: 1px;
+  background: var(--spotify-live);
+  transform-origin: bottom;
+  animation: eq var(--spotify-eq-dur-1) ease-in-out infinite alternate;
+}
+
+.eq i:nth-child(2) {
+  animation-duration: var(--spotify-eq-dur-2);
+}
+
+.eq i:nth-child(3) {
+  animation-duration: var(--spotify-eq-dur-3);
+}
+
+@keyframes eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq i {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+}
+
+.now {
+  display: flex;
+  align-items: center;
+  gap: var(--spotify-now-gap);
+}
+
+.art,
+.rowArt {
+  flex: none;
+  overflow: hidden;
+  background: var(--spotify-art-bg);
+}
+
+.art {
+  width: var(--spotify-art);
+  height: var(--spotify-art);
+  border-radius: var(--spotify-art-radius);
+}
+
+.rowArt {
+  width: var(--spotify-row-art);
+  height: var(--spotify-row-art);
+  border-radius: var(--spotify-row-art-radius);
+}
+
+.art img,
+.rowArt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.track,
+.rowTrack,
+.artist,
+.rowArtist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track {
+  font-size: var(--spotify-track-size);
+  font-weight: 600;
+}
+
+.artist {
+  font-size: var(--spotify-artist-size);
+  color: var(--spotify-muted);
+}
+
+.bar {
+  height: var(--spotify-bar-h);
+  margin: var(--spotify-bar-gap) 0;
+  border-radius: var(--spotify-bar-h);
+  overflow: hidden;
+  background: var(--spotify-track-bg);
+  visibility: hidden;
+}
+
+.bar[data-on] {
+  visibility: visible;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--spotify-bar);
+  transform-origin: left;
+  transform: scaleX(var(--from));
+  animation: progress var(--left) linear forwards;
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(var(--from));
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: var(--spotify-tab-gap);
+  margin-bottom: var(--spotify-tabs-gap);
+}
+
+.tab {
+  padding: var(--spotify-tab-pad);
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--spotify-tab-size);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--spotify-muted);
+  transition: background var(--spotify-fade-dur), color var(--spotify-fade-dur);
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--spotify-tab-active-bg);
+  color: var(--spotify-tab-active-text);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  padding: var(--spotify-row-pad);
+  font-size: var(--spotify-artist-size);
+  color: var(--spotify-muted);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--spotify-row-art) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spotify-row-gap);
+  width: 100%;
+  height: var(--spotify-row-h);
+  padding: 0 var(--spotify-row-pad);
+  border: 0;
+  border-radius: var(--spotify-row-radius);
+  background: none;
+  transition: background var(--spotify-fade-dur);
+}
+
+.row:hover {
+  background: var(--spotify-row-hover);
+}
+
+.rowTrack {
+  font-size: var(--spotify-row-track);
+  font-weight: 600;
+}
+
+.rowArtist {
+  font-size: var(--spotify-row-artist);
+  color: var(--spotify-muted);
+}
+
+.when {
+  font-family: var(--font-mono);
+  font-size: var(--spotify-when-size);
+  color: var(--spotify-muted);
+  white-space: nowrap;
+}
+
+.embed {
+  height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  transition: height var(--spotify-embed-dur) var(--spotify-embed-ease), margin-top var(--spotify-embed-dur) var(--spotify-embed-ease);
+}
+
+.embed[data-open] {
+  height: var(--spotify-embed-h);
+  margin-top: var(--spotify-embed-gap);
+}
+
+.embed iframe {
+  display: block;
+  width: 100%;
+  height: var(--spotify-embed-h);
+  border: 0;
+  border-radius: var(--spotify-embed-radius);
+}

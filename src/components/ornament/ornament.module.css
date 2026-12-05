@@ -1,0 +1,19 @@
+/* Line art: 1px strokes, no fills. Strokes are dashed once (dasharray and offset both 1 on pathLength 1) so a section
+   opener's scroll-driven reveal can draw them in by animating the offset to 0; without it they simply show drawn. */
+
+.art {
+  overflow: visible;
+  fill: none;
+  stroke: var(--line-art);
+  stroke-width: var(--line-art-w);
+}
+
+.d {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.rule {
+  height: var(--line-art-w);
+  background: var(--line-art);
+}

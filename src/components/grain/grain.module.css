@@ -1,0 +1,33 @@
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  pointer-events: none;
+  opacity: var(--grain-final-opacity);
+  background-size: var(--grain-tile) var(--grain-tile);
+  background-image: var(--t0);
+  transform: translateZ(0);
+}
+
+.grain[data-ready="run"] {
+  animation: tiles calc(4s / var(--grain-fps)) steps(1) infinite;
+}
+
+.grain[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@keyframes tiles {
+  0% {
+    background-image: var(--t0);
+  }
+  25% {
+    background-image: var(--t1);
+  }
+  50% {
+    background-image: var(--t2);
+  }
+  75% {
+    background-image: var(--t3);
+  }
+}

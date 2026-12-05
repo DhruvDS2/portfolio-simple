@@ -1,0 +1,248 @@
+/* About on mist: the opener, the dithered portrait beside "The short version"; then the love line and "Take a look",
+   which lift and fade out as Projects arrives. The section is the named links' card's offset parent. */
+.section {
+  position: relative;
+}
+
+.read {
+  padding: var(--space-8) var(--container-pad) 0;
+  color: var(--text);
+}
+
+/* Phones: the portrait on top, then the short version. */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--about-stack-gap);
+  margin-top: var(--about-opener-gap);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--about-label-size);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--about-label-track);
+  line-height: var(--about-label-lh);
+  text-transform: uppercase;
+  color: var(--about-label-color);
+}
+
+.lead {
+  margin-top: var(--about-lead-gap);
+  font-family: var(--font-serif);
+  font-size: var(--about-lead-size);
+  font-weight: var(--fw-regular);
+  line-height: var(--about-lead-lh);
+  text-wrap: pretty;
+  color: var(--about-lead-color);
+}
+
+.body {
+  margin-top: var(--about-p2-gap);
+  font-family: var(--font-body);
+  font-size: var(--about-body-size);
+  line-height: var(--about-body-lh);
+  text-wrap: pretty;
+  color: var(--about-body-color);
+}
+
+.lead + .body {
+  margin-top: var(--about-p1-gap);
+}
+
+.link {
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  color: var(--about-link-color);
+  text-decoration: underline 1px var(--about-link-line);
+  text-underline-offset: var(--about-link-offset);
+  transition: color var(--dur-fast) ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--about-link-hover);
+  text-decoration-thickness: 0.125rem;
+}
+
+.card {
+  position: absolute;
+  z-index: 5;
+  width: min(var(--about-card-w), calc(100% - 2 * var(--about-card-margin)));
+  padding: var(--about-card-pad);
+  border-radius: var(--about-card-radius);
+  background: var(--about-card-bg);
+  box-shadow: var(--about-card-shadow);
+  color: var(--text-base);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(var(--about-card-from-y));
+  transition:
+    opacity var(--about-card-dur) var(--about-card-ease),
+    transform var(--about-card-dur) var(--about-card-ease),
+    visibility 0s var(--about-card-dur);
+}
+
+.card[data-open] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    opacity var(--about-card-dur) var(--about-card-ease),
+    transform var(--about-card-dur) var(--about-card-ease);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--about-card-tile);
+  height: var(--about-card-tile);
+  border-radius: var(--about-card-tile-radius);
+  font-family: var(--font-sans);
+  font-size: var(--about-card-tile-size);
+  font-weight: var(--fw-semibold);
+  color: var(--about-card-tile-text);
+  background: var(--about-tile-ink);
+}
+
+.tile[data-tone="accent"] {
+  background: var(--about-tile-accent);
+}
+
+.tile[data-tone="utd"] {
+  background: var(--about-tile-utd);
+}
+
+.cardTitle {
+  display: grid;
+  gap: var(--about-card-title-gap);
+  min-width: 0;
+}
+
+.cardName {
+  font-family: var(--font-sans);
+  font-size: var(--about-card-name);
+  font-weight: var(--fw-semibold);
+  line-height: var(--about-card-name-lh);
+}
+
+.cardSub,
+.cardDomain {
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-label);
+  color: var(--about-card-sub-color);
+}
+
+.cardSub {
+  font-size: var(--about-card-sub);
+}
+
+.cardDesc {
+  margin-top: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--about-card-desc);
+  line-height: var(--about-card-desc-lh);
+  color: var(--about-card-desc-color);
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--about-card-line);
+}
+
+.cardDomain {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--about-card-domain);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pill {
+  flex: none;
+  padding: var(--about-card-pill-pad);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--about-card-pill-size);
+  font-weight: var(--fw-medium);
+  color: var(--about-card-pill-text);
+  background: var(--about-card-pill-bg);
+}
+
+.portrait {
+  position: relative;
+  width: min(var(--about-photo-max), 100%);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--about-photo-radius);
+}
+
+.dither {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage {
+  padding: 0 var(--container-pad);
+  color: var(--text);
+}
+
+.tail {
+  margin-top: var(--about-love-gap);
+  text-align: center;
+}
+
+.love {
+  font-family: var(--font-serif);
+  font-size: var(--fs-love);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  perspective: var(--char-perspective);
+  text-wrap: balance;
+}
+
+.take {
+  margin-top: var(--space-7);
+}
+
+.arrow {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none;
+  }
+}
+
+/* Desktop layout: the portrait beside the short version, vertically centred. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .row {
+    grid-template-columns: var(--about-photo-w) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--about-gap);
+  }
+
+  .portrait {
+    width: 100%;
+  }
+}

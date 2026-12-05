@@ -1,0 +1,211 @@
+/* The dark location pill (static globe icon) and its popover. It sits top left of the hero; once the hero has left
+   the viewport (data-gone) it fades and lifts, and the nav's Dallas chip takes over. */
+
+.root {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  transition:
+    opacity var(--t-base) var(--ease),
+    translate var(--t-base) var(--ease),
+    visibility 0s linear 0s;
+}
+
+.root[data-gone] {
+  opacity: 0;
+  translate: 0 calc(var(--lift) * -1);
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, 0s, var(--t-base);
+}
+
+.button {
+  gap: var(--space-4);
+  padding: var(--loc-pad-y) var(--loc-pad-r) var(--loc-pad-y) var(--loc-pad-l);
+  border-radius: var(--radius-pill);
+}
+
+.button:focus-visible {
+  outline: var(--focus-width) solid var(--accent-on-dark);
+  outline-offset: var(--focus-width);
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--loc-label);
+  line-height: var(--lh-body);
+  letter-spacing: var(--loc-track);
+  text-transform: uppercase;
+}
+
+.place {
+  font-family: var(--font-sans);
+  font-size: var(--loc-text);
+  font-weight: 500;
+  line-height: var(--lh-body);
+}
+
+.orb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--loc-orb);
+  height: var(--loc-orb);
+  border-radius: var(--radius-pill);
+  background: var(--accent-base);
+  color: var(--text-on-accent);
+}
+
+.icon {
+  width: 62%;
+  height: 62%;
+}
+
+.button[aria-expanded="true"] .icon {
+  animation: spin var(--loc-spin) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* The Dallas panel: a wipe from its top-left corner. The open clip reaches past the box so the shadow shows. */
+.panel {
+  position: absolute;
+  top: calc(100% + var(--dallas-gap));
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--dallas-gap);
+  width: calc(100vw - var(--hero-pad-left-mobile) - var(--hero-pad-x-mobile));
+  max-height: var(--dallas-max-h);
+  overflow: hidden;
+  padding: var(--dallas-pad);
+  border-radius: var(--dallas-radius);
+  background: var(--dallas-bg);
+  box-shadow: var(--dallas-shadow);
+  color: var(--text-base);
+  clip-path: inset(0 100% 100% 0 round var(--dallas-radius));
+  visibility: hidden;
+  transition:
+    clip-path var(--dallas-wipe) var(--ease-dallas),
+    visibility 0s linear var(--dallas-wipe);
+}
+
+.panel[data-open] {
+  clip-path: inset(calc(var(--dallas-shadow-room) * -1) round var(--dallas-radius));
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.panelText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.panelKicker,
+.panelNow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.panelKicker {
+  color: var(--muted-base);
+}
+
+.panelTitle {
+  font-family: var(--font-serif);
+  font-size: var(--dallas-fs-title);
+  line-height: 1;
+}
+
+.panelNow {
+  min-height: 1lh;
+}
+
+.panelPath {
+  font-family: var(--font-mono);
+  font-size: var(--dallas-fs-path);
+  line-height: 1.5;
+  color: var(--muted-base);
+}
+
+.panelPath b {
+  color: var(--text-base);
+  font-weight: var(--fw-semibold);
+}
+
+.panelGlobe {
+  justify-self: center;
+  width: var(--dallas-globe);
+  aspect-ratio: 1;
+}
+
+.pop {
+  position: fixed;
+  z-index: var(--z-header);
+  inset: auto 0 0 0;
+  border-radius: var(--pop-radius) var(--pop-radius) 0 0;
+  padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  box-shadow: var(--pop-shadow);
+}
+
+.globe {
+  width: calc(var(--space-10) + var(--space-4)); /* 160px */
+  height: calc(var(--space-10) + var(--space-4));
+  overflow: hidden;
+}
+
+.item {
+  opacity: 0;
+  transform: translateY(var(--space-2));
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .pop {
+    inset: auto;
+    width: var(--pop-width);
+    border-radius: var(--pop-radius);
+    padding-bottom: var(--space-4);
+  }
+
+  .globe {
+    width: calc(var(--space-10) - var(--space-1)); /* 140px */
+    height: calc(var(--space-10) - var(--space-1));
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 1fr) var(--dallas-globe);
+    align-items: center;
+    width: var(--dallas-w);
+    max-height: min(var(--dallas-max-h), var(--dallas-room, var(--dallas-max-h)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .panel {
+    transition: none;
+  }
+
+  .button[aria-expanded="true"] .icon {
+    animation: none;
+  }
+
+  .item {
+    transform: none;
+  }
+}

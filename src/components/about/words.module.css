@@ -1,0 +1,9 @@
+/* The accent face (Cormorant Garamond italic 500); line-height 0 keeps the larger size from growing the line. */
+.key {
+  font-family: var(--font-accent);
+  font-size: var(--accent-em);
+  font-style: italic;
+  font-weight: var(--fw-medium);
+  line-height: 0;
+  color: var(--accent);
+}

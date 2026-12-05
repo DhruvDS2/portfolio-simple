@@ -1,0 +1,941 @@
+/* portfolio-simple design tokens. Every color, size, duration and easing in the app comes from here. */
+
+/* colour: PALETTE (Dhruv, 2026-11-25): mist-sage grounds and one sea-blue accent (Projects moved onto mist 2026-11-26).
+   The brief's names are the source; the older semantic names below are aliases so existing components re-colour unchanged.
+   Contrast notes are WCAG 2.x ratios. */
+:root {
+  /* STONE COLORS: the warm stone ramp for Experience and Life */
+  --stone-50: #fbf6ed;
+  --stone-100: #efebe2;
+  --stone-200: #dad6cd;
+  --stone-800: #3d3a33;
+  --stone-900: #27241d;
+  --sand: #c9b98f;
+
+  /* EXPERIENCE (Kaleida rows): five rows on --stone-900, the open one a --stone-800 panel (experience/exp.module.css) */
+  --exp-rule: rgba(251, 246, 237, 0.14);    /* the 1px rule over each row */
+  --exp-mark: 0.35;                         /* the "+" at both ends of each rule */
+  --exp-dim: 0.6;                           /* dates, and the section's muted text */
+  --exp-name: 2.9rem;
+  --exp-name-sm: 2rem;
+  --exp-dates: 0.8125rem;                   /* phone sizes here; the desktop ones (the Koyal mock, scaled to the 2.9rem name) below */
+  --exp-row-pad: 1.1rem;
+  --exp-head-inset: 1rem;                   /* the open row's head steps in, with its index and × */
+  --exp-index: 0.75rem;
+  --exp-panel-radius: 0.9rem;
+  --exp-panel-min-h: 13rem;
+  --exp-panel-pad: 1.4rem;
+  --exp-frame: 0.9rem;                      /* the photo card's inset from the panel edges */
+  --exp-frame-radius: 0.65rem;
+  --exp-role: 1.35rem;
+  --exp-role-track: -0.02em;
+  --exp-org: 0.75rem;                       /* the org line and the stat's label */
+  --exp-track: 0.2em;
+  --exp-org-dim: 0.65;
+  --exp-desc: 1.15rem;
+  --exp-desc-dim: 0.85;
+  --exp-stat: 2.8rem;
+  --exp-stat-track: -0.03em;
+  --exp-open: 0.55s;
+  --exp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --exp-zoom: 0.8s;                         /* the open row's image settles 1.04 → 1 */
+  --exp-zoom-from: 1.04;
+  --exp-intent: 120ms;                      /* hover holds this long before a row opens */
+
+  /* section grounds */
+  --bg-intro: #dce6e4; /* mist (its text is --text-on-intro) */
+  --bg-about: #dce6e4; /* mist */
+  --bg-projects: #dce6e4; /* mist (PROJECTS DECK run) */
+  --bg-experience: var(--stone-900); /* STONE COLORS: stone, with --stone-50 text and a --sand accent (experience/exp.module.css) */
+  --bg-life: var(--stone-100); /* STONE COLORS: stone; its text stays ink and its accent sea blue */
+  --bg-hi: #dce6e4; /* mist */
+
+  /* text: --text #122022 is 13.1:1 on mist, 15.7:1 on off-white, 14.3:1 on mint; --muted #586867 is 4.59 / 5.48 / 5.0:1
+     (AA, small text OK; the brief's #5b6b6a was 4.39:1 on mist); --accent #2b6c8a is 4.56 / 5.45 / 4.97:1 */
+  --text-base: #122022;
+  --text-body-base: #33474a; /* FINAL v2 body copy: 7.70:1 on mist */
+  --muted-base: #586867; /* body muted and text labels: 4.59:1 on mist (the brief's #5b6b6a was 4.39:1) */
+  --muted-2: #6e7f7d; /* the brief's label gray: 3.29:1 on mist, below AA for small text, so lines, dots, ticks and other non-text only */
+  --text-on-dark: #ffffff; /* 5.81:1 on --accent-base */
+  --muted-on-dark: rgba(255, 255, 255, 0.85); /* 4.71:1 on --accent-base */
+
+  /* accent: sea blue on the light grounds; a pale sea blue on Projects */
+  --accent-base: #2b6c8a;
+  --accent-on-dark: #cdeaf4;      /* 4.61:1 on --accent-base */
+  --section-line: rgba(18, 32, 34, 0.1); /* 1px top line between mist sections */
+  --text-on-accent: #ffffff;      /* 5.81:1 on --accent (accent-filled pills, button hover label) */
+
+  /* nav, scrim, borders */
+  --nav-bg: #122022;
+  --nav-text: #f6f8f7; /* 15.7:1 on --nav-bg */
+  --scrim: rgba(18, 32, 34, 0.25);
+  --border: rgba(18, 32, 34, 0.14);        /* 1px separators on the light grounds */
+  --border-light: rgba(255, 255, 255, 0.2); /* the same on Projects */
+  --text-inverse: #f6f8f7;                 /* label on a --text-filled pill (MagneticButton solid); #122022 on Projects */
+  --btn-fill: var(--accent);               /* MagneticButton hover fill; #122022 on Projects */
+  --text-on-intro: var(--text-base);
+  --muted-on-intro: var(--muted-base);     /* 4.59:1 on --bg-intro */
+  /* photo placeholders (until the real files land) and their mono alt caption */
+  --media: #c6d3d0;                        /* placeholder fills */
+  --on-media: #4a5958;                     /* 4.76:1 on --media (--muted is 3.8:1 there) */
+  /* Located-in-Dallas popover + globe (white panel; Dallas marker is --accent) */
+  --pop-bg: #f6f8f7;
+  --pop-radius: 0.875rem;
+  --pop-shadow: 0 1.125rem 2.5rem -0.75rem rgba(18, 32, 34, 0.35);
+  --pop-width: 19.375rem;
+  --globe-sphere: #eef3f1;
+  --globe-land: #c6d3d0;
+  --globe-marker: #122022;
+  --globe-graticule: rgba(18, 32, 34, 0.06);
+
+  /* project deck card tones, darkest first (white text: 16.2 / 12.9 / 10.0 / 7.6 / 5.8:1) */
+  --tone-1: #122022;
+  --tone-2: #16303a;
+  --tone-3: #1a4252;
+  --tone-4: #20546a;
+  --tone-5: #2b6c8a;
+
+  /* semantic aliases used across components */
+  --bg: var(--bg-intro);
+  --section-bg: var(--bg-intro);
+  --bg-raised: #f6f8f7;                     /* raised controls on the light card tones (panel close, ringed by --border) */
+  --line: var(--border);
+  --line-strong: rgba(18, 32, 34, 0.3);
+  --text: var(--text-base);
+  --text-body: var(--text-body-base);
+  --muted: var(--muted-base);
+  --text-muted: var(--muted-base);
+  --text-faint: var(--muted-2);
+  --accent: var(--accent-base);
+  --focus: #122022;
+  --selection: rgba(43, 108, 138, 0.25);
+
+  /* legacy room tokens (pre-FINAL-LAYOUT routes and case studies) mapped onto the new palette */
+  --page-bg-intro: var(--bg-intro);
+  --page-bg-about: var(--bg-about);
+  --page-bg-projects: var(--bg-about);   /* case-study ground stays light until lane C decides */
+  --page-bg-experience: var(--bg-experience);
+  --page-bg-life: var(--bg-life);
+  --page-bg-sayhi: var(--bg-hi);
+}
+
+/* section scopes on the single scroll: each <section data-section="…"> declares its ground (read by the page
+   background scrub) and, for Projects, the dark text scheme. FIXES: each section after the intro rises in a shell SectionPanel (22px top corners) whose ground blends in from the colour above. */
+[data-section="intro"] { --section-bg: var(--bg-intro); --text: var(--text-on-intro); --muted: var(--muted-on-intro); --text-muted: var(--muted-on-intro); }
+[data-section="about"] { --section-bg: var(--bg-about); }
+[data-section="projects"] { --section-bg: var(--bg-projects); }
+[data-section="experience"] { --section-bg: var(--bg-experience); }
+[data-section="life"] { --section-bg: var(--bg-life); }
+[data-section="hi"] { --section-bg: var(--bg-hi); }
+/* mist → mist panels run straight into each other, so they get no curve, only a hairline (Experience follows the Projects card, so it is flat too) */
+[data-panel="about"], [data-panel="experience"], [data-panel="life"], [data-panel="hi"] { --edge-top-radius: 0; border-top: 1px solid var(--section-line); }
+/* the Experience panel while it is the Projects deck's sheet */
+[data-panel][data-sheet="on"] { border-top: 0; box-shadow: var(--sheet-shadow); }
+/* the dark surfaces (menu panel, footer): white text, white buttons with --text-base labels and a --text-base hover fill */
+[data-scheme="dark"] {
+  --section-bg: var(--bg-projects);
+  --text-inverse: var(--text-base);
+  --btn-fill: var(--text-base);
+  --bg-raised: #337596; /* 5.09:1 under --text-on-dark */
+  --line: var(--border-light);
+  --line-strong: rgba(255, 255, 255, 0.3);
+  --text: var(--text-on-dark);
+  --text-body: var(--text-on-dark);
+  --muted: var(--muted-on-dark);
+  --text-muted: var(--muted-on-dark);
+  --text-faint: var(--muted-on-dark);
+  --accent: var(--accent-on-dark);
+  --focus: var(--accent-on-dark);
+  --selection: rgba(205, 234, 244, 0.3);
+}
+
+:root {
+  /* type families */
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+  --font-body: "Hedvig Letters Serif", "Times New Roman", serif; /* running text; buttons and pills stay --font-sans */
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif; /* project cards + panel */
+  --tracking-apple-title: -0.022em; /* SF titles, weight 600 */
+  --fw-semibold: 600;
+
+  /* type scale (fluid) */
+  --fs-label: 0.6875rem;                         /* 11px mono labels */
+  --fs-small: 0.8125rem;                         /* 13px */
+  --fs-body: 1rem;                               /* 16px */
+  --fs-lead: clamp(1.125rem, 0.9rem + 0.6vw, 1.375rem);
+  --fs-h3: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+  --fs-h2: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+  --fs-display: clamp(4rem, 1.5rem + 11vw, 13rem);
+
+  --lh-tight: 0.9;
+  --lh-heading: 1.05;
+  --lh-body: 1.55;
+
+  --tracking-display: -0.02em; /* FINAL-LAYOUT-V2 #3: Geist display text at -0.02em */
+  --tracking-label: 0.08em;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+
+  /* space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 9rem;
+
+  --gutter: clamp(1rem, 2.5vw, 2rem);
+
+  /* radius: almost square */
+  --radius-0: 0;
+  --radius-1: 0.125rem;
+  --radius-2: 0.375rem;
+  --radius-pill: 999px;
+
+  /* motion (FINAL-LAYOUT-V2 #3): ONE easing and four durations; scroll-scrubbed values use a lerp (--lerp) instead.
+     Older names below are aliases so existing components follow. No bounce except the Menu pill's entrance (--ease-pop). */
+  --ease: cubic-bezier(0.7, 0, 0.3, 1);
+  --t-fast: 300ms;
+  --t-base: 500ms;
+  --t-smooth: 700ms;
+  --t-slow: 900ms;
+  --ease-pop: cubic-bezier(0.34, 1.5, 0.64, 1);  /* Menu pill entrance only */
+  --t-pop: 400ms;
+  --t-fill: 450ms;                                 /* magnetic button fill + label colour swap */
+  --magnet: 0.35;                                  /* magnetic pull toward the pointer */
+  --magnet-label: 0.15;                            /* the label's extra pull */
+  --ease-out: cubic-bezier(0.7, 0, 0.3, 1);        /* alias of --ease */
+  --ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);     /* alias of --ease */
+
+  --dur-fast: 300ms;  /* = --t-fast: hovers */
+  --dur-base: 500ms;  /* = --t-base */
+  --dur-reveal: 900ms;  /* = --t-slow: headline line reveals */
+  --dur-panel: 900ms;   /* page wipe */
+  --dur-hero: 1100ms;   /* portrait FLIP */
+  --dur-fade: 700ms;  /* = --t-smooth: body fade-ups, fades kept under reduced motion */
+  --dur-expand: 700ms;  /* = --t-smooth: grid card → case study, and the reverse */
+  --dur-scroll: 1300ms; /* nav link smooth-scroll (quintic in-out via Lenis) */
+  --dur-arc: 750ms;     /* each Journey arc on the map */
+
+  --reveal-shift: 1.25rem;  /* body text fades up this far */
+  --lerp: 0.1;          /* input-following values (cursor, drag, scroll-linked rotation, map hover): 0.08–0.12 */
+
+  /* nav (FINAL-LAYOUT #3) */
+  --nav-lerp: 0.085;
+  --stagger-nav: 70ms;
+  --nav-slide: 1.125rem;
+
+  --stagger: 60ms;  /* headline lines */
+  --stagger-words: 35ms;  /* About belief words */
+  /* FIXES About: one compact screen, a pinned slow read of the belief line, rows under it */
+  /* FIXES sections: soft curved top edge where a section starts */
+  --edge-top-radius: 1.375rem;
+  /* POLISH Experience dial: synced to scroll with a gentle magnetic pull; the info column fades up on a swap */
+  /* TOP NAV + LOCATION PILL (2026-11-25) */
+  --topnav-bg: rgba(246, 248, 247, 0.92);
+  --topnav-blur: 0.75rem;
+  --topnav-solid: rgba(246, 248, 247, 0.92); /* the blur's stand-in while the page scrolls fast */
+  --topnav-fast: 1500;             /* px/s: above this scroll velocity the nav drops its blur */
+  --topnav-shadow: 0 0.375rem 1.5rem -0.625rem rgba(18, 32, 34, 0.25);
+  --topnav-top: 1rem;
+  --topnav-logo: 1.875rem;             /* "Dhruv" in the script face */
+  --topnav-track: 0.1em;           /* mono caps links, weight 600 */
+  --loc-text: 1.0625rem;                /* "Dallas, Texas" (HERO TICKER run: pill 1.3x) */
+  --loc-label: 0.65625rem;
+  --loc-track: 0.12em;
+  --loc-pad-y: 0.625rem;
+  --loc-pad-r: 0.625rem;
+  --loc-pad-l: 1.125rem;
+  /* HERO TICKER run */
+  --ticker-h: 2.5rem;
+  --ticker-h-mobile: 2.25rem;
+  --ticker-fs: 0.75rem;
+  --ticker-fs-mobile: 0.6875rem;
+  --ticker-bg: #122022;
+  --ticker-name: #F6F8F7;
+  --ticker-label: var(--accent-light);  /* TICKER v2: item labels in #8fc3d6 */
+  --ticker-value: #dce6e4;              /* mist */
+  --ticker-up: #5fc28f;
+  --ticker-sep: rgba(220, 230, 228, 0.4); /* the " · " between items, mist at 40% */
+  --ticker-sep-gap: 0.75rem;
+  --ticker-dot: #8FC3D6;
+  --ticker-divider: rgba(255, 255, 255, 0.08);
+  --ticker-fade: 2.5rem;
+  --ticker-speed: 40;              /* px per second */
+  --ticker-lerp: 0.08;
+  --ticker-pulse: 1800ms;
+  --ticker-dot-size: 0.4375rem;
+  --ticker-label-track: 0.08em;
+  --section-pad: clamp(5em, 21vh, 12em);
+  --container-pad: clamp(2.5em, 8vw, 8em);
+
+  /* motion extras: values taken verbatim from DESIGN.md so components never hard-code them (added Phase 0) */
+  --stagger-letter: 40ms;  /* preloader letters */
+  --stagger-grid: 50ms;    /* intro thumbnail grid */
+  --dur-hold: 250ms;       /* preloader hold before wipe */
+  --dur-preloader-min: 3500ms; /* the preloader count 0 → 100 (expo.inOut); the wipe starts after it */
+  --dur-scramble: 900ms;   /* name scramble settle */
+  --scramble-tick: 40ms;   /* glyph swap interval */
+  --dur-globe: 500ms;      /* globe rotate to place (FEEDBACK-2: snappier) */
+  --dur-copied: 1500ms;    /* the footer's "Email copied" toast hold */
+
+  /* return home gesture (FEEDBACK-3 #3) */
+  --return-window: 700ms;   /* upward intent must build up within this */
+  --return-distance: 140px; /* upward intent that triggers it */
+
+  /* about globe (FEEDBACK-2) */
+
+  /* layers */
+  --z-content: 1;
+  --z-header: 50;
+  --z-transition: 90;
+  --z-preloader: 100;
+
+  /* misc */
+  --focus-width: 0.125rem;       /* focus ring width and offset */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --magnet: 0;
+    --magnet-label: 0;
+    --reveal-shift: 0px;
+    --dur-reveal: 1ms;
+    --dur-panel: 1ms;
+    --dur-expand: 1ms;
+    --dur-scroll: 1ms;
+    --dur-arc: 1ms;
+    --dur-hero: 1ms;
+    --stagger: 0ms;
+    --stagger-letter: 0ms;
+    --stagger-grid: 0ms;
+    --dur-hold: 1ms;
+    --dur-scramble: 1ms;
+    --dur-globe: 1ms;
+  }
+}
+
+::selection { background: var(--selection); color: var(--text); }
+
+:root:has([data-page]) { --bg: var(--page-bg-intro); }
+:root:has([data-page="about"]) { --bg: var(--page-bg-about); }
+:root:has([data-page="projects"]) { --bg: var(--page-bg-projects); }
+:root:has([data-page="experience"]) { --bg: var(--page-bg-experience); }
+:root:has([data-page="life"]) { --bg: var(--page-bg-life); }
+:root:has([data-page="sayhi"]) { --bg: var(--page-bg-sayhi); }
+
+/* legacy "accent" scheme (the old orange Say Hi surfaces): now the Say hi gray with the normal text */
+[data-scheme="accent"] { --bg: var(--bg-hi); }
+
+/* FINAL-RUN (2026-11-26): values from docs/FINAL-RUN.md. Lanes read these; a lane that needs another value appends it
+   in its own block below (orchestrator merges), never edits another lane's. */
+:root {
+  --surface: #f6f8f7;
+  --accent-light: #8fc3d6;
+
+  /* scroll engine (lane A) */
+  --smooth: 1.1;              /* ScrollSmoother smooth (s) */
+  --char-x: 7.5rem;            /* love line letters: random x ±, y +, z −min…−max, rotateX ± */
+  --char-y: 1.875rem;
+  --char-z-min: 15.625rem;
+  --char-z-max: 28.125rem;
+  --char-rot: 60deg;
+
+  /* chrome (lane C) */
+  --cursor-dot: 0.375rem;
+  --cursor-ring: 2.125rem;
+  --cursor-hover: 4.5rem;
+  --cursor-lerp: 0.2;
+  --grain-tile: 160px;
+  --grain-fps: 11;
+  --grain-final-opacity: 0.09;
+  --loc-orb: 2.5rem;
+}
+
+/* PROJECTS DECK run (lane A): the stacked deck on mist and the Experience sheet that slides over it. */
+:root {
+  --deck-step: 0.8;           /* scroll per step, in viewports (N cards + the GitHub hold + the sheet) */
+  --deck-edge-gap: 1rem;      /* the deck's top edge sits this far under the heading's (scaled) bottom… */
+  --deck-front-y: 2.25rem;       /* …and the front card this far under the edge */
+  --deck-stack-y: 0.75rem;       /* each card further back sits this much higher… */
+  --deck-stack-scale: 0.035;  /* …this much smaller… */
+  --deck-stack-dim: 0.13;     /* …and under this much more black shade, for up to --deck-stack-max cards */
+  --deck-shade: #000;         /* every deck dim is this shade's opacity (never a filter) */
+  --deck-stack-max: 3;
+  --deck-gutter: 1.75rem;
+  --deck-radius: 1.25rem;
+  --deck-pad: 1.5rem;
+  --deck-card-h: 32rem;           /* desktop; phones use --deck-card-h-phone of the measured viewport */
+  --deck-card-h-phone: 0.7;
+  --deck-preview-w: 48%;
+  --deck-preview-radius: 0.75rem;
+  --deck-preview-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  --deck-name: 2.5rem;
+  --deck-name-phone: 2.125rem;
+  --deck-name-tracking: -0.03em;
+  --deck-fs-meta: 0.625rem;       /* the kicker (else "01 / 05"), the stack line and the stat labels */
+  --deck-fs-sub: 0.9375rem;
+  --deck-row-gap: 0.75rem;        /* phone: window / text / foot; desktop: text / foot */
+  --deck-name-gap: 0.75rem;       /* the kicker line to the name */
+  --deck-fs-hook: 1.0625rem;      /* the one-liner under the name */
+  --deck-fs-hook-phone: 0.9375rem;
+  --deck-lh-hook: 1.35;
+  --deck-hook: rgba(255, 255, 255, 0.92);
+  --deck-stats-gap: 1rem;         /* the description to the stat row */
+  --deck-stat-fs: 1.75rem;
+  --deck-stat-fs-phone: 1.125rem;
+  --deck-stat-pad-y: 0.625rem;
+  --deck-stat-pad-x: 1rem;
+  --deck-stat-line: rgba(255, 255, 255, 0.16);
+  --deck-stat-label: rgba(255, 255, 255, 0.55);
+
+  /* PROJECT DEMOS: the demo window on each card (visuals/DemoWindow.tsx) */
+  --demo-radius: 0.9rem;
+  --demo-bar-h: 1.4rem;
+  --demo-bar-pad: 0.625rem;
+  --demo-dot: 0.4375rem;
+  --demo-dot-gap: 0.3125rem;
+  --demo-fs-label: 0.5625rem;
+  --demo-lift: 0.25rem;
+  --dur-demo-lift: 0.35s;
+  --ease-demo-lift: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --demo-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.28);
+  --demo-bar-bg: #eef3f2;
+  --demo-bar-ink: #586867;
+  --demo-dot-bg: rgba(18, 32, 34, 0.2);
+  --demo-line: rgba(18, 32, 34, 0.1);
+  --demo-body-bg: #f7faf9;              /* the body until the visual's still frame paints */
+  --demo-bar-bg-dark: #121a1d;          /* shadow-diff, the one dark window */
+  --demo-bar-ink-dark: rgba(255, 255, 255, 0.6);
+  --demo-dot-bg-dark: rgba(255, 255, 255, 0.22);
+  --demo-line-dark: rgba(255, 255, 255, 0.08);
+  --demo-body-bg-dark: #0b1113;
+  /* PROJECT TILES: the body of each card's demo window (visuals/Tile.tsx); a tile's own colour is content (site.ts) */
+  --tile-pad: 1rem;
+  /* the corners scale with the tile (cqw of its body), with rem floors for phones and caps for the open view */
+  --tile-fs-name: clamp(1.15rem, 4.4cqw, 2.4rem);
+  --tile-fw-name: 500;
+  --tile-fs-tagline: clamp(0.75rem, 2.4cqw, 1.3rem);
+  --tile-tagline-opacity: 0.75;
+  --tile-fs-caption: clamp(0.8rem, 2.7cqw, 1.45rem);
+  --tile-fs-detail: clamp(0.65rem, 1.9cqw, 1.05rem);
+  --tile-fs-building: clamp(0.9rem, 3.4cqw, 1.8rem); /* "● Currently building", bigger than a tagline */
+  --deck-building-fs: 1.125rem;               /* the "● CURRENTLY BUILDING" badge under a building project's card title */
+  --deck-building-fs-sm: 0.8125rem;         /* phones: it takes the subtitle's slot, so the card's window keeps its size */
+  --tile-fs-dim: 0.5rem;
+  --tile-dim-inset: 0.375rem;
+  --tile-dim-tick: 0.375rem;
+  --tile-fade: 0.35s;                   /* tile ↔ recording crossfade, and each illustration step */
+  --tile-stagger: 0.18s;
+  --tile-twinkle: 2.4s;
+  --tile-default: #a9cfdc;              /* a project without a tile of its own: text only */
+  --tile-ink-on-dark: #f4f8f7;
+  --tile-ink-on-light: #122022;
+  --tile-paper: #ffffff;
+  --tile-pink: #ff8fc8;                 /* on dark tiles (Assay's own pink) */
+  --tile-pink-deep: #d42f74;            /* on light tiles, where #ff8fc8 washes out */
+  --tile-code-ink: #cfe3dc;
+  --tile-code-ok: #5fc28f;
+  --tile-live: #5fc28f;                 /* the pulsing dot of a "building" project's tile */
+  --tile-dim: var(--accent-light);      /* the blueprint dimension lines, #8fc3d6 */
+  --deck-fs-desc: 0.875rem;
+  --deck-fs-foot: 0.8125rem;
+  --deck-lh-desc: 1.45;
+  --deck-desc-w: 34rem;
+  --deck-meta: rgba(255, 255, 255, 0.5);
+  --deck-sub: rgba(255, 255, 255, 0.55);
+  --deck-desc: rgba(255, 255, 255, 0.82);
+  --deck-foot: rgba(255, 255, 255, 0.6);
+  --deck-line: rgba(255, 255, 255, 0.12);
+  --deck-head-top: 4rem;
+  --deck-head-scale: 0.8;     /* the heading as card 1 lands (origin top left) */
+  --deck-head-rise: 3.75rem;     /* the heading rises this far into place over the screen before the pin */
+  --deck-dot-top: calc(var(--deck-script) * var(--deck-script-lh) / 2); /* the dots sit level with the script's middle */
+  --deck-dot-w: 1.125rem;
+  --deck-dot-w-active: 1.875rem;
+  --deck-dot-h: 0.125rem;
+  --deck-dot: #b9c6c4;
+  --deck-dot-active: #122022;
+  --deck-snap-delay: 250ms;   /* deck + Experience dial snap: wait after the scroll settles, then glide (sine.inOut) */
+  --deck-snap-min: 400ms;
+  --deck-snap-max: 900ms;
+  --gh-size: 1.375rem;            /* the "More on GitHub" pill: Instrument Serif 22px on --text-base */
+  --gh-pad: 1rem 1.875rem;
+  --gh-nudge: 0.1875rem;
+  --gh-bottom: 3rem;
+  --sheet-radius: 1.75rem;
+  --sheet-shadow: 0 -1.25rem 2.5rem -1.25rem rgba(18, 32, 34, 0.35);
+  --sheet-scale: 0.94;        /* the deck under the sheet */
+  --sheet-lift: 1.875rem;
+  --sheet-dim: 0.35;          /* the deck's black shade under the sheet */
+}
+
+/* lane A (FINAL-RUN engine): About's love-line depth, the "Take a look" arrow bob. */
+:root {
+  --char-perspective: 37.5rem;
+  --bob-y: 0.3125rem;
+  --bob-dur: 900ms;
+  /* FINAL v2 type sizes */
+  --fs-love: clamp(3rem, 5.4vw, 5.25rem);
+}
+
+/* EVERYTHING v2 · lane A: Projects deck, open overlay, Experience sheet (new tokens go here) */
+:root {
+  /* the open project: a layer in the card's tone clipped from the card's rect to the screen, over the scaled, shaded deck */
+  --overlay-open: 650ms;
+  --overlay-close: 560ms;
+  --overlay-ease: cubic-bezier(0.7, 0, 0.2, 1);
+  --overlay-fade-out: 180ms;  /* the content leaves before the clip closes */
+  --overlay-item: 500ms;      /* each content group fades up… */
+  --overlay-item-from: 300ms; /* …starting here… */
+  --overlay-item-gap: 70ms;   /* …this far apart */
+  --overlay-item-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --overlay-media-from: 0.96;
+  --overlay-deck-scale: 0.96;
+  --overlay-deck-dim: 0.4;
+  --overlay-w: 55rem;
+  --overlay-pad: clamp(1.5rem, 6vw, 4.5rem);
+  --overlay-title: clamp(2.5rem, 6vw, 4.5rem);
+  --overlay-fs-sub: 1.25rem;
+  --overlay-fs-body: 1.0625rem;
+  --overlay-close-size: 2.75rem;
+}
+
+/* EVERYTHING v2 · lane B: About + handoff + preloader (new tokens go here) */
+:root {
+  --about-photo-w: clamp(18.75rem, 25vw, 22.5rem); /* the dithered portrait beside the short version, 4:5 */
+  --about-photo-max: 26.25rem;     /* phones: the photo on top, full width up to this */
+  --about-photo-radius: 1.125rem;
+  --about-dither-dark: #122022; /* the portrait's 4x4 Bayer dither: the two inks, block size in px, hover lerp */
+  --about-dither-light: #dce6e4;
+  --about-dither-block: 3;
+  --about-dither-lerp: 0.08;
+  --about-handoff-lift: 5.625rem;   /* About's last screen lifts this much and fades out into Projects */
+}
+
+/* EVERYTHING v2 · lane C: hero ticker + location pill (new tokens go here) */
+:root {
+  --lift: 0.875rem;                                         /* the Dallas pill rises this far as it fades */
+  --chip-dur: 600ms;                                    /* the nav's Dallas chip expanding */
+  --chip-ease: var(--overlay-item-ease);
+  --chip-w: 10.625rem;
+  --chip-w-mobile: 6rem;
+}
+
+/* EVERYTHING v2 · lane D: Life (new tokens go here) */
+:root {
+  --life-h3: calc(2.375rem * 1.15);                     /* row headings, Instrument Serif; TITLES: × 1.15 on phones, × 1.35 on desktop */
+  --section-kicker: calc(var(--fs-label) * 1.15);       /* the kicker over a section title (01 · LIFE); × 1.3 on desktop */
+  --life-caption: 0.625rem;                             /* photo captions, mono 10px */
+  --life-caption-color: #ffffff;
+  --life-caption-shadow: 0 1px 0.5rem rgba(0, 0, 0, 0.45);
+  --life-radius: 1rem;                                  /* photo tiles */
+  --life-gap: var(--space-4);                           /* between tiles */
+  --life-block-gap: var(--space-9);                     /* between the opener and the rows */
+}
+
+/* EDITORIAL run · lane A: script face, line art, section openers, hero (shared by every lane) */
+:root {
+  --script-color: var(--accent-base);       /* script text */
+  --lh-script: 0.82;
+
+  /* line art: 1px strokes, no fills; globes, the ornament and crosses all draw in once over --dur-draw */
+  --line-art: rgba(43, 108, 138, 0.42);
+  --line-art-w: 1px;
+  --dur-draw: 2400ms;
+
+  /* paper palette, unused for now (the site stays mist) */
+
+  /* section opener (About, Projects, Experience, Life) */
+  --fs-opener-title: clamp(6.875rem, 12vw, 10.625rem);
+  --fs-opener-sub: 0.8125rem;
+  --opener-sub-color: var(--text-body-base);
+  --opener-pad-top: 4rem;
+  --opener-pad-bottom: 1.75rem;
+  --opener-sub-gap: 2.875rem;
+  --opener-orn-gap: 2.125rem;
+  --opener-globe-inset: 4%;                  /* the left globe's left edge and the right globe's right edge sit this far in from the screen edges */
+  --opener-globe-top: 3.125rem;
+  --opener-globe-r: 7.375rem;                   /* half a globe's height; the hairline runs through their centres */
+  --opener-rule-inset: 4%;
+
+  /* hero: a 50/50 grid, the details left, the full-bleed portrait right */
+  --fs-hero-name: clamp(5.5rem, 8vw, 8.75rem);
+  --fs-hero-name-mobile: 4rem;
+  --fs-hero-meta: 0.6875rem;                 /* 11px mono, mobile */
+  --fs-hero-line: 1.375rem;                  /* 22px, mobile */
+  --fs-hero-detail-label: 0.6875rem;         /* 11px mono, mobile */
+  --fs-hero-detail-value: 1.0625rem;         /* 17px, mobile */
+  --fs-hero-meta-desktop: 0.8125rem;         /* 13px mono */
+  --fs-hero-line-desktop: clamp(1.625rem, 2.2vw, 2rem);
+  --fs-hero-detail-label-desktop: 0.62rem;
+  --fs-hero-detail-value-desktop: 0.95rem;
+  --tracking-hero-mono: 0.12em;
+  --lh-hero-name: 0.88;
+  --lh-hero-line: 1.2;
+  --hero-pad-top: 6.875rem;                     /* clears the nav and the pill */
+  --hero-pad-bottom: 4.5rem;
+  --hero-pad-x-mobile: 1.5rem;
+  --hero-pad-left-mobile: 20px;
+  --hero-pad-bottom-mobile: 2.5rem;
+  --hero-name-gap: 0.75rem;
+  --hero-line-gap: 1.375rem;
+  --hero-line-max: 32.5rem;
+  --hero-details-gap: 2rem;
+  --hero-detail-pad: 0.75rem;
+  --hero-detail-pad-bottom: 0.875rem;
+  --hero-detail-col-gap: 2rem;
+  --hero-detail-row-gap: 0;
+  --hero-detail-line: rgba(18, 32, 34, 0.14);
+  --hero-detail-label: #586867;
+  --hero-strip-pad: 0.9rem 1.1rem 1rem;
+  --hero-photo-radius: 0.9rem;
+  --hero-photo-aspect: 0.8;                  /* 4:5, mobile */
+  --hero-photo-pos: center 20%;
+  --hero-photo-tint: linear-gradient(to bottom, rgba(220, 230, 228, 0.18), transparent 40%);
+  --hero-photo-tint-blend: multiply;
+}
+
+/* EDITORIAL run · lane B: About (new tokens go here) */
+:root {
+  --about-gap: 3.5rem;                                    /* the portrait | the short version */
+  --about-stack-gap: 2rem;                              /* phones: the photo to the label */
+  --about-label-size: 0.75rem;          /* "THE SHORT VERSION", mono */
+  --about-label-track: 0.12em;
+  --about-label-lh: 1;
+  --about-label-color: var(--muted-base);
+  --about-lead-size: 1.75rem;           /* Instrument Serif */
+  --about-lead-lh: 1.1;
+  --about-lead-color: var(--text-base);
+  --about-body-size: 1.125rem;          /* Inter Tight */
+  --about-body-lh: 1.65;
+  --about-body-color: var(--text-body-base);
+  /* space above each block */
+  --about-opener-gap: var(--space-7);
+  --about-lead-gap: 0.875rem;                               /* the label to the lead */
+  --about-p1-gap: 1.125rem;                                 /* the lead to the first paragraph */
+  --about-p2-gap: 1rem;                                 /* between the paragraphs */
+  --about-love-gap: 3rem;                               /* the portrait | short version row to the love line */
+
+  /* the named links in the first paragraph, and the one card they share */
+  --about-link-color: var(--text-base);
+  --about-link-hover: var(--accent-base);
+  --about-link-line: var(--accent-base);
+  --about-link-offset: 0.18em;
+  --about-card-w: 17.5rem;
+  --about-card-pad: 0.875rem;
+  --about-card-bg: #f6f8f7;
+  --about-card-radius: 0.875rem;
+  --about-card-shadow: 0 1.125rem 2.5rem -1.125rem rgba(18, 32, 34, 0.6);
+  --about-card-gap: 0.625rem;                               /* below the link */
+  --about-card-margin: 0.75rem;                            /* kept inside the section by this much */
+  --about-card-from-y: -0.375rem;
+  --about-card-dur: 300ms;
+  --about-card-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --about-card-hide: 180ms;                             /* grace to move the pointer from the link onto the card */
+  --about-card-tile: 2.125rem;
+  --about-card-tile-radius: 0.5625rem;
+  --about-card-tile-text: #ffffff;
+  --about-card-tile-size: 0.8125rem;
+  --about-tile-ink: #122022;
+  --about-tile-accent: #2b6c8a;
+  --about-tile-utd: #c75b12;
+  --about-card-name: 0.875rem;
+  --about-card-name-lh: 1.2;
+  --about-card-title-gap: 0.125rem;
+  --about-card-sub: 0.59375rem;
+  --about-card-sub-color: var(--muted-base);
+  --about-card-desc: 0.8125rem;
+  --about-card-desc-lh: 1.45;
+  --about-card-desc-color: var(--text-body-base);
+  --about-card-line: rgba(18, 32, 34, 0.12);
+  --about-card-domain: 0.625rem;
+  --about-card-pill-bg: #122022;
+  --about-card-pill-text: #ffffff;
+  --about-card-pill-size: 0.75rem;
+  --about-card-pill-pad: 0.375rem 0.75rem;
+}
+
+/* EDITORIAL run · lane C: Projects heading + Experience (new tokens go here) */
+:root {
+  --deck-script: 4.5rem;          /* "Projects" in Imperial Script, a small globe behind it */
+  --deck-script-lh: 1.2;
+  --deck-head-gap: 0.25rem;         /* the script to the serif line */
+  --deck-head-sub: 1.75rem;        /* the serif line under the script */
+
+  /* Experience: a pinned stage under the script title; dial left, info column, the media card right */
+}
+
+/* EDITORIAL run · lane D: Life rows (new tokens go here) */
+:root {
+  --life-row-h: 13.75rem;                                  /* photo row height; tile width follows each photo's aspect */
+  --life-speed-1: 36;                                   /* row drift, px per second */
+  --life-speed-2: 26;
+  --life-speed-3: 31;
+  --life-hover-lerp: 0.06;                              /* how fast a hovered row eases to a stop */
+  --life-fade: 5%;                                      /* edge fade of a row */
+  --life-row-gap: var(--space-8);                       /* between rows */
+}
+
+/* POLISH v3: the blue inline accent words (Cormorant Garamond italic 500, the font-accent class) sit at this size so
+   they match the surrounding x-height. */
+:root {
+  --accent-em: 1.08em;
+}
+
+/* POLISH v3 · lane B: About (new tokens go here) */
+:root {
+}
+
+/* POLISH v3 · lane C: Life captions + Experience (new tokens go here) */
+:root {
+  /* Life: a hovered or tapped photo lifts, and a small card pops in under it */
+  --life-lift: 0.625rem;
+  --life-lift-scale: 1.05;
+  --life-lift-dur: 500ms;
+  --life-lift-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --life-lift-shadow: 0 1.75rem 2.75rem -1rem rgba(18, 32, 34, 0.5);
+  --life-lift-room: 1.5rem;                               /* row viewport padding above, so a lifted photo is not clipped */
+  --life-pop-room: 9.375rem;                               /* and below, for the card (the next row is pulled up by the same) */
+  --life-pop-bg: #f6f8f7;
+  --life-pop-radius: 0.75rem;
+  --life-pop-max: 16.25rem;
+  --life-pop-gap: 0.75rem;
+  --life-pop-pad: 0.75rem 0.875rem;
+  --life-pop-dur: 400ms;
+  --life-pop-text: 0.875rem;
+  --life-pop-lh: 1.4;
+  --life-pop-label: 0.59375rem;
+  --life-pop-label-color: #2b6c8a;
+  --life-pop-arrow: 0.625rem;
+  --life-pop-shadow: 0 0.875rem 1.875rem -0.625rem rgba(18, 32, 34, 0.35);
+  --life-pop-from-y: -0.375rem;
+  --life-pop-from-scale: 0.96;
+  --life-pop-dy: calc(var(--life-row-h) * (var(--life-lift-scale) - 1) / 2 - var(--life-lift));  /* the lifted photo's bottom edge */
+}
+
+/* SPOTIFY WIDGET · lane B */
+:root {
+  --spotify-gap-top: var(--space-8);                    /* above the block, after the last Life row */
+  --spotify-grid-gap: var(--space-7);
+  --spotify-card-w: 23.125rem;
+  --spotify-h: calc(2.5rem * 1.15);                     /* Instrument Serif; TITLES: × 1.15 on phones, × 1.35 on desktop */
+  --spotify-sub: 0.9375rem;                             /* 15px */
+  --spotify-sub-max: 34ch;
+
+  --spotify-card-bg: #122022;
+  --spotify-card-radius: 1.125rem;
+  --spotify-card-pad: 1rem;
+  --spotify-card-shadow: 0 1.875rem 3.75rem -2.25rem rgba(18, 32, 34, 0.6);
+  --spotify-card-h: 25.25rem;                              /* fixed: loading, online and offline share it */
+  --spotify-text: #ffffff;
+  --spotify-muted: rgba(255, 255, 255, 0.6);
+  --spotify-live: #7fd1a5;
+  --spotify-bar: #8fc3d6;
+  --spotify-track-bg: rgba(255, 255, 255, 0.12);
+  --spotify-art-bg: rgba(255, 255, 255, 0.1);
+  --spotify-row-hover: rgba(255, 255, 255, 0.06);
+  --spotify-focus: #8fc3d6;
+
+  --spotify-label: 0.59375rem;                          /* 9.5px mono */
+  --spotify-head-gap: 0.75rem;
+  --spotify-art: 4rem;
+  --spotify-art-radius: 0.625rem;
+  --spotify-now-gap: 0.75rem;
+  --spotify-track-size: 0.9375rem;                      /* 15px, weight 600 */
+  --spotify-artist-size: 0.8125rem;                     /* 13px */
+  --spotify-bar-h: 0.125rem;
+  --spotify-bar-gap: 0.875rem;
+
+  --spotify-tab-size: 0.6875rem;                        /* 11px mono */
+  --spotify-tab-pad: 0.375rem 0.75rem;
+  --spotify-tab-gap: 0.375rem;
+  --spotify-tab-active-bg: #f6f8f7;
+  --spotify-tab-active-text: #122022;
+  --spotify-tabs-gap: 0.625rem;
+
+  --spotify-row-h: 2.625rem;
+  --spotify-row-art: 1.875rem;
+  --spotify-row-art-radius: 0.375rem;
+  --spotify-row-gap: 0.625rem;
+  --spotify-row-radius: 0.5rem;
+  --spotify-row-pad: 0.375rem;
+  --spotify-row-track: 0.8125rem;
+  --spotify-row-artist: 0.75rem;
+  --spotify-when-size: 0.6875rem;
+
+  --spotify-eq-w: 0.1875rem;
+  --spotify-eq-h: 0.625rem;
+  --spotify-eq-gap: 0.125rem;
+  --spotify-eq-dur-1: 900ms;
+  --spotify-eq-dur-2: 700ms;
+  --spotify-eq-dur-3: 1100ms;
+
+  --spotify-embed-h: 9.5rem;
+  --spotify-embed-gap: 0.75rem;
+  --spotify-embed-radius: 0.75rem;
+  --spotify-embed-dur: 450ms;
+  --spotify-embed-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --spotify-fade-dur: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --spotify-embed-dur: 1ms;
+    --spotify-fade-dur: 1ms;
+  }
+}
+
+/* FOOTER v2 · lane A */
+:root {
+  --footer-bg: #a9cfdc;
+  /* SAY HI v3: the footer keeps the v2 footer's total height, with the ticker band inside it */
+  --ft-h: 24.56rem;                         /* desktop: 360px at 1440×900 */
+  --ft-h-sm: min(40.7rem, 90svh);           /* phones: 651px at 390×844, never past 90% of the screen */
+  --ft-col-line: rgba(18, 32, 34, 0.07);    /* the eight full-height column lines */
+  --ft-rule: 1.5px;                         /* the ask box, the email underline and the rule over the bottom row */
+  --ft-square: 2.1rem;
+  --ft-square-line: rgba(18, 32, 34, 0.35);
+  --ft-kicker-track: 0.16em;
+  --ft-head: 6.5rem;                        /* "Say hi." */
+  --ft-head-sm: min(6.5rem, 22vw);
+  --ft-email: 1.6rem;
+  --ft-email-sm: min(1.6rem, 6vw);
+  --ft-ask-w: 16rem;
+  --ft-gap: 1.5rem;
+  --ft-shift: 2.5rem;                       /* the reveal: the left block and the ask box slide in this far */
+  --ft-center-delay: 200ms;
+  --ft-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ft-text: #122022;
+  --ft-muted: #2c4a55;
+  --ft-pad-top: 1.25rem;
+  --ft-pad-x: 3rem;
+  --ft-pad-x-sm: 1.25rem;
+  --ft-mono: 0.65625rem;
+}
+
+/* HERO BG run · lane A: the hero's left-half background photo (new tokens go here) */
+:root {
+  --hero-bg-mask-on: #000;                   /* mask colours: only their alpha matters */
+  --hero-bg-mask-off: transparent;
+  --hero-bg-mask-solid: 30%;                 /* phones: opaque down to here from the top, then fades into the mist by --hero-bg-mask-end */
+  --hero-bg-mask-end: 58%;
+  --hero-bg-drift: 0.75rem;                     /* the photo rises this far over the hero's scroll */
+  --hero-bg-height-mobile: 40vh;             /* phones: a band under the portrait, opaque at the top, fading down */
+  --hero-bg-clear-mobile: calc(var(--hero-bg-height-mobile) * 0.53); /* phones: the text starts below the part of the band that is still opaque enough to read the photo */
+  --hero-bg-width: 52%;                      /* desktop: the spire's box, from the left edge of the left half */
+  /* desktop: solid at the left edge, fading over 40% of the box and fully clear by 88.5% of it (= 46% of the half, where
+     the text starts). .flip mirrors the photo, so this is 90deg in its coordinates for a 270deg fade on screen */
+  --hero-bg-mask-desktop: linear-gradient(90deg, var(--hero-bg-mask-off) 11.5%, var(--hero-bg-mask-on) 51.5%);
+  --hero-text-width: 54%;                    /* desktop: the text block's share of the left half, flush against its right edge */
+  /* desktop: the block slides this far right into the portrait's margin (the 2:3 frame is 85% × 2/3 of the hero's
+     height, centred in the right half), up to 4rem and always leaving 2.5rem before the portrait */
+  --hero-text-shift: min(4rem, max(0rem, (50vw - 100svh * 0.85 * 2 / 3) / 2 - 2.5rem));
+
+  /* DALLAS PANEL (option B): opens under the hero's location pill (intro/DallasPanel.tsx, intro/dallas-globe.ts) */
+  --dallas-w: 29rem;
+  --dallas-max-h: 22rem;                     /* and never past the hero kicker: the panel measures the room it has */
+  --dallas-globe: 9.5rem;
+  --dallas-gap: 0.75rem;
+  --dallas-pad: 1.1rem;
+  --dallas-bg: #f6f8f7;
+  --dallas-radius: 0.9rem;
+  --dallas-shadow: 0 1.25rem 3rem rgba(18, 32, 34, 0.18);
+  --dallas-shadow-room: 3rem;               /* how far the open clip reaches past the box, so the shadow shows */
+  --dallas-wipe: 0.55s;
+  --ease-dallas: cubic-bezier(0.16, 1, 0.3, 1);
+  --dallas-fs-title: 2rem;
+  --dallas-fs-path: 0.625rem;
+  --dallas-sphere: #e9efee;
+  --dallas-grid: #122022;                   /* the globe's 10° dots, faded by depth */
+  --loc-spin: 6s;                           /* the pill's globe icon turns once every 6s while the panel is open */
+}
+
+/* RESPONSIVE v2 · lane A: the two layouts. The phone layout is the default, at html 16px. The desktop layout is
+   designed at 1512 × 982: html's font-size (--root-size) is 1/94.5 of the width, so 1rem = 16px there and every rem
+   value scales with the viewport as one composition. Each value below is the phone default's value at 1512 × 982.
+   On screens wider than 1512 : 982 the height caps the font-size (1rem = 1/61.375 of it) so the hero and the pinned
+   stages still fit; the composition is then narrower than the screen and --page-inset centres it: the gutters grow by
+   it while grounds and full-bleed media still reach the edges. */
+:root {
+  --root-size: 16px;
+  --page-inset: 0px;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  :root {
+    --exp-dates: 1rem;
+    --exp-index: 0.8rem;
+    --exp-panel-pad: 2rem;
+    --exp-frame: 1.35rem;
+    --exp-role: 1.8rem;
+    --exp-org: 0.9rem;
+    --exp-desc: 1.6rem;
+    --exp-stat: 4.3rem;
+    --life-h3: calc(2.375rem * 1.35);
+    --spotify-h: calc(2.5rem * 1.35);
+    --section-kicker: calc(var(--fs-label) * 1.3);
+    --hero-photo-aspect: 2 / 3;               /* matches hero.jpg (1600×2400) */
+    --hero-photo-pos: center 22%;
+    --root-size: min(calc(100vw / 94.5), calc(100vh / 61.375));
+    --page-inset: max(0px, calc((100vw - 94.5rem) / 2));
+
+    --fs-lead: 1.375rem;
+    --fs-h3: 2.234rem;
+    --fs-h2: 4.435rem;
+    --fs-display: 11.895rem;
+    --gutter: calc(var(--page-inset) + 2rem);
+    --section-pad: 12em;
+    --container-pad: calc(var(--page-inset) + 7.56rem);
+    --fs-love: 5.103rem;
+
+    --deck-gutter: calc(var(--page-inset) + 1.75rem);
+    --overlay-pad: 4.5rem;
+    --overlay-title: 4.5rem;
+
+    --fs-opener-title: 10.625rem;
+    --opener-pad-top: 5.625rem;
+    --opener-pad-bottom: 2.5rem;
+
+    --fs-hero-name: 7.56rem;
+    --fs-hero-line-desktop: 2rem;
+
+    --about-photo-w: 22.5rem;
+    --about-opener-gap: var(--space-8);
+    --about-label-size: 0.8125rem;
+    --about-lead-size: 2.75rem;
+    --about-body-size: 1.37rem;
+
+
+    --life-row-h: 21.25rem;
+
+    --ft-pad-x: calc(var(--page-inset) + 3rem);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- */
+
+/* RESPONSIVE v2 · lane B: phone-layout overrides for upright tablets (new tokens go here). Scoped to the phone layout so
+   it never overrides the desktop values. */
+@media not all and (min-width: 900px) and (orientation: landscape) {
+  :root {
+    --hero-photo-max-h: max(60svh, 22.5rem);   /* the stacked hero's portrait stops growing with the width, so the text stays near the fold on tablets */
+    --hero-pad-x-mobile: clamp(24px, 5vmin, 56px);
+    --fs-hero-name-mobile: clamp(64px, 10vmin, 100px);
+    --fs-hero-meta: clamp(0.6875rem, 1.5vmin, 0.875rem);
+    --fs-hero-line: clamp(1.375rem, 2.6vmin, 1.875rem);
+    --fs-hero-detail-label: clamp(0.6875rem, 1.5vmin, 0.875rem);
+    --fs-hero-detail-value: clamp(1.0625rem, 2.2vmin, 1.5rem);
+    --about-photo-max: clamp(420px, 52vmin, 560px);
+    --about-stack-gap: clamp(32px, 5vmin, 56px);
+    --deck-gutter: clamp(28px, 5vmin, 56px);
+    --deck-name-phone: clamp(34px, 5.4vmin, 56px);
+    --ft-pad-x-sm: clamp(20px, 4vmin, 40px);
+  }
+}

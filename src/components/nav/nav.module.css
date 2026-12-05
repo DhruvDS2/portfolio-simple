@@ -1,0 +1,201 @@
+/* The pill waits at scale 0 for its entrance only when scripts run and motion is allowed; the failsafe shows it anyway. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .pill:not([data-in]) {
+    scale: 0;
+    animation: pill-show 0s calc(var(--dur-hero) * 4) forwards;
+  }
+}
+
+@keyframes pill-show {
+  to {
+    scale: 1;
+  }
+}
+
+/* The top bar: a centred frosted glass pill, always visible on desktop; on phones "Dhruv" and the Menu button spread across the gutters. */
+.bar {
+  position: fixed;
+  top: var(--topnav-top);
+  left: var(--gutter);
+  right: var(--gutter);
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  --bar-gap: var(--space-4);
+  gap: var(--bar-gap);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--topnav-bg);
+  backdrop-filter: blur(var(--topnav-blur));
+  -webkit-backdrop-filter: blur(var(--topnav-blur));
+  box-shadow: var(--topnav-shadow);
+  color: var(--text-base);
+}
+
+/* While the page scrolls fast the blur is swapped for a solid fill (Nav sets data-fast). */
+.bar[data-fast] {
+  background: var(--topnav-solid);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .bar {
+    right: auto;
+    left: 50%;
+    translate: -50% 0;
+    --bar-gap: var(--space-6);
+    padding-left: var(--space-5);
+  }
+}
+
+.brand {
+  font-family: var(--font-script);
+  font-size: var(--topnav-logo);
+  line-height: var(--lh-script);
+  color: var(--script-color);
+  border-radius: var(--radius-pill);
+}
+
+.link {
+  position: relative;
+  display: inline-block;
+  padding-block: var(--space-1);
+  letter-spacing: var(--topnav-track);
+  color: inherit;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--focus-width);
+  background: var(--accent-base);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.link[aria-current="location"] {
+  color: var(--accent-base);
+}
+
+.link[aria-current="location"]::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.brand:focus-visible,
+.link:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-width);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .link::after {
+    transition: none;
+  }
+}
+
+.hi {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  letter-spacing: var(--topnav-track);
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.hi:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-width);
+}
+
+@media (hover: hover) {
+  .hi:hover {
+    background: var(--accent-base);
+    color: var(--text-on-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi {
+    transition: none;
+  }
+}
+
+/* The Dallas chip: collapsed it is zero wide and cancels its own flex gap; it expands once the hero has left the viewport. */
+.chip {
+  display: flex;
+  flex: none;
+  max-width: 0;
+  margin-left: calc(var(--bar-gap) * -1);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  transition:
+    max-width var(--chip-dur) var(--chip-ease),
+    margin-left var(--chip-dur) var(--chip-ease),
+    opacity var(--chip-dur) var(--chip-ease);
+}
+
+.chip[data-on] {
+  max-width: var(--chip-w-mobile);
+  margin-left: 0;
+  opacity: 1;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .chip[data-on] {
+    max-width: var(--chip-w);
+  }
+}
+
+.chipButton {
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.chipButton:focus-visible {
+  outline: var(--focus-width) solid var(--accent-on-dark);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.chipDot {
+  flex: none;
+  width: var(--ticker-dot-size);
+  height: var(--ticker-dot-size);
+  border-radius: var(--radius-pill);
+  background: var(--ticker-dot);
+}
+
+.chip[data-on] .chipDot {
+  animation: chip-pulse var(--ticker-pulse) ease-in-out infinite;
+}
+
+@keyframes chip-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    transition: none;
+  }
+
+  .chip[data-on] .chipDot {
+    animation: none;
+  }
+}

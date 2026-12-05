@@ -1,0 +1,110 @@
+# PROGRESS.md
+
+One line per finished task: date · lane · task · commit.
+
+- 2026-11-23 · chat · Design locked from Details references; repo docs, tokens and content contract written · (pre-repo)
+- 2026-11-23 · orchestrator · Phase 0 contracts: Next 15 + Tailwind v4 on tokens, fonts, src/lib, ui primitives, shell stubs, 7 route stubs, Playwright screens, check:tokens · d64da62
+- 2026-11-23 · lane A · Shell (preloader, header, menu, page transition) + Say Hi + footer · 658dc2d, 8d33bd7, 00d9fdf (merge 8b35549)
+- 2026-11-23 · lane B · Intro (grid → FLIP, scramble, labels) + About (bio, facts, cobe globe places, SF card) · a6c5e17, 3da76aa, d181e80 (merge 271e094)
+- 2026-11-23 · lane D · Experience dial + timeline + Also; Life scatter, filters, Currently, empty state · bc76520, b7ee48c, ec8f272 (merge 03ec788)
+- 2026-11-23 · lane C · Projects fly-through, fallback list, more grid, project pages · bc0a8ef, 5f637a2, b4c0a35 (merge c972b16)
+- 2026-11-23 · orchestrator · School rule simplified · 260303f
+- 2026-11-23 · orchestrator · Option B page rooms, lazy GSAP plugins (160–163 KB first load), visible placeholder cards, resume plan · 2957793
+- 2026-11-23 · review A/B/C/D · Details reference comparison + clear-gap fixes (gaps: A 34/17 fixed, B 21/5, C 31/8, D 29/6) · merges 1162dde, cb11fd2, c6e4b42, 51ca85c
+- 2026-11-23 · orchestrator · Inline colour theme, Reveal on lazy ScrollTrigger, wordmark token · 387d381
+- 2026-11-23 · orchestrator · BUILD v1 gate report · f43ac6a
+- 2026-11-23 · orchestrator · FEEDBACK-1 contracts (DESIGN/PRD, summary, hint copy, /experience payload) · b0d7000
+- 2026-11-23 · lane A · FEEDBACK-1 menu pill, page index, intro hint · 952a20b
+- 2026-11-23 · lane B · FEEDBACK-1 About professional first, globe last, intro LCP · e8775a0
+- 2026-11-23 · lane C · FEEDBACK-1 Luke Baffait orbit (two-canvas depth) · 3fd9ea9
+- 2026-11-23 · orchestrator · FEEDBACK-1 gate · 7314031
+- 2026-11-23 · orchestrator · FEEDBACK-2 contracts (SF removed, explore teasers, globe tokens, docs) · aa5dec5
+- 2026-11-23 · lane B · FEEDBACK-2 quick About, interactive globe, one-line places · c9b24e5
+- 2026-11-23 · lane A · FEEDBACK-2 home Explore index + /one-page spike · 9aa1739
+- 2026-11-23 · lane C · FEEDBACK-2 projects assemble on scroll + orbit · cbdb39c
+- 2026-11-23 · orchestrator · FEEDBACK-2 gate · 3789773
+- 2026-11-23 · orchestrator · FEEDBACK-3 contracts (light theme, accents, footer lines, music/games, return-home stubs, /one-page removed) · d9cdee4
+- 2026-11-23 · lane A · FEEDBACK-3 return home, footer lines, bright shell · b2aa866
+- 2026-11-23 · lane B · FEEDBACK-3 bright About/Experience/Life, music + games · 878196a
+- 2026-11-23 · lane C · FEEDBACK-3 projects conveyor orbit + lilac · c53dbe3
+- 2026-11-23 · orchestrator · FEEDBACK-4 contracts (menu store, folders, floating items, stage copy) · 2343455, 8dd00c7
+- 2026-11-23 · orchestrator · FEEDBACK-4 stage constants in lib/constants · 4f44968
+- 2026-11-23 · lane A · FEEDBACK-4 home MENU stage, Explore removed · 2acdf17
+- 2026-11-23 · lane B · FEEDBACK-4 folder menu panel · 9b751b0
+- 2026-11-23 · lane C · FEEDBACK-4 folder expand / shrink transitions · 83f0c91
+- 2026-11-23 · orchestrator · FEEDBACK-4 integration (stand-in stack = panel geometry + faces, fromTo clip tweens, shims removed) · 006a97a
+- 2026-11-23 · orchestrator · FEEDBACK-4 stage loop only runs when the stage is on screen · 37c7c73
+- 2026-11-23 · orchestrator · FEEDBACK-4 gate · 71aad50
+- 2026-11-23 · orchestrator · FEEDBACK-5 contracts (menu-links, HOME_MENU, --dur-menu, homeMenu copy, DESIGN/PRD) · 7f53a19
+- 2026-11-23 · lane A · FEEDBACK-5 calm home menu element, stage deleted · 11abe1f
+- 2026-11-23 · lane B · FEEDBACK-5 Exo Ape menu panel + wipe transitions, folders deleted · 4b6efbf
+- 2026-11-23 · lane C · FEEDBACK-5 one-line, slower projects orbit · eb19e36
+- 2026-11-23 · orchestrator · FEEDBACK-5 integration (floating items removed, menu hover fix) · 8e34046, ef915a6
+- 2026-11-23 · orchestrator · FEEDBACK-5 gate · d50b37c
+- 2026-11-23 · orchestrator · FEEDBACK-6 contracts (cards.ts, PAGES_ID/HREF, --dur-card, copy) + menu code removed · 5714d94
+- 2026-11-23 · lane A · FEEDBACK-6 home page cards + mobile bars · 99163c6
+- 2026-11-23 · lane B · FEEDBACK-6 header (name → /#pages, time, Résumé ↗, ← all pages) · f5beaec
+- 2026-11-23 · lane C · FEEDBACK-6 card → page expand, page → card shrink · bc5896f
+- 2026-11-23 · orchestrator · FEEDBACK-6 menu leftovers cleaned · 149f51e
+- 2026-11-23 · orchestrator · FEEDBACK-6 gate · 26e24b4
+- 2026-11-24 · lane A · FINAL-LAYOUT shell: Menu pill + side panel, ground cross-fade, redirects, cards removed · 1f6025d, a40c920
+- 2026-11-24 · orchestrator · FINAL-LAYOUT contracts (palette + motion tokens, sections, nav store, Lenis, places, section stubs, Reveal, ProjectCylinder geometry, map deps) · 4b3144d, a430586, adbf6ad
+- 2026-11-24 · lane A · FINAL-LAYOUT single scroll shell: Menu pill + side panel, ground cross-fade, redirects · 0e3feb9
+- 2026-11-24 · lane B · FINAL-LAYOUT About beat 1, dot map, About → Projects stage · e551fbe
+- 2026-11-24 · lane C · FINAL-LAYOUT CSS 3D cylinder, expand, project list, case study back · 9167502
+- 2026-11-24 · lane D · FINAL-LAYOUT Experience/Life retoken, lifeZoom, Say hi half height · 3df7c8d
+- 2026-11-24 · orchestrator · FINAL-LAYOUT post-merge cleanup + phone ring fit · 873cc99, 2f37d01
+- 2026-11-24 · orchestrator · FINAL-LAYOUT gate · e9f0e59
+- 2026-11-24 · orchestrator · RESUME-V2 done: A + C merged, cleanup, '/' 179 kB, 0 TODO on 10 routes, headless screens docs/gates/screens/v2-final/ · 0e00150
+- 2026-11-25 · fixes-2 · FIXES Projects end (tap row + Copy email / Résumé pills, CTA removed) and colour transitions (rising rounded panels, emerging grounds, Ground in the corners) · b143ed6, ea4193a
+- 2026-11-25 · orchestrator · FIXES: About compact + slow belief read (lane/f1-about 60ff4e5, 2fc91bf), Projects end row + section colour blends (lane/f2-projects-end b143ed6, ea4193a)
+- 2026-11-25 · orchestrator · FIXES review: section blends inverted (no gray band), interests after the read · 27e5621
+- 2026-11-25 · orchestrator · FINISH: sequential About → Projects (lane/g1-about-seq b1742c5), compact Life (lane/g2-life 3272d5d), review fixes · f311af8
+- 2026-11-25 · orchestrator · POLISH: About one pinned section (lane/h1-about-one), Experience dial (lane/h2-dial 17a98c8), cylinder seam fix · 3a8e416
+- 2026-11-25 · palette · PALETTE: mist-sage + sea blue tokens, --btn-fill, --media/--on-media, dial ticks on --line-strong; AA audit pass at 1440 and 390 (docs/gates/lanes/palette.md) · 03d3f82
+- 2026-11-25 · orchestrator · PALETTE merged (mist-sage + sea blue, AA-corrected) · lane/p1-palette 03d3f82
+- 2026-11-25 · smooth-1 · SMOOTH agent 1: Lenis out (native scroll, eased programmatic jumps), one shared ticker, batched word reveals, cylinder/dial/strip engines lazy, "/" 177 → 169 kB (docs/gates/lanes/smooth-1.md) · f856b9a 026b0a5
+- 2026-11-25 · orchestrator · SMOOTH + TOP NAV + FINAL POLISH merged (native scroll, top nav, location pill, all-mist, 5 projects 3+2) · bf7112e
+- 2026-11-26 · lane A · FINAL v2 engine: ScrollSmoother shell, hero serif + parallax, About flow + pinned stage, hold + one-scroll glide, Projects expand; "/" 171 kB (docs/gates/lanes/final-a.md) · 4b80391 10f7100
+- FINAL v2 merged into next (A engine/hero/About, B projects, C chrome, D tokens/sweep, preloader 3.5s) — 4a4905c
+- Projects stacked deck + Experience sheet, About +20%, hero ticker, bigger location pill — 7474891
+- 2026-11-26 · orchestrator · SMOOTHNESS PASS merged (one clock, no locks, gentle deck/dial snap, nav fast-scroll solid, offscreen idling, grain + deck dim without per-frame blend/filter cost) · 60d549e ac441f2 2787634
+- 2026-11-26 · orchestrator · EVERYTHING v2 merged (deck v2 + full-screen card overlay, About photos + dither + handoff fade, photo-led Life; ticker/pill already to spec); GPU frame check ≤ 0.85% per section · 4576662 c663e33 5fcac13 e5d41ea
+- 2026-11-26 · orchestrator · EDITORIAL run merged (script face + line-art ornaments + SectionOpener, editorial About with a 64/48px love-line gap, four-entry Experience with wiped media cards, three drifting Life rows); GPU frame check < 2% per section · 7191618 9c1495b 3bfd7b8 4b99bb6
+- 2026-11-26 · orchestrator · POLISH v3 merged (Cormorant accent face on every blue inline accent, two-column hero + in-flow Dallas pill + nav chip, About short-version swap, Life hover caption cards); GPU frame check 0% per section · 34af30d fce82c7 b34788d
+- 2026-11-28 · orchestrator · HERO v1 merged (serif two-line name, 4:5 portrait slot, pill top-left; pill/name/portrait never overlap at 1440×900 and 390×844) · 946f3b2 e8960a7
+- 2026-11-28 · orchestrator · REVEAL-ONCE + DECK→LIST + TIGHTER SECTIONS merged (forward-only reveals, invisible deck↔list swap, section gaps 65/112/115/49 desktop) + debloat (2c0755f) · bd69658 c63148c feaad46
+- 2026-11-28 · orchestrator · Projects list gap fixed (list collapses to content; pill → Experience title 128px desktop / 108px phone; swaps move the visible page ≤ 0.74px) · 960d5fc
+- 2026-11-28 · orchestrator · HERO SPLIT lane A merged (50/50 hero: full-bleed portrait right with placeholder until public/photos/hero.jpg, pill + meta + name + line + 2×2 details left, ticker full width) · 9337ef1
+- 2026-11-29 · orchestrator · SPOTIFY WIDGET merged (lib + /api/spotify revalidate 60, SPOTIFY_SETUP-gated login/callback, i.scdn.co images, README setup; 04 · On repeat card in Life). Checks: /api/spotify JSON offline:true, /login 307, offline card 404px with 0 console errors at 1440×900 and 390×844, 0 fetches until on screen · a592927
+- 2026-11-29 · orchestrator · FOOTER v2 + ASK YOUR AI merged (3-column footer + bottom bar, ask-your-AI links, static /llms.txt, alternate link). Checks: footer 330px = 36.6vh at 1440×900, 0 overlaps, copy email → clipboard + "Copied ✓" reverting, 4 AI hrefs carry the encoded prompt, /llms.txt text/plain with no TODO, ↑ returns to 0, console clean at 1440×900 and 390×844 · c8e6cb1
+- 2026-11-29 · orchestrator · SAY/HI FOOTER + HERO TYPE merged (bigger hero meta/description/details; Say / hi footer). Checks at 1440×900 and 390×844: 0 overlaps in hero and footer, 0 horizontal scroll, footer 360px = 40vh desktop, copy email → clipboard + "Email copied ✓" then hidden, Say/hi entrance lands at 0, console clean · e3a102e
+- 2026-11-29 · orchestrator · Footer centre stack scaled up (note 27px, email 60px, links 20px, AI card 572px at 1440; footer 540px = 60vh). Checks: 0 overlaps (ink boxes), 0 horizontal scroll at 1440×900, 390×844 and 360×800, console clean · 8ae1eea
+- 2026-11-29 · orchestrator · Footer back to ~40vh (377px = 41.9vh at 1440×900; centre-stack sizes unchanged) in Soft sky (#A9CFDC). Checks at 1440×900 and 390×844: 0 overlaps (ink boxes), no clipped text, every text passes AA (tightest "hi" 3.5:1 as large text), 0 horizontal scroll, console clean · 0f8c83e
+- 2026-11-29 · orchestrator · ABOUT FINAL merged (opener, photo + short version with Koyal AI / Dr. Rishabh Iyer / UT Dallas link cards, interests line, quote, love line + button; belief, dither portrait, facts grid and word fill removed). Checks at 1440×900 and 390×844: 0 overlaps, 0 horizontal scroll, all 3 cards open 10px below their link inside the viewport with correct hrefs (tap on phone, no navigation), Esc closes, handoff moves 40px per 40px step with 0 stalls, console clean · 2271d67
+- 2026-11-30 · orchestrator · B&W About portrait restored beside the quote (dithered, hover/tap fades to the photo). Checks at 1440×900 and 390×844: quote | portrait side by side on desktop, stacked on phones, 0 overlaps, 0 horizontal scroll, dither canvas built, clip reveal runs on scroll, hover fades 1 → 0 → 1, reduced motion shows the plain photo, console clean · 569ed9b
+- 2026-11-30 · orchestrator · HERO BG + BODY FONT merged (mirrored spire photo behind the hero's left half, masked toward the text, fade-in + 12px scrub drift, vertical band on phones; Hedvig Letters Serif as the body font, buttons and pills stay Inter Tight). Checks on the production build at 1440×900, 1280×800 and 390×844: hero 0 ink overlaps and 900/800px (fits 100vh on desktop), footer 41.6vh / 44vh / 77.3vh (≤ 45 desktop, ≤ 90 phone), 0 horizontal scroll, max 0.5% frames over 20ms in any section, console clean · f21ec07
+- 2026-11-30 · orchestrator · RESPONSIVE v2 merged (two layouts: desktop from 900px landscape scales in rem off 1512 × 982 with a height cap, phone layout for every portrait viewport incl. tablets). Checks on the production build at 390×844, 820×1180, 1024×1366, 1180×820, 1280×800, 1470×956, 1512×982, 1920×1080, 2560×1440: right layout everywhere, 0 horizontal overflow, 0 ink overlaps, hero = 100vh on desktop, footer 40vh desktop / 56.6–77.2vh phone, 0.1–0.6% frames > 20ms (GPU), name/composition 20.62% at every desktop size, rotation 820×1180 ↔ 1180×820 switches layout with pins intact, console clean · 0c823e9
+- 2026-11-30 · orchestrator · QUICK FIX merged (opener globes 4% in from each edge, no clip; hero text 3rem in, 66% wide, nowrap details, phone left 20px; dial a 90vh half circle centred on the left edge, info at radius + 70px). Check at 1470×956 on the production build: globes inside the viewport, dial 48..908px in a 0..956 stage with every label inside through the pin, Also never under the stage, no horizontal scroll, console clean · 9b2c711
+- 2026-12-03 · orchestrator · HERO PORTRAIT + CHILDHOOD PHOTOS merged (hero.jpg in the hero, object-position center 22% desktop / 20% phone, mist multiply tint on the photo only, placeholder + its tokens removed; 7 childhood/Chicago tiles open Life 01 ahead of airport-kid and childhood-computer). Checks on the production build: hero image loads (no 4xx), tint + blend applied, phone portrait on top at 390×488 (4:5); Life tiles in order, all 7 load, widths follow aspect (245/445px at 331px tall); console clean · 438bd08
+- 2026-12-03 · orchestrator · HERO PHOTO + LINEAR DETAILS merged (desktop: portrait 85% × 85% of the right column above the ticker, centred, 0.9rem radius; details as one 4-column hairline strip, label 0.62rem mono, value 0.95rem Hedvig; phone unchanged). Checks on the production build at 1440×900 / 1280×800: margins L=R 54/48px, T=B 64.8/57.6px, 4 cells on one row at 107.8/95.8px each, no text box over the photo, pill and ticker clear; 390×844 identical to before; console clean · 04b25c6
+- 2026-12-03 · orchestrator · HERO SWAP + ONE BACKGROUND merged (desktop: spire on the far left at 52% of the column down to the ticker, solid left fading right; text block on the right 62% with the pill on its left edge; phone unchanged). Checks on the production build at 1440×900 / 1280×800: both columns compute to mist rgb(220,230,228), spire x 0..374 / 0..333, name 274..559 / 243..497 clear of the spire's solid 60% and the portrait, pill = block left edge, 3.68rem to the portrait, console clean · 0ad6f02
+- 2026-12-03 · orchestrator · PROJECT DEMOS + PROJECT INFO + EXP ORDER merged (DemoWindow contract; 5 canvas demo visuals in each project's own UI: Assay, Kindling, PhoneGym, Faxtract, shadow-diff; cards with kicker, hook, description and a hairline stat row; content from the repos with traced stats; experience Kumon → ACM Mentor Program → CUR Research → Koyal AI → LLM Research). Checks on the production build: 1440×900 every still non-blank, hover changes pixels ≤ 500ms, leave returns to the still, 60 fps with 0 slow frames; 390×844 autoplay on the front card at 60 fps; layout shift in #projects 0.0005 / 0.0013; console clean · 7b3a43c
+- 2026-12-03 · orchestrator · Hero text moved right (starts at 46% of the left half, spire fade clears there; 0 text over the visible photo at 1440×900, 1280×800, 1920×1080; phone unchanged) · c66361d. Life 01 mixed and trimmed to 15 photos (Ladue basketball and cruise dinner removed); no 4xx, console clean · 3338ba0
+- 2026-12-03 · orchestrator · Life rows randomly shuffled (01 now opens airport-kid, chicago-lakefront, nyc-crew …); no 4xx, console clean · 5666bfd
+- 2026-12-03 · orchestrator · HERO FULL PHOTO merged (desktop frame 2:3, 489.2×733.8 at 1440×900 / 434.9×652.3 at 1280×800, photo ratio 0.6667 = frame, centred L=R 115.4/102.6px and T=B 64.8/57.6px, 7.9rem to the text, phone unchanged, console clean) · 486b37d
+- 2026-12-03 · orchestrator · Hero text 4rem further right (block 390..779 at 1440×900, 347..692 at 1280×800; 3.87rem to the portrait, 2.5rem at 1024×768; clear of the spire; pill aligned; phone unchanged; console clean) · f5229b0
+- 2026-12-04 · orchestrator · PROJECT VIDEOS merged (DemoWindow video mode; test clips at 1440×900: posters 200, hover advances in 254ms, leave pauses to the poster, re-hover from 0:00, only the hovered .mp4 fetched, reduced motion poster only; 390×844 touch: autoplay on top at ≥50%, pause out of view, 0 bytes before in-view) · b0871d9
+- 2026-12-04 · orchestrator · VIDEO IN PROJECT DETAIL merged (with the Assay clip at 1440×900 / 390×844: poster until the expand ends, then the clip advances in 2ms / 25ms; card clip paused while open, max 1 playing video; keyboard ⏸ pauses in place, ▶ resumes; close → paused at 0; Kindling plays its code visual; reduced motion poster + ▶, nothing fetched) · de94624
+- 2026-12-04 · orchestrator · PROJECT TILES merged (1440×900 and 390×844: all 5 window bodies show their tile edge to edge with 4 corners; hover plays Kindling/PhoneGym/Faxtract/ArgusLabs illustrations and crossfades Assay to its recording; blueprint lines read the real 619px body on desktop, none on phone; card boxes and deck mode identical to the pre-tile build at every step; no page errors) · f2e6f58
+- 2026-12-04 · orchestrator · GPA REMOVAL + PHONEGYM BUILDING merged (no GPA in content or build; PhoneGym tile '● Currently building' + detail pill; EVALS RUN 777) · 02bd650
+- 2026-12-04 · orchestrator · TICKER v2 merged (1440×900: 12 items, no undefined/NaN; /api/ticker 2–28ms from cache; time, weather and commits live; reduced motion shows the first 4 still; no page errors) · 628fee0
+- 2026-12-04 · orchestrator · TITLES + SAY HI v3 + TICKER MOVE + DALLAS PANEL merged (1440×900 / 390×844: hero has no ticker, footer band on top; footer 360px / 651px as before; all 10 footer links resolve; Dallas panel opens/closes by click, Enter/Space, Esc and outside click, clears the name on desktop (169–341 vs kicker 367); Life/Spotify titles 3.206/3.375rem desktop, 2.731/2.875rem phone, kickers ×1.3/×1.15, no overflow; no page errors) · a3d33a1 e2d468a 68fc693
+- 2026-12-04 · orchestrator · KALEIDA ROWS + STONE COLORS merged (1440×900 / 390×844: 5 rows oldest → newest, LLM open on desktop, none on phone; hover intent 120ms, tap and Enter open the right row, one at a time; all 5 photos 200; panel two columns with the photo flush right on desktop, one column 16:10 photo on top on phone; lowest text contrast 5.5:1; Experience #27241D, Life #EFEBE2; no dial code, no page errors; exp-utd.jpg deleted) · 5477e94 a3b5fb9
+- 2026-12-04 · orchestrator · PhoneGym open view: tile + 'Currently building' in place of the code visual (1440×900 / 390×844; Kindling's open view unchanged; no page errors) · 8d12bf8
+- 2026-12-04 · orchestrator · Bigger tile text + PhoneGym building badge on the card (1440×900 / 390×844: no corner overlaps or overflow on any tile, badge visible on PhoneGym only, no text-column overflow, phone tile 242px vs 256 before; open view unchanged; no page errors) · 8999a54
+- 2026-12-05 · orchestrator · ABOUT COPY TRIM merged (1440×900 / 390×844: new lead + 2 paragraphs, no quote/interests/colour photo, portrait beside the copy with centres Δ 0px on desktop and above it on phones, the three name cards open on hover and tap, row → love line 44/48px, no page errors) · 5839a04
+- 2026-12-05 · orchestrator · Koyal card mock applied to the open experience row (1440×900 / 390×844: 04 + × + bright dates on open, role 26px, desc 24px, stat 63px, mono 13px tracked, framed 16:10 photo inset 20px, no overflow; all experience checks still pass, lowest contrast 5.5:1) · d4bf454
+- 2026-12-05 · orchestrator · About copy picked by Dhruv: the pre-trim lead, P1-A ('Last at [Koyal AI] (YC F25), building Gen AI pipelines and agentic harnesses. Now researching LLM memory with [Dr. Rishabh Iyer] at [UT Dallas].'), P2-A (the measuring line) · dad54c2
+- 2026-12-05 · orchestrator · GPA / May 2027 / degree line removed (build has no 'GPA', no standalone 3.83, no 'May 2027', no 'B.S. Computer Science'; llms.txt 0 × 2027; hero strip 3 equal columns on desktop, 2 + 1 full width on phones; no page errors) · 7eb5a72
+- 2026-12-05 · orchestrator · FINAL DEBLOAT merged: dead code 7 files + unused exports, deps none, assets about-color.jpg (0.1 MB), docs/gates + 12 unused tokens; build passes, '/' 183 kB → 183 kB; headless 1440×900 / 390×844: all sections, ticker, Dallas panel, Assay card + detail video, experience rows, 29/26 media 200, no console errors · b873b67
