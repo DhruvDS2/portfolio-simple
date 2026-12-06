@@ -42,7 +42,7 @@ export function GET() {
 
   const experience = site.experience.map((e) => {
     const [org, ...more] = e.org.split(" · ");
-    const stat = [e.stat.value, e.stat.label].filter(isFilled).join(" ");
+    const stat = isFilled(e.stat.value) ? `${e.stat.value} ${e.stat.label}` : "";
     return `- ${e.name}: ${list([e.role, more.length ? `${org} (${more.join(", ")})` : org, e.dates, e.description.replace(/\.$/, ""), stat])}`;
   });
 
