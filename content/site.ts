@@ -126,19 +126,6 @@ export const site = {
   timezone: "America/Chicago",
   resumePath: "/resume.pdf", // public/resume.pdf; every résumé link hides until the file exists
   siteUrl: "https://dhruvsharma.dev", // the live domain (ask-your-AI links fall back to the page origin until it is set)
-  lookingFor: "TODO",
-  llms: {
-    summary:
-      "CS student at UT Dallas, based in Dallas, TX. Works on AI agents, evaluation, and the infrastructure that makes them reliable.",
-    experience: [
-      "Koyal AI (YC F25, agentic AI filmmaking): built image style-transfer pipelines; ended Aug 2026.",
-      "ML research at UT Dallas with Dr. Rishabh Iyer (since Oct 2026): in-context memory for LLMs (context optimization, chat-history summarization, condensing knowledge bases into context).",
-      "CUR Research at UT Dallas, Undergraduate Researcher (Sep 2025 – May 2026): CUR decomposition, ~15% faster than full SVD, ~25% tighter error bounds for randomized CUR, and a CUR–Nyström hybrid prototype.",
-      "Kumon: TODO",
-      "ACM: TODO",
-    ],
-    projects: ["phonegym", "faxtract", "assay", "kindling", "arguslabs"],
-  },
   socials: [
     { label: "GitHub", href: "https://github.com/DhruvDS2" },
     { label: "LinkedIn", href: "https://linkedin.com/in/dhruv-sharma182" },
@@ -316,7 +303,7 @@ export const site = {
       tile: { color: "#122022", tagline: "Web agents, stress-tested", caption: "Breaks agents on purpose.", detail: "BENCH / 01" },
       preview: clip("assay"),
       tags: ["Python", "FastAPI", "SQLite", "Anthropic API", "Solari"],
-      repo: "TODO",
+      repo: "https://github.com/DhruvDS2/assay",
       demoUrl: "TODO",
       problem: "Agents that pass a demo break on small changes to the site they use.",
       built: "A test web app with database-based grading, site perturbations and failure injection, run on a DAG scheduler with parallel fan-out, retries and fault isolation.",
@@ -346,7 +333,7 @@ export const site = {
       tile: { color: "#E8B04B", tagline: "PQL + churn", caption: "Who's ready to buy, who's slipping.", detail: "200 SCHOOLS" },
       preview: clip("kindling"),
       tags: ["Python", "DuckDB", "FastAPI", "React", "n8n"],
-      repo: "TODO",
+      repo: "https://github.com/DhruvDS2/kindling",
       demoUrl: "TODO",
       problem: "Product-led K-12 companies have usage data but no clear signal for which free schools are ready to buy, or which paid schools are slipping before renewal.",
       built: "A PQL score and a health score, each with its top 3 reasons, tested on a simulated 2025–26 school year with hidden outcomes. Windows count school days, not calendar days, so breaks don't look like churn.",
@@ -528,7 +515,7 @@ export const site = {
       dates: "2020 – 2021",
       role: "Teacher",
       org: "Kumon",
-      description: "Taught math and reading in high school.",
+      description: "Taught math and reading while in high school.",
       stat: { value: "33", label: "students taught" },
       image: photo("exp-kumon.jpg", 1200, 750, ""),
     },
@@ -548,7 +535,7 @@ export const site = {
       dates: "Sep 2025 – May 2026",
       role: "Undergraduate Researcher",
       org: "UT Dallas",
-      description: "CUR decomposition: ~15% faster than full SVD, ~25% tighter error bounds for randomized CUR, and a CUR–Nyström hybrid prototype.",
+      description: "CUR decomposition: ~25% tighter error bounds for randomized CUR, and a CUR–Nyström hybrid prototype.",
       stat: { value: "~15%", label: "faster than full SVD" },
       image: photo("exp-cur.jpg", 1200, 750, ""),
     },
