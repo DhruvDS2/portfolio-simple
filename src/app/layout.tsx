@@ -13,10 +13,11 @@ import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.siteUrl),
   title: { default: site.name, template: `%s · ${site.name}` },
   description: `${site.name}. ${site.intro.tagline}`,
-  openGraph: { title: site.name, description: site.intro.tagline, type: "website" },
-  alternates: { types: { "text/plain": "/llms.txt" } },
+  openGraph: { title: site.name, description: site.intro.tagline, type: "website", url: "/" },
+  alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

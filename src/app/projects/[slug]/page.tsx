@@ -16,5 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = shown.find((p) => p.slug === slug);
   if (!project) return {};
-  return isFilled(project.oneLiner) ? { title: project.title, description: project.oneLiner } : { title: project.title };
+  const url = `/projects/${slug}`;
+  const description = isFilled(project.oneLiner) ? project.oneLiner : undefined;
+  return {
+    title: project.title,
+    description,
+    openGraph: { title: project.title, description, type: "website", url },
+    alternates: { canonical: url, types: { "text/plain": "/llms.txt" } },
+  };
 }
