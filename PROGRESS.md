@@ -111,3 +111,4 @@ One line per finished task: date · lane · task · commit.
 - 2026-12-06 · orchestrator · FAVICON 'O' (favicon.ico 16+32 1.5 KB, icon.png 512 12.6 KB, apple-icon.png 180 4.2 KB; head links verified) and SITE URL (siteUrl https://dhruvsharma.dev feeds metadataBase, canonical, og:url, llms.txt and the ask-your-AI prompts) merged · 07bc103
 - 2026-12-06 · orchestrator · FAVICON U8 ring badge merged (favicon.ico 16+32 3.4 KB, icon.png 512 110 KB, apple-icon.png 180 24.7 KB; head links verified) · 7655886
 - 2026-12-06 · orchestrator · LLMS.TXT = SITE merged (2,864 B, all from site.ts; Assay + Kindling repos public and linked; no GPA) · 64803e2
+- 2026-12-06 · orchestrator · LLMS.TXT FIXES merged (CUR stat not repeated, Kumon 'while in high school', LLM Research ends on its description, ArgusLabs stack as in site.ts; no UI text) · d4bca42
