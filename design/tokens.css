@@ -16,6 +16,8 @@
   --exp-rule: rgba(251, 246, 237, 0.14);    /* the 1px rule over each row */
   --exp-mark: 0.35;                         /* the "+" at both ends of each rule */
   --exp-dim: 0.6;                           /* dates, and the section's muted text */
+  --exp-pad-top: var(--space-9);            /* the sheet's top edge to the header */
+  --exp-pad-bottom: var(--space-7);
   --exp-name: 2.9rem;
   --exp-name-sm: 2rem;
   --exp-dates: 0.8125rem;                   /* phone sizes here; the desktop ones (the Koyal mock, scaled to the 2.9rem name) below */
@@ -360,7 +362,7 @@
 
 /* PROJECTS DECK run (lane A): the stacked deck on mist and the Experience sheet that slides over it. */
 :root {
-  --deck-step: 0.8;           /* scroll per step, in viewports (N cards + the GitHub hold + the sheet) */
+  --deck-step: 0.38;          /* scroll per step, in viewports (N cards + the GitHub hold + the sheet) */
   --deck-edge-gap: 1rem;      /* the deck's top edge sits this far under the heading's (scaled) bottom… */
   --deck-front-y: 2.25rem;       /* …and the front card this far under the edge */
   --deck-stack-y: 0.75rem;       /* each card further back sits this much higher… */
@@ -510,7 +512,6 @@
 /* EVERYTHING v2 · lane B: About + handoff + preloader (new tokens go here) */
 :root {
   --about-photo-w: clamp(18.75rem, 25vw, 22.5rem); /* the dithered portrait beside the short version, 4:5 */
-  --about-photo-max: 26.25rem;     /* phones: the photo on top, full width up to this */
   --about-photo-radius: 1.125rem;
   --about-dither-dark: #122022; /* the portrait's 4x4 Bayer dither: the two inks, block size in px, hover lerp */
   --about-dither-light: #dce6e4;
@@ -537,7 +538,9 @@
   --life-caption-shadow: 0 1px 0.5rem rgba(0, 0, 0, 0.45);
   --life-radius: 1rem;                                  /* photo tiles */
   --life-gap: var(--space-4);                           /* between tiles */
-  --life-block-gap: var(--space-9);                     /* between the opener and the rows */
+  --life-block-gap: var(--space-5);                     /* between the opener and the photos */
+  --life-grid-gap: var(--space-3);                      /* phones: between the 2×2 grid's tiles */
+  --life-cue-gap: var(--space-4);                       /* the Spotify block to "say hi" */
 }
 
 /* EDITORIAL run · lane A: script face, line art, section openers, hero (shared by every lane) */
@@ -596,7 +599,7 @@
   --hero-detail-label: #586867;
   --hero-strip-pad: 0.9rem 1.1rem 1rem;
   --hero-photo-radius: 0.9rem;
-  --hero-photo-aspect: 0.8;                  /* 4:5, mobile */
+  --hero-photo-aspect: 2 / 3;                /* desktop frame; phones let the photo fill what the text leaves of 100svh */
   --hero-photo-pos: center 20%;
   --hero-photo-tint: linear-gradient(to bottom, rgba(220, 230, 228, 0.18), transparent 40%);
   --hero-photo-tint-blend: multiply;
@@ -605,7 +608,8 @@
 /* EDITORIAL run · lane B: About (new tokens go here) */
 :root {
   --about-gap: 3.5rem;                                    /* the portrait | the short version */
-  --about-stack-gap: 2rem;                              /* phones: the photo to the label */
+  --about-stack-gap: var(--space-4);                    /* phones: the floated portrait to the text beside it */
+  --about-photo-w-phone: 40%;                           /* phones: the portrait's share of the column */
   --about-label-size: 0.75rem;          /* "THE SHORT VERSION", mono */
   --about-label-track: 0.12em;
   --about-label-lh: 1;
@@ -622,6 +626,8 @@
   --about-p1-gap: 1.125rem;                                 /* the lead to the first paragraph */
   --about-p2-gap: 1rem;                                 /* between the paragraphs */
   --about-love-gap: 3rem;                               /* the portrait | short version row to the love line */
+  --about-pad-top: var(--space-8);                        /* the panel's top line to the opener */
+  --about-take-gap: var(--space-7);                       /* the love line to "Take a look" */
 
   /* the named links in the first paragraph, and the one card they share */
   --about-link-color: var(--text-base);
@@ -674,13 +680,10 @@
 
 /* EDITORIAL run · lane D: Life rows (new tokens go here) */
 :root {
-  --life-row-h: 13.75rem;                                  /* photo row height; tile width follows each photo's aspect */
-  --life-speed-1: 36;                                   /* row drift, px per second */
-  --life-speed-2: 26;
-  --life-speed-3: 31;
+  --life-row-h: 14rem;                                  /* desktop: the drifting row's height; tile width follows each photo's aspect */
+  --life-speed: 36;                                     /* row drift, px per second */
   --life-hover-lerp: 0.06;                              /* how fast a hovered row eases to a stop */
   --life-fade: 5%;                                      /* edge fade of a row */
-  --life-row-gap: var(--space-8);                       /* between rows */
 }
 
 /* POLISH v3: the blue inline accent words (Cormorant Garamond italic 500, the font-accent class) sit at this size so
@@ -722,8 +725,8 @@
 
 /* SPOTIFY WIDGET · lane B */
 :root {
-  --spotify-gap-top: var(--space-8);                    /* above the block, after the last Life row */
-  --spotify-grid-gap: var(--space-7);
+  --spotify-gap-top: var(--space-5);                    /* above the block, after the photos */
+  --spotify-grid-gap: var(--space-4);                   /* phones: the heading to the card; desktop: the columns */
   --spotify-card-w: 23.125rem;
   --spotify-h: calc(2.5rem * 1.15);                     /* Instrument Serif; TITLES: × 1.15 on phones, × 1.35 on desktop */
   --spotify-sub: 0.9375rem;                             /* 15px */
@@ -827,7 +830,7 @@
   --hero-bg-mask-solid: 30%;                 /* phones: opaque down to here from the top, then fades into the mist by --hero-bg-mask-end */
   --hero-bg-mask-end: 58%;
   --hero-bg-drift: 0.75rem;                     /* the photo rises this far over the hero's scroll */
-  --hero-bg-height-mobile: 40vh;             /* phones: a band under the portrait, opaque at the top, fading down */
+  --hero-bg-height-mobile: 18vh;             /* phones: a band under the portrait, opaque at the top, fading down */
   --hero-bg-clear-mobile: calc(var(--hero-bg-height-mobile) * 0.53); /* phones: the text starts below the part of the band that is still opaque enough to read the photo */
   --hero-bg-width: 52%;                      /* desktop: the spire's box, from the left edge of the left half */
   /* desktop: solid at the left edge, fading over 40% of the box and fully clear by 88.5% of it (= 46% of the half, where
@@ -900,8 +903,12 @@
     --overlay-title: 4.5rem;
 
     --fs-opener-title: 10.625rem;
-    --opener-pad-top: 5.625rem;
-    --opener-pad-bottom: 2.5rem;
+    --opener-pad-top: 3.5rem;
+    --opener-pad-bottom: 1.5rem;
+    --opener-sub-gap: 1.75rem;
+    --opener-orn-gap: 1.25rem;
+    --opener-globe-top: 1rem;                 /* moved up with the padding, so the rule still crosses the title */
+    --about-pad-top: var(--space-6);
 
     --fs-hero-name: 7.56rem;
     --fs-hero-line-desktop: 2rem;
@@ -913,7 +920,10 @@
     --about-body-size: 1.37rem;
 
 
-    --life-row-h: 21.25rem;
+    --life-block-gap: var(--space-7);
+    --life-cue-gap: var(--space-6);
+    --spotify-gap-top: var(--space-7);
+    --spotify-grid-gap: var(--space-7);
 
     --ft-pad-x: calc(var(--page-inset) + 3rem);
   }
@@ -926,14 +936,37 @@
 @media not all and (min-width: 900px) and (orientation: landscape) {
   :root {
     --hero-photo-max-h: max(60svh, 22.5rem);   /* the stacked hero's portrait stops growing with the width, so the text stays near the fold on tablets */
+    --hero-photo-min-h: 12rem;                 /* CONDENSE: the photo takes what the text leaves of 100svh, never less than this */
+    --hero-bottom-gap-mobile: var(--space-5);
+    --hero-pad-bottom-mobile: var(--space-5);
+    --hero-line-gap: var(--space-4);
+    --hero-details-gap: var(--space-5);
+
+    /* CONDENSE: shorter openers (About, Life) and a tighter About on phones. The globes are hidden here, so the globe
+       top only places the rule, just under the smaller title. */
+    --fs-opener-title: 5.5rem;
+    --opener-pad-top: 1.75rem;
+    --opener-pad-bottom: 0.5rem;
+    --opener-sub-gap: 1.25rem;
+    --opener-orn-gap: 1rem;
+    --opener-globe-top: -0.4375rem;
+    --about-pad-top: var(--space-2);
+    --about-opener-gap: var(--space-4);
+    --about-lead-size: 1.375rem;
+    --about-lead-gap: 0.625rem;
+    --about-p1-gap: 0.875rem;
+    --about-p2-gap: 0.75rem;
+    --about-body-size: 1rem;
+    --about-body-lh: 1.55;
+    --about-love-gap: 1.75rem;
+    --about-take-gap: var(--space-5);
+    --fs-love: clamp(2.25rem, 5vw, 3.5rem);
     --hero-pad-x-mobile: clamp(24px, 5vmin, 56px);
     --fs-hero-name-mobile: clamp(64px, 10vmin, 100px);
     --fs-hero-meta: clamp(0.6875rem, 1.5vmin, 0.875rem);
     --fs-hero-line: clamp(1.375rem, 2.6vmin, 1.875rem);
     --fs-hero-detail-label: clamp(0.6875rem, 1.5vmin, 0.875rem);
     --fs-hero-detail-value: clamp(1.0625rem, 2.2vmin, 1.5rem);
-    --about-photo-max: clamp(420px, 52vmin, 560px);
-    --about-stack-gap: clamp(32px, 5vmin, 56px);
     --deck-gutter: clamp(28px, 5vmin, 56px);
     --deck-name-phone: clamp(34px, 5.4vmin, 56px);
     --ft-pad-x-sm: clamp(20px, 4vmin, 40px);

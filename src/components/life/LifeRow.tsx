@@ -4,20 +4,15 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import type { Photo } from "@content/site";
-import { DESKTOP_QUERY } from "@/lib/constants";
 import { isFilled } from "@/lib/content";
 import { prefersReducedMotion, whenNearToggle } from "@/lib/motion";
 import { readToken } from "@/lib/tokens";
 import s from "./life.module.css";
 
-// Row heights in px for the image `sizes` hint; they match --life-row-h (desktop layout and phone layout).
-const ROW_H = 340;
-const ROW_H_PHONE = 220;
+// The row height in px at the 1512 × 982 desktop design size, for the image `sizes` hint; it matches --life-row-h.
+const ROW_H = 224;
 
-const sizesFor = (p: Photo) => {
-  const aspect = p.width / p.height;
-  return `${DESKTOP_QUERY} ${Math.round(ROW_H * aspect)}px, ${Math.round(ROW_H_PHONE * aspect)}px`;
-};
+const sizesFor = (p: Photo) => `${Math.round((ROW_H * p.width) / p.height)}px`;
 
 // One photo row. The photos repeat in the same track; the track drifts left and wraps by one set, so the loop is
 // seamless. A short row repeats until a set plus the viewport fits. The extra sets are aria-hidden and use the same

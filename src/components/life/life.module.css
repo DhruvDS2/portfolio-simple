@@ -1,10 +1,30 @@
-.kicker {
-  font-size: var(--section-kicker);
+/* Phones: a 2×2 grid. Desktop: the drifting row. */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--life-grid-gap);
 }
 
-.h3 {
-  font-size: var(--life-h3);
-  line-height: var(--lh-heading);
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--life-radius);
+  background: var(--media);
+}
+
+.desktopOnly {
+  display: none;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .phoneOnly {
+    display: none;
+  }
+
+  .desktopOnly {
+    display: block;
+  }
 }
 
 .viewport {

@@ -9,7 +9,7 @@
   --accent: var(--sand);
   --line: var(--exp-rule);
   --border: var(--exp-rule);
-  padding: var(--section-pad) 0 var(--space-9);
+  padding: var(--exp-pad-top) 0 var(--exp-pad-bottom);
   color: var(--text);
 }
 

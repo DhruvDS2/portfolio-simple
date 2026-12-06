@@ -5,15 +5,13 @@
 }
 
 .read {
-  padding: var(--space-8) var(--container-pad) 0;
+  padding: var(--about-pad-top) var(--container-pad) 0;
   color: var(--text);
 }
 
-/* Phones: the portrait on top, then the short version. */
+/* Phones: a small portrait floats right and the short version wraps around it. */
 .row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--about-stack-gap);
+  display: flow-root;
   margin-top: var(--about-opener-gap);
 }
 
@@ -185,7 +183,9 @@
 
 .portrait {
   position: relative;
-  width: min(var(--about-photo-max), 100%);
+  float: right;
+  width: var(--about-photo-w-phone);
+  margin: 0 0 var(--space-3) var(--about-stack-gap);
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--about-photo-radius);
@@ -221,7 +221,7 @@
 }
 
 .take {
-  margin-top: var(--space-7);
+  margin-top: var(--about-take-gap);
 }
 
 .arrow {
@@ -237,12 +237,15 @@
 /* Desktop layout: the portrait beside the short version, vertically centred. */
 @media (min-width: 900px) and (orientation: landscape) {
   .row {
+    display: grid;
     grid-template-columns: var(--about-photo-w) minmax(0, 1fr);
     align-items: center;
     gap: var(--about-gap);
   }
 
   .portrait {
+    float: none;
     width: 100%;
+    margin: 0;
   }
 }

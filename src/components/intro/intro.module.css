@@ -11,8 +11,9 @@
 
 .photo {
   position: relative;
+  flex: 1 1 0;
   width: 100%;
-  aspect-ratio: var(--hero-photo-aspect);
+  min-height: var(--hero-photo-min-h);
   max-height: var(--hero-photo-max-h);
   overflow: hidden;
 }
@@ -36,7 +37,7 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  flex: 1;
+  flex: none;
   flex-direction: column;
   padding: var(--hero-bg-clear-mobile) var(--hero-pad-x-mobile) var(--hero-pad-bottom-mobile) var(--hero-pad-left-mobile);
 }
@@ -75,7 +76,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-top: var(--space-6);
+  margin-top: var(--hero-bottom-gap-mobile);
 }
 
 .meta {
@@ -156,6 +157,7 @@
     align-self: center;
     width: auto;
     height: 85%;
+    aspect-ratio: var(--hero-photo-aspect);
     border-radius: var(--hero-photo-radius);
   }
 
