@@ -25,7 +25,7 @@ function returning(): boolean {
   return isSectionId(decodeURIComponent(window.location.hash.slice(1)));
 }
 
-// A 50/50 grid: the portrait full bleed on the right, the details on the left (on top on mobile, the portrait first). The
+// A 50/50 grid: the portrait on the right, the details on the left (stacked on phones: the details first, then the portrait). The
 // Dallas pill (children) tops the left column. The name is painted in its final form from the first frame (it is the LCP);
 // once the preloader has left, the rest rises in behind it.
 export function Intro({ name, line, meta, details, portrait, children }: Props) {
@@ -84,8 +84,6 @@ export function Intro({ name, line, meta, details, portrait, children }: Props) 
 
   return (
     <section ref={root} data-intro="pending" aria-labelledby="intro-name" className={s.root}>
-      <div className={s.photo}>{portrait}</div>
-
       <div className={s.text}>
         <div ref={bg} aria-hidden="true" className={s.bg}>
           <div ref={drift} className={s.drift}>
@@ -117,6 +115,8 @@ export function Intro({ name, line, meta, details, portrait, children }: Props) 
           </dl>
         </div>
       </div>
+
+      <div className={s.photo}>{portrait}</div>
     </section>
   );
 }

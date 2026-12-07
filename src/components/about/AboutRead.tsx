@@ -5,7 +5,7 @@ import { DitherPortrait } from "./DitherPortrait";
 import { ShortVersion } from "./ShortVersion";
 import a from "./about.module.css";
 
-// About in normal flow: the opener, then the dithered B&W portrait beside the short version, vertically centred, rising
+// About in normal flow: the opener, then the dithered B&W portrait beside the short version (above it on phones), rising
 // in once as it is scrolled to (revealOnce). Reduced motion, or no JS: all of it shown, the portrait as the plain photo.
 export function AboutRead({ about, label }: { about: (typeof site)["about"]; label: string }) {
   return (
