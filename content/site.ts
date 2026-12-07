@@ -196,7 +196,7 @@ export const site = {
         labels: { assay: "assay.run", kindling: "kindling.dashboard", phonegym: "phonegym.env", faxtract: "faxtract.review", shadowdiff: "shadow-diff.run" },
       },
     },
-    experience: { kicker: "03 · Experience", title: "Where I've *worked*" }, // KALEIDA ROWS: the section header (*…* in the accent face, sand here)
+    experience: { title: "Experience", heading: "Where I've *worked*" }, // the section header, as the Projects deck's: the script word, then the serif line (*…* in the accent face, sand here)
     life: {
       title: "Life", // the opener (SectionOpener)
       sub: "People, cities and food / off the keyboard", // two lines, split on " / "

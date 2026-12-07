@@ -20,11 +20,13 @@
   padding: var(--space-9) var(--deck-gutter) var(--section-pad);
 }
 
+/* Centred on phones, left-aligned on desktop. */
 .head {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--deck-head-gap);
+  text-align: center;
 }
 
 /* "Projects" in Imperial Script over a small line-art globe */
@@ -532,6 +534,11 @@
 }
 
 @media (min-width: 900px) and (orientation: landscape) {
+  .head {
+    align-items: flex-start;
+    text-align: left;
+  }
+
   .building {
     margin-top: var(--space-3);
     font-size: var(--deck-building-fs);

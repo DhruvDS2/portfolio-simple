@@ -16,6 +16,7 @@
   --exp-rule: rgba(251, 246, 237, 0.14);    /* the 1px rule over each row */
   --exp-mark: 0.35;                         /* the "+" at both ends of each rule */
   --exp-dim: 0.6;                           /* dates, and the section's muted text */
+  --exp-line-art: color-mix(in srgb, var(--sand) 40%, transparent); /* the header's globe, as in the Projects head */
   --exp-pad-top: var(--space-9);            /* the sheet's top edge to the header */
   --exp-pad-bottom: var(--space-7);
   --exp-name: 2.9rem;
@@ -608,8 +609,8 @@
 /* EDITORIAL run · lane B: About (new tokens go here) */
 :root {
   --about-gap: 3.5rem;                                    /* the portrait | the short version */
-  --about-stack-gap: var(--space-4);                    /* phones: the floated portrait to the text beside it */
-  --about-photo-w-phone: 40%;                           /* phones: the portrait's share of the column */
+  --about-stack-gap: var(--space-5);                    /* phones: the portrait to the short version under it */
+  --about-photo-w-phone: min(80%, 20rem);               /* phones: the portrait, centred above the short version */
   --about-label-size: 0.75rem;          /* "THE SHORT VERSION", mono */
   --about-label-track: 0.12em;
   --about-label-lh: 1;
@@ -830,8 +831,7 @@
   --hero-bg-mask-solid: 30%;                 /* phones: opaque down to here from the top, then fades into the mist by --hero-bg-mask-end */
   --hero-bg-mask-end: 58%;
   --hero-bg-drift: 0.75rem;                     /* the photo rises this far over the hero's scroll */
-  --hero-bg-height-mobile: 18vh;             /* phones: a band under the portrait, opaque at the top, fading down */
-  --hero-bg-clear-mobile: calc(var(--hero-bg-height-mobile) * 0.53); /* phones: the text starts below the part of the band that is still opaque enough to read the photo */
+  --hero-bg-height-mobile: 18vh;             /* phones: a band at the top of the page, opaque at the top, fading down */
   --hero-bg-width: 52%;                      /* desktop: the spire's box, from the left edge of the left half */
   /* desktop: solid at the left edge, fading over 40% of the box and fully clear by 88.5% of it (= 46% of the half, where
      the text starts). .flip mirrors the photo, so this is 90deg in its coordinates for a 270deg fade on screen */
@@ -935,8 +935,9 @@
    it never overrides the desktop values. */
 @media not all and (min-width: 900px) and (orientation: landscape) {
   :root {
-    --hero-photo-max-h: max(60svh, 22.5rem);   /* the stacked hero's portrait stops growing with the width, so the text stays near the fold on tablets */
-    --hero-photo-min-h: 12rem;                 /* CONDENSE: the photo takes what the text leaves of 100svh, never less than this */
+    --hero-pad-top-mobile: 5.75rem;            /* PHONE: the name and details come first, clear of the fixed top bar */
+    --hero-photo-aspect-stacked: 4 / 5;        /* PHONE: the portrait under the details, head and shoulders */
+    --hero-photo-max-w-stacked: 30rem;         /* tablets: the portrait stops growing with the width */
     --hero-bottom-gap-mobile: var(--space-5);
     --hero-pad-bottom-mobile: var(--space-5);
     --hero-line-gap: var(--space-4);
