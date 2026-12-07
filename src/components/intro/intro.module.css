@@ -9,13 +9,16 @@
   overflow-x: clip;
 }
 
+/* A set width, not a stretch: WebKit sizes a stretched item's aspect-ratio from the width before its margins. */
 .photo {
   position: relative;
-  flex: 1 1 0;
-  width: 100%;
-  min-height: var(--hero-photo-min-h);
-  max-height: var(--hero-photo-max-h);
+  flex: none;
+  align-self: flex-start;
+  width: min(var(--hero-photo-max-w-stacked), 100% - var(--hero-pad-left-mobile) - var(--hero-pad-x-mobile));
+  margin: 0 0 var(--hero-pad-bottom-mobile) var(--hero-pad-left-mobile);
+  aspect-ratio: var(--hero-photo-aspect-stacked);
   overflow: hidden;
+  border-radius: var(--hero-photo-radius);
 }
 
 .photo::after {
@@ -39,7 +42,7 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  padding: var(--hero-bg-clear-mobile) var(--hero-pad-x-mobile) var(--hero-pad-bottom-mobile) var(--hero-pad-left-mobile);
+  padding: var(--hero-pad-top-mobile) var(--hero-pad-x-mobile) var(--hero-pad-bottom-mobile) var(--hero-pad-left-mobile);
 }
 
 .bg {
@@ -157,8 +160,8 @@
     align-self: center;
     width: auto;
     height: 85%;
+    margin: 0;
     aspect-ratio: var(--hero-photo-aspect);
-    border-radius: var(--hero-photo-radius);
   }
 
   .text {

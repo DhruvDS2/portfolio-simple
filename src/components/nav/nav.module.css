@@ -12,7 +12,8 @@
   }
 }
 
-/* The top bar: a centred frosted glass pill, always visible on desktop; on phones "Dhruv" and the Menu button spread across the gutters. */
+/* The top bar: a centred frosted glass pill, always visible on desktop; on phones "Dhruv" and the Menu button spread across the
+   gutters, each inset the same from the bar's ends, with the section in view named between them. */
 .bar {
   position: fixed;
   top: var(--topnav-top);
@@ -24,7 +25,7 @@
   justify-content: space-between;
   --bar-gap: var(--space-4);
   gap: var(--bar-gap);
-  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  padding: var(--space-1) var(--space-4);
   border-radius: var(--radius-pill);
   background: var(--topnav-bg);
   backdrop-filter: blur(var(--topnav-blur));
@@ -46,7 +47,25 @@
     left: 50%;
     translate: -50% 0;
     --bar-gap: var(--space-6);
+    padding-right: var(--space-1);
     padding-left: var(--space-5);
+  }
+}
+
+/* Phones: the section in view, centred in the bar (none over the hero). */
+.current {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  letter-spacing: var(--topnav-track);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: current-in var(--t-fast) var(--ease);
+}
+
+@keyframes current-in {
+  from {
+    opacity: 0;
   }
 }
 
@@ -101,6 +120,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .current {
+    animation: none;
+  }
+
   .link,
   .link::after {
     transition: none;
@@ -134,9 +157,10 @@
   }
 }
 
-/* The Dallas chip: collapsed it is zero wide and cancels its own flex gap; it expands once the hero has left the viewport. */
+/* The Dallas chip (desktop only): collapsed it is zero wide and cancels its own flex gap; it expands once the hero has left the
+   viewport. */
 .chip {
-  display: flex;
+  display: none;
   flex: none;
   max-width: 0;
   margin-left: calc(var(--bar-gap) * -1);
@@ -156,6 +180,10 @@
 }
 
 @media (min-width: 900px) and (orientation: landscape) {
+  .chip {
+    display: flex;
+  }
+
   .chip[data-on] {
     max-width: var(--chip-w);
   }

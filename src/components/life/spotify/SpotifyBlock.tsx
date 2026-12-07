@@ -10,7 +10,7 @@ export function SpotifyBlock({ heading }: { heading: ReactNode }) {
 
   return (
     <RevealBlock className={`px-(--container-pad) ${s.block}`}>
-      <div>
+      <div className={s.intro}>
         <Label as="p" className={s.kicker}>
           {label}
         </Label>

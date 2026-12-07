@@ -9,9 +9,8 @@
   color: var(--text);
 }
 
-/* Phones: a small portrait floats right and the short version wraps around it. */
+/* Phones: the portrait centred above the short version. */
 .row {
-  display: flow-root;
   margin-top: var(--about-opener-gap);
 }
 
@@ -183,9 +182,8 @@
 
 .portrait {
   position: relative;
-  float: right;
   width: var(--about-photo-w-phone);
-  margin: 0 0 var(--space-3) var(--about-stack-gap);
+  margin: 0 auto var(--about-stack-gap);
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--about-photo-radius);
@@ -244,7 +242,6 @@
   }
 
   .portrait {
-    float: none;
     width: 100%;
     margin: 0;
   }
