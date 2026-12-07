@@ -535,7 +535,7 @@ export const site = {
     {
       id: "cur",
       name: "CUR Research",
-      dates: "Sep 2025 – May 2026",
+      dates: "Sep 2025 – Dec 2025",
       role: "Undergraduate Researcher",
       org: "UT Dallas",
       description: "CUR decomposition: ~25% tighter error bounds for randomized CUR, and a CUR–Nyström hybrid prototype.",
