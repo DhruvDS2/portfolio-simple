@@ -64,6 +64,7 @@ export type Project = {
   tags: string[]; // the deck card's stack line, joined with " · " (empty = none shown)
   repo: string; // the card's and the overlay's "GitHub ↗" ("TODO" = not shown)
   demoUrl: string; // the overlay's "Live demo ↗" ("TODO" = not shown)
+  devpost?: string; // the card's and the overlay's "Devpost ↗" (unset = not shown)
   preview?: { src: string; poster: string }; // the demo clip (clip()): on the card it plays over the tile once the .mp4 exists; in the open project it plays with the poster, else `visual` shows
   tile?: { color: string; tagline: string; caption: string; detail: string }; // the card window's body: its colour and three corners (the title is the fourth)
   problem: string;
@@ -181,6 +182,7 @@ export const site = {
       moreOnGithub: "More on GitHub", // the pill after the last card (links to the GitHub social)
       github: "GitHub", // the card's and the open overlay's links
       liveDemo: "Live demo",
+      devpost: "Devpost",
       clickToOpen: "Click to open", // the card footer
       closeCard: "Close project",
       building: "Currently building", // a "building" project's tile tagline and detail-view pill
@@ -298,7 +300,7 @@ export const site = {
       oneLiner: "A robustness bench for web agents where success is a SQL query, not a guess.",
       role: "Solo build",
       stack: ["Python", "FastAPI", "SQLite", "Jinja2", "Anthropic API", "Solari", "pytest"],
-      links: [{ label: "GitHub", href: "TODO" }],
+      links: [{ label: "GitHub", href: "https://github.com/DhruvDS2/assay" }],
       media: ph("groundtruth.jpg", "Assay run report"),
       tile: { color: "#122022", tagline: "Web agents, stress-tested", caption: "Breaks agents on purpose.", detail: "BENCH / 01" },
       preview: clip("assay"),
@@ -328,7 +330,7 @@ export const site = {
       oneLiner: "Finds the free schools ready to buy and the paying ones about to churn, from usage data alone.",
       role: "Solo build",
       stack: ["Python", "DuckDB", "SQL", "FastAPI", "n8n", "Slack", "Streamlit", "pytest"],
-      links: [{ label: "GitHub", href: "TODO" }],
+      links: [{ label: "GitHub", href: "https://github.com/DhruvDS2/kindling" }],
       media: ph("kindling.jpg", "Kindling dashboard"),
       tile: { color: "#E8B04B", tagline: "PQL + churn", caption: "Who's ready to buy, who's slipping.", detail: "200 SCHOOLS" },
       preview: clip("kindling"),
@@ -357,11 +359,11 @@ export const site = {
       oneLiner: "A fake phone for testing AI agents on mobile tasks, graded on the phone's real state.",
       role: "Solo build",
       stack: ["Python", "Pydantic", "PyYAML", "FastAPI", "pytest", "mypy"],
-      links: [],
+      links: [{ label: "GitHub", href: "https://github.com/DhruvDS2/phonegym" }],
       media: ph("phonegym.jpg", "PhoneGym"),
       tile: { color: "#2B6C8A", tagline: "RL environment", caption: "A whole phone, for agents.", detail: "GRAPH ENV" },
       tags: ["Python", "Pydantic", "PyYAML", "FastAPI"],
-      repo: "TODO",
+      repo: "https://github.com/DhruvDS2/phonegym",
       demoUrl: "TODO",
       problem: "", built: "", howItWorks: "", results: [], next: "",
     },
@@ -408,12 +410,13 @@ export const site = {
       oneLiner: "A legacy COBOL rewrite system with shadow-mode testing, built at HackUTD 2026.",
       role: "UI and demo, with Aadit",
       stack: ["NVIDIA Nemotron", "TODO"],
-      links: [{ label: "Devpost", href: "https://devpost.com/dhruvds" }],
+      links: [{ label: "Devpost", href: "https://devpost.com/software/asdf-k20xya" }],
       media: ph("arguslabs.jpg", "ArgusLabs shadow-diff UI"),
       tile: { color: "#1F3A33", tagline: "HackUTD 2026", caption: "Legacy in, parity out.", detail: "COBOL → MODERN" },
       tags: ["Agents", "UI"],
       repo: "TODO",
       demoUrl: "TODO",
+      devpost: "https://devpost.com/software/asdf-k20xya",
       problem: "Rewriting legacy COBOL is risky because nobody can say for sure the new code behaves the same.",
       built: "A shadow-diff system that runs old and new side by side and routes disagreements to a human on Slack.",
       howItWorks: "TODO: Dhruv to describe.",
@@ -497,10 +500,10 @@ export const site = {
       oneLiner: "Computer graphics final project, CS 4361.",
       role: "TODO",
       stack: ["C++", "TODO"],
-      links: [],
+      links: [{ label: "GitHub", href: "https://github.com/DhruvDS2/gsplat" }],
       media: ph("gaussian-splatting.jpg", "Gaussian Splatting render"),
       tags: ["C++"],
-      repo: "TODO",
+      repo: "https://github.com/DhruvDS2/gsplat",
       demoUrl: "TODO",
       problem: "", built: "", howItWorks: "", results: [], next: "",
     },

@@ -259,9 +259,10 @@ export function ProjectOverlay() {
   const p = panels[i];
   const ui = site.ui.projects;
   const links = [
-    p.repo ? { label: ui.github, href: p.repo, solid: true } : null,
-    p.demoUrl ? { label: ui.liveDemo, href: p.demoUrl, solid: false } : null,
-  ].filter((l): l is { label: string; href: string; solid: boolean } => l !== null);
+    p.repo ? { label: ui.github, href: p.repo } : null,
+    p.devpost ? { label: ui.devpost, href: p.devpost } : null,
+    p.demoUrl ? { label: ui.liveDemo, href: p.demoUrl } : null,
+  ].filter((l): l is { label: string; href: string } => l !== null);
 
   return createPortal(
     <div
@@ -314,8 +315,8 @@ export function ProjectOverlay() {
           )}
           {links.length > 0 && (
             <p data-overlay-item className={css.links}>
-              {links.map((l) => (
-                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" data-cursor="open" className={l.solid ? `${css.btn} ${css.solid}` : css.btn}>
+              {links.map((l, n) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" data-cursor="open" className={n === 0 ? `${css.btn} ${css.solid}` : css.btn}>
                   {l.label} <span aria-hidden="true">↗</span>
                 </a>
               ))}

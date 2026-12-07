@@ -23,6 +23,7 @@ export type Card = {
   tile: TileText;
   building?: true;
   repo?: string;
+  devpost?: string;
 };
 
 // The open overlay: the card plus the case-study fields.
@@ -52,6 +53,7 @@ function toCard(p: Project): Card {
   if (stack.length) card.stackLine = stack.join(" · ");
   if (stats.length) card.stats = stats;
   if (isFilled(p.repo)) card.repo = p.repo;
+  if (isFilled(p.devpost)) card.devpost = p.devpost;
   if (p.preview && hasMedia(p.preview.src)) card.clip = hasMedia(p.preview.poster) ? { ...p.preview } : { src: p.preview.src };
   return card;
 }

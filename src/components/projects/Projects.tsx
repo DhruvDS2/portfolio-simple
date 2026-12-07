@@ -513,6 +513,11 @@ function DeckCard({ card, index, ref }: { card: Card; index: number; ref: (el: H
             {ui.github} <span aria-hidden="true">↗</span>
           </a>
         )}
+        {card.devpost && (
+          <a href={card.devpost} target="_blank" rel="noopener noreferrer" data-cursor="open" className={css.git}>
+            {ui.devpost} <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </p>
       <span aria-hidden="true" className={css.shade} />
     </li>

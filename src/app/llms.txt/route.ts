@@ -35,6 +35,7 @@ export function GET() {
         ...(stack.length ? [`${ui.projects.meta.stack}: ${stack.join(", ")}`] : []),
         ...p.results.filter((r) => isFilled(r.value) && isFilled(r.caption)).map((r) => `- ${r.value} ${r.caption}`),
         ...(isFilled(p.repo) ? [`${ui.projects.github}: ${p.repo}`] : []),
+        ...(isFilled(p.devpost) ? [`${ui.projects.devpost}: ${p.devpost}`] : []),
         ...(isFilled(p.demoUrl) ? [`${ui.projects.liveDemo}: ${p.demoUrl}`] : []),
         "",
       ];
