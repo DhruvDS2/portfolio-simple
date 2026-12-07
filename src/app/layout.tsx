@@ -18,6 +18,13 @@ export const metadata: Metadata = {
   description: `${site.name}. ${site.intro.tagline}`,
   openGraph: { title: site.name, description: site.intro.tagline, type: "website", url: "/" },
   alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } },
+  icons: {
+    icon: [
+      { url: "/icon.png?v=2", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=2", sizes: "32x32" },
+    ],
+    apple: "/apple-icon.png?v=2",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
