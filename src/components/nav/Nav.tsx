@@ -292,6 +292,11 @@ export function Nav() {
               </li>
             ))}
         </ul>
+        {active && (
+          <span key={active} aria-hidden="true" className={`${n.current} font-mono text-label leading-body font-semibold uppercase desktop:hidden`}>
+            {site.ui.sections[active]}
+          </span>
+        )}
         <LocatedChip />
         <a href="/#hi" onClick={hi} className={`${n.hi} hidden font-mono text-label leading-body font-semibold uppercase desktop:inline-block`}>
           {site.ui.sections.hi}

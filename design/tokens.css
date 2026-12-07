@@ -540,7 +540,6 @@
   --life-radius: 1rem;                                  /* photo tiles */
   --life-gap: var(--space-4);                           /* between tiles */
   --life-block-gap: var(--space-5);                     /* between the opener and the photos */
-  --life-grid-gap: var(--space-3);                      /* phones: between the 2×2 grid's tiles */
   --life-cue-gap: var(--space-4);                       /* the Spotify block to "say hi" */
 }
 
@@ -681,8 +680,10 @@
 
 /* EDITORIAL run · lane D: Life rows (new tokens go here) */
 :root {
-  --life-row-h: 14rem;                                  /* desktop: the drifting row's height; tile width follows each photo's aspect */
-  --life-speed: 36;                                     /* row drift, px per second */
+  --life-row-h: 14rem;                                  /* desktop: each drifting row's height; tile width follows each photo's aspect */
+  --life-speed: 36;                                     /* the first row's drift, px per second */
+  --life-speed-2: 28;                                   /* the second row's, a little slower so the two never move as one */
+  --life-row-gap: var(--space-4);                       /* between the two stacked rows */
   --life-hover-lerp: 0.06;                              /* how fast a hovered row eases to a stop */
   --life-fade: 5%;                                      /* edge fade of a row */
 }
@@ -935,6 +936,8 @@
    it never overrides the desktop values. */
 @media not all and (min-width: 900px) and (orientation: landscape) {
   :root {
+    --life-row-h: 9.5rem;                      /* PHONE: the two stacked rows, shorter */
+    --life-row-gap: var(--space-3);
     --hero-pad-top-mobile: 5.75rem;            /* PHONE: the name and details come first, clear of the fixed top bar */
     --hero-photo-aspect-stacked: 4 / 5;        /* PHONE: the portrait under the details, head and shoulders */
     --hero-photo-max-w-stacked: 30rem;         /* tablets: the portrait stops growing with the width */

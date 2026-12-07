@@ -1,32 +1,5 @@
-/* Phones: a 2×2 grid. Desktop: the drifting row. */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--life-grid-gap);
-}
-
-.cell {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: var(--life-radius);
-  background: var(--media);
-}
-
-.desktopOnly {
-  display: none;
-}
-
-@media (min-width: 900px) and (orientation: landscape) {
-  .phoneOnly {
-    display: none;
-  }
-
-  .desktopOnly {
-    display: block;
-  }
-}
-
+/* Two drifting rows, stacked; each row's viewport pads above and below for the lift and the card, and pulls the next row
+   up by the same, so the rows sit --life-row-gap apart. */
 .viewport {
   position: relative;
   overflow: hidden;
@@ -163,6 +136,11 @@
 
 .tile[data-active] {
   z-index: 1;
+}
+
+/* The row with a lifted photo sits over the other row and its edge fades, so its card shows in full. */
+.viewport:has([data-active]) {
+  z-index: 4;
 }
 
 .tile[data-active] .lift {
