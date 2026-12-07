@@ -1,14 +1,10 @@
 import { Fragment } from "react";
-import Image from "next/image";
 import { site, type Photo } from "@content/site";
 import { SectionOpener } from "@/components/ornament/SectionOpener";
 import { RevealBlock } from "@/components/ui/Reveal";
 import { LifeRow } from "./LifeRow";
 import { SayHiCue } from "./SayHiCue";
 import { SpotifyBlock } from "./spotify/SpotifyBlock";
-import s from "./life.module.css";
-
-const GRID_TILES = 4;
 
 function AccentEmph({ text }: { text: string }) {
   return (
@@ -32,36 +28,20 @@ function interleave(rows: { photos: Photo[] }[]): Photo[] {
   return Array.from({ length: longest }, (_, i) => rows.flatMap((r) => (r.photos[i] ? [r.photos[i]] : []))).flat();
 }
 
-// CONDENSE: one drifting row on desktop, a 2×2 grid on phones; the opener's sub names the three kinds of photo.
+// Two drifting rows, stacked, on every screen: the photos taken in turn and dealt to the rows alternately, so both mix all
+// three kinds; the opener's sub names them.
 export function LifeSection() {
   const { title, sub, sayHiCue } = site.ui.life;
   const photos = interleave(site.life.rows);
+  const rows = [photos.filter((_, i) => i % 2 === 0), photos.filter((_, i) => i % 2 === 1)];
 
   return (
     <section id="life" data-section="life" aria-label={site.ui.sections.life} className="pb-6">
       <SectionOpener title={title} sub={sub} />
 
-      <RevealBlock className={`mt-(--life-block-gap) ${s.desktopOnly}`}>
-        <LifeRow photos={photos} speedToken="--life-speed" />
-      </RevealBlock>
-
-      <RevealBlock className={`mt-(--life-block-gap) px-(--container-pad) ${s.phoneOnly}`}>
-        <ul className={s.grid}>
-          {photos.slice(0, GRID_TILES).map((photo) => (
-            <li key={photo.src} className={s.cell}>
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                sizes="50vw"
-                className={s.img}
-                style={photo.position ? { objectPosition: photo.position } : undefined}
-              />
-              {photo.caption && <span className={s.caption}>{photo.caption}</span>}
-            </li>
-          ))}
-        </ul>
+      <RevealBlock className="mt-(--life-block-gap) flex flex-col gap-(--life-row-gap)">
+        <LifeRow photos={rows[0]} speedToken="--life-speed" />
+        <LifeRow photos={rows[1]} speedToken="--life-speed-2" />
       </RevealBlock>
 
       <div className="mt-(--spotify-gap-top)">
