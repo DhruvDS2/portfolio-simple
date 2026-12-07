@@ -1,15 +1,35 @@
+/* minmax(0, …): the card's one-line titles must not widen the column past the screen; they end in "…" instead. */
 .block {
   position: relative;
   pointer-events: none;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spotify-grid-gap);
   align-items: start;
 }
 
 @media (min-width: 900px) and (orientation: landscape) {
   .block {
-    grid-template-columns: 1fr var(--spotify-card-w);
+    grid-template-columns: minmax(0, 1fr) var(--spotify-card-w);
+  }
+}
+
+/* Centred on phones, as the section heads above it; left-aligned on desktop. */
+.intro {
+  text-align: center;
+}
+
+.intro .sub {
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .intro {
+    text-align: left;
+  }
+
+  .intro .sub {
+    margin-inline: 0;
   }
 }
 
@@ -32,8 +52,9 @@
 .widget {
   pointer-events: auto;
   width: 100%;
+  min-width: 0;
   max-width: var(--spotify-card-w);
-  justify-self: start;
+  justify-self: center;
 }
 
 @media (min-width: 900px) and (orientation: landscape) {
