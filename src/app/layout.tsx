@@ -19,10 +19,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } },
   icons: {
     icon: [
-      { url: "/icon.png?v=2", type: "image/png", sizes: "512x512" },
-      { url: "/favicon.ico?v=2", sizes: "32x32" },
+      { url: "/icon.png?v=3", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=3", sizes: "32x32" },
     ],
-    apple: "/apple-icon.png?v=2",
+    apple: "/apple-icon.png?v=3",
   },
 };
 
