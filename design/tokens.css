@@ -25,7 +25,7 @@
   --exp-rule: var(--line-light);            /* the 1px rule over each row */
   --exp-mark: 0.35;                         /* the "+" at both ends of each rule */
   --exp-dim: 0.6;                           /* dates, and the section's muted text */
-  --exp-line-art: color-mix(in srgb, var(--sky) 40%, transparent); /* the header's globe, as in the Projects head */
+  --exp-line-art: color-mix(in srgb, var(--sky) 75%, transparent); /* the header's globe and rule, as in the Projects head */
   --exp-pad-top: var(--space-9);            /* the sheet's top edge to the header */
   --exp-pad-bottom: var(--space-7);
   --exp-name: 2.9rem;
@@ -849,10 +849,13 @@
 :root {
   --hero-bg-mask-on: #000;                   /* mask colours: only their alpha matters */
   --hero-bg-mask-off: transparent;
-  --hero-bg-mask-solid: 30%;                 /* phones: opaque down to here from the top, then fades into the hero ground by --hero-bg-mask-end */
-  --hero-bg-mask-end: 58%;
+  --hero-bg-mask-solid: 55%;                 /* phones: opaque down to here from the top, then fades into the hero ground by --hero-bg-mask-end */
+  --hero-bg-mask-end: 100%;
   --hero-bg-drift: 0.75rem;                     /* the photo rises this far over the hero's scroll */
-  --hero-bg-height-mobile: 18vh;             /* phones: a band at the top of the page, opaque at the top, fading down */
+  --hero-bg-height-mobile: 21rem;            /* phones: the crown on the right of the pill and the name, fading out above the line */
+  /* phones: clear over the 12rem the pill and the name take on the left, solid over the tower from 14rem (.flip mirrors the
+     photo, so the gradient's far end here is the screen's left) */
+  --hero-bg-mask-side-mobile: linear-gradient(90deg, var(--hero-bg-mask-on) calc(100% - 14rem), var(--hero-bg-mask-off) calc(100% - 12rem));
   --hero-bg-width: 52%;                      /* desktop: the spire's box, from the left edge of the left half */
   /* desktop: solid at the left edge, fading over 40% of the box and fully clear by 88.5% of it (= 46% of the half, where
      the text starts). .flip mirrors the photo, so this is 90deg in its coordinates for a 270deg fade on screen */

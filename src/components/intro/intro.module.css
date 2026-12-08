@@ -63,7 +63,8 @@
   position: absolute;
   inset: 0;
   transform: scaleX(-1);
-  mask-image: linear-gradient(180deg, var(--hero-bg-mask-on) var(--hero-bg-mask-solid), var(--hero-bg-mask-off) var(--hero-bg-mask-end));
+  mask-image: linear-gradient(180deg, var(--hero-bg-mask-on) var(--hero-bg-mask-solid), var(--hero-bg-mask-off) var(--hero-bg-mask-end)), var(--hero-bg-mask-side-mobile);
+  mask-composite: intersect;
 }
 
 .bgImage {
