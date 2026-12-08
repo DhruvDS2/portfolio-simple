@@ -25,7 +25,7 @@ export type LocatedCopy = {
 
 const LocatedPopover = lazy(preloadLocated);
 
-// The dark pill at the top left of the hero: "Located in / Dallas, Texas" and a sea blue circle with a globe line icon.
+// The ink pill at the top left of the hero: "Located in / Dallas, Texas" and a navy circle with a globe line icon.
 // It toggles the Dallas panel below it (the icon turns while it is open). Once the hero has left the viewport the pill
 // fades and lifts, and the nav's Dallas chip takes over: the chip opens the popover of everywhere Dhruv has lived, whose
 // code is fetched on that first open, so none of it is in the "/" first load.
