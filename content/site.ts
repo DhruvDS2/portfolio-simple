@@ -150,7 +150,7 @@ export const site = {
     email: "Email",
     menu: "Menu",
     close: "Close",
-    // FINAL-LAYOUT single scroll: section labels in order (numbers 01–05 come from src/lib/sections.ts)
+    // FINAL-LAYOUT single scroll: section labels in order
     sections: { about: "About", projects: "Projects", experience: "Experience", life: "Life", hi: "Say hi" },
     // FINAL-LAYOUT-V2 #5 "Located in Dallas" button + popover. The count comes from about.places, countries from their country field.
     located: {
@@ -206,8 +206,6 @@ export const site = {
     footer: {
       kicker: "Say hi", // SAY HI v3 (shown in caps)
       headline: "Say *hi.*", // *…* in the accent face
-      askPlaceholder: "Ask about Dhruv…",
-      askThen: "Then answer this:", // joins a typed question onto the ask-your-AI prompt
       askCaption: "or ask your AI about me", // NAVY run: the italic serif lead-in of the one-line AI links row
       emailLabel: "Email",
       copyright: "© Dhruv Sharma",

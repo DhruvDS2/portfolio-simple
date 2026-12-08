@@ -21,14 +21,6 @@
   --paper-75: color-mix(in srgb, var(--paper) 75%, transparent);   /* 7.5:1 on --navy */
   --paper-30: color-mix(in srgb, var(--paper) 30%, transparent);   /* non-text: hairlines and pill borders on navy */
 
-  /* the old stone ramp, now ink (Experience) and paper (Life) */
-  --stone-50: var(--paper);
-  --stone-100: var(--paper);
-  --stone-200: var(--line-dark);
-  --stone-800: var(--card-2);
-  --stone-900: var(--ink);
-  --sand: var(--sky);
-
   /* EXPERIENCE (Kaleida rows): five rows on --ink, the open one a --card-2 panel (experience/exp.module.css) */
   --exp-rule: var(--line-light);            /* the 1px rule over each row */
   --exp-mark: 0.35;                         /* the "+" at both ends of each rule */
@@ -40,8 +32,7 @@
   --exp-name-sm: 2rem;
   --exp-dates: 0.8125rem;                   /* phone sizes here; the desktop ones (the Koyal mock, scaled to the 2.9rem name) below */
   --exp-row-pad: 1.1rem;
-  --exp-head-inset: 1rem;                   /* the open row's head steps in, with its index and × */
-  --exp-index: 0.75rem;
+  --exp-head-inset: 1rem;                   /* the open row's head steps in, with its × */
   --exp-panel-radius: 0.9rem;
   --exp-panel-min-h: 13rem;
   --exp-panel-pad: 1.4rem;
@@ -386,7 +377,7 @@
   --loc-orb: 2.5rem;
 }
 
-/* PROJECTS DECK run (lane A): the stacked deck on mist and the Experience sheet that slides over it. */
+/* PROJECTS DECK run (lane A): the stacked deck on white and the Experience sheet that slides over it. */
 :root {
   --deck-step: 0.38;          /* scroll per step, in viewports (N cards + the GitHub hold + the sheet) */
   --deck-edge-gap: 1rem;      /* the deck's top edge sits this far under the heading's (scaled) bottom… */
@@ -407,7 +398,7 @@
   --deck-name: 2.5rem;
   --deck-name-phone: 2.125rem;
   --deck-name-tracking: -0.03em;
-  --deck-fs-meta: 0.625rem;       /* the kicker (else "01 / 05"), the stack line and the stat labels */
+  --deck-fs-meta: 0.625rem;       /* the kicker, the stack line and the stat labels */
   --deck-fs-sub: 0.9375rem;
   --deck-row-gap: 0.75rem;        /* phone: window / text / foot; desktop: text / foot */
   --deck-name-gap: 0.75rem;       /* the kicker line to the name */
@@ -558,7 +549,7 @@
 /* EVERYTHING v2 · lane D: Life (new tokens go here) */
 :root {
   --life-h3: calc(2.375rem * 1.15);                     /* row headings, Instrument Serif; TITLES: × 1.15 on phones, × 1.35 on desktop */
-  --section-kicker: calc(var(--fs-label) * 1.15);       /* the kicker over a section title (01 · LIFE); × 1.3 on desktop */
+  --section-kicker: calc(var(--fs-label) * 1.15);       /* the kicker over a section title; × 1.3 on desktop */
   --life-caption: 0.625rem;                             /* photo captions, mono 10px */
   --life-caption-color: var(--paper);
   --life-caption-shadow: 0 1px 0.5rem color-mix(in srgb, var(--ink) 45%, transparent);
@@ -823,21 +814,15 @@
 /* FOOTER v2 · lane A */
 :root {
   --footer-bg: var(--navy);
-  /* SAY HI v3: the footer keeps the v2 footer's total height, with the ticker band inside it */
-  --ft-h: 24.56rem;                         /* desktop: 360px at 1440×900 */
-  --ft-h-sm: min(40.7rem, 90svh);           /* phones: 651px at 390×844, never past 90% of the screen */
   --ft-col-line: color-mix(in srgb, var(--paper) 7%, transparent); /* the eight full-height column lines */
-  --ft-rule: 1.5px;                         /* the ask box, the email underline and the rule over the bottom row */
-  --ft-square: 2.1rem;
-  --ft-square-line: var(--paper-30);
+  --ft-rule: 1.5px;                         /* the email underline and the rule over the bottom row */
   --ft-kicker-track: 0.16em;
   --ft-head: 6.5rem;                        /* "Say hi." */
   --ft-head-sm: min(6.5rem, 22vw);
   --ft-email: 1.6rem;
   --ft-email-sm: min(1.6rem, 6vw);
-  --ft-ask-w: 16rem;
   --ft-gap: 1.5rem;
-  --ft-shift: 2.5rem;                       /* the reveal: the left block and the ask box slide in this far */
+  --ft-shift: 2.5rem;                       /* the reveal: the left block and the ask row slide in this far */
   --ft-center-delay: 200ms;
   --ft-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ft-text: var(--paper);
@@ -864,7 +849,7 @@
 :root {
   --hero-bg-mask-on: #000;                   /* mask colours: only their alpha matters */
   --hero-bg-mask-off: transparent;
-  --hero-bg-mask-solid: 30%;                 /* phones: opaque down to here from the top, then fades into the mist by --hero-bg-mask-end */
+  --hero-bg-mask-solid: 30%;                 /* phones: opaque down to here from the top, then fades into the hero ground by --hero-bg-mask-end */
   --hero-bg-mask-end: 58%;
   --hero-bg-drift: 0.75rem;                     /* the photo rises this far over the hero's scroll */
   --hero-bg-height-mobile: 18vh;             /* phones: a band at the top of the page, opaque at the top, fading down */
@@ -910,7 +895,6 @@
 @media (min-width: 900px) and (orientation: landscape) {
   :root {
     --exp-dates: 1rem;
-    --exp-index: 0.8rem;
     --exp-panel-pad: 2rem;
     --exp-frame: 1.35rem;
     --exp-role: 1.8rem;
