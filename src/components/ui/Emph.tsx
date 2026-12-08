@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-// Renders "*word*" in content strings as Instrument Serif italic; with `accent` it is the blue accent face (Cormorant italic).
+// Renders "*word*" in content strings as Instrument Serif italic; with `accent` it is the accent face (Cormorant italic, in --accent).
 export function Emph({ text, accent = false }: { text: string; accent?: boolean }) {
   const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean);
   return (

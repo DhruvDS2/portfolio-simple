@@ -48,7 +48,7 @@ export type VisualName = "assay" | "kindling" | "phonegym" | "faxtract" | "shado
 export type Project = {
   slug: string;
   title: string;
-  kicker: string;       // the card's mono line, e.g. "01 · WEB AGENTS · 2026" ("TODO" = not shown)
+  kicker: string;       // the card's mono line, e.g. "WEB AGENTS · 2026" ("TODO" = not shown)
   description: string;  // 2–3 sentences on the card: what it does and why it's hard ("TODO" = not shown)
   visual: VisualName | null; // the card's demo window (null = a title poster)
   subtitle?: string;    // PROJECTS DECK: the second line under the name on the deck card
@@ -150,7 +150,7 @@ export const site = {
     email: "Email",
     menu: "Menu",
     close: "Close",
-    // FINAL-LAYOUT single scroll: section labels in order (numbers 01–05 come from src/lib/sections.ts)
+    // FINAL-LAYOUT single scroll: section labels in order
     sections: { about: "About", projects: "Projects", experience: "Experience", life: "Life", hi: "Say hi" },
     // FINAL-LAYOUT-V2 #5 "Located in Dallas" button + popover. The count comes from about.places, countries from their country field.
     located: {
@@ -196,7 +196,7 @@ export const site = {
         labels: { assay: "assay.run", kindling: "kindling.dashboard", phonegym: "phonegym.env", faxtract: "faxtract.review", shadowdiff: "shadow-diff.run" },
       },
     },
-    experience: { title: "Experience", heading: "Where I've *worked*" }, // the section header, as the Projects deck's: the script word, then the serif line (*…* in the accent face, sand here)
+    experience: { title: "Experience", heading: "Where I've *worked*" }, // the section header, as the Projects deck's: the script word, then the serif line (*…* in the accent face, sky here)
     life: {
       title: "Life", // the opener (SectionOpener)
       sub: "People, cities and food / off the keyboard", // two lines, split on " / "
@@ -204,13 +204,11 @@ export const site = {
     },
     // FOOTER v2: the closing band (#hi). Mobile swaps in the short bottom-bar strings.
     footer: {
-      kicker: "06 · Say hi", // SAY HI v3 (shown in caps)
+      kicker: "Say hi", // SAY HI v3 (shown in caps)
       headline: "Say *hi.*", // *…* in the accent face
-      askPlaceholder: "Ask about Dhruv…",
-      askThen: "Then answer this:", // joins a typed question onto the ask-your-AI prompt
-      askCaption: "Ask your AI about me.", // under the box (shown in caps)
+      askCaption: "or ask your AI about me", // NAVY run: the italic serif lead-in of the one-line AI links row
       emailLabel: "Email",
-      copyright: "© 2026 Dhruv Sharma", // shown in caps
+      copyright: "© Dhruv Sharma",
       backToTop: "Back to top",
       cv: "CV", // the résumé square, shown once public/resume.pdf exists
     },
@@ -290,7 +288,7 @@ export const site = {
     {
       slug: "assay",
       title: "Assay",
-      kicker: "01 · WEB AGENTS · 2026",
+      kicker: "WEB AGENTS · 2026",
       description: "Assay runs web agents on a shop it owns and grades every run with SQL against the database, so a run passes only if the order really went through. Each case starts from an identical world, then the bench renames controls, adds decoy buttons or fires a 500 mid-checkout to see what breaks the agent. The hard part is honest grading: count every side effect, retry infrastructure errors but never agent mistakes, and report reliability over repeated trials.",
       visual: "assay",
       subtitle: "Eval harness",
@@ -302,7 +300,7 @@ export const site = {
       stack: ["Python", "FastAPI", "SQLite", "Jinja2", "Anthropic API", "Solari", "pytest"],
       links: [{ label: "GitHub", href: "https://github.com/DhruvDS2/assay" }],
       media: ph("groundtruth.jpg", "Assay run report"),
-      tile: { color: "#122022", tagline: "Web agents, stress-tested", caption: "Breaks agents on purpose.", detail: "BENCH / 01" },
+      tile: { color: "#060606", tagline: "Web agents, stress-tested", caption: "Breaks agents on purpose.", detail: "BENCH" },
       preview: clip("assay"),
       tags: ["Python", "FastAPI", "SQLite", "Anthropic API", "Solari"],
       repo: "https://github.com/DhruvDS2/assay",
@@ -320,7 +318,7 @@ export const site = {
     {
       slug: "kindling",
       title: "Kindling",
-      kicker: "02 · GTM ANALYTICS · 2026",
+      kicker: "GTM ANALYTICS · 2026",
       description: "Kindling scores K-12 schools from product usage: which free schools are ready to buy, and which paying ones are slipping before renewal, each with its top three reasons. The hard part is the school calendar, since every winter break looks like churn to a naive model, so activity is counted in instructional days. It is backtested on a simulated year of 200 schools with hidden outcomes, and integrity tests keep the scorer from reading them.",
       visual: "kindling",
       subtitle: "GTM signals",
@@ -349,7 +347,7 @@ export const site = {
     {
       slug: "phonegym",
       title: "PhoneGym",
-      kicker: "03 · MOBILE AGENTS · 2026",
+      kicker: "MOBILE AGENTS · 2026",
       description: "PhoneGym is a simulated phone for testing AI agents: mock apps declared as screen graphs over one typed state, a reset/observe/step interface, and checkers that grade the phone's final state instead of the agent's claim. The hard part is determinism, since the same seed and actions must give the same trajectory or a failure can't be pinned on the agent. Early build: the state model and screen-graph validation are in, and the apps and eval runner come next.",
       visual: "phonegym",
       subtitle: "Agent environment",
@@ -361,7 +359,7 @@ export const site = {
       stack: ["Python", "Pydantic", "PyYAML", "FastAPI", "pytest", "mypy"],
       links: [{ label: "GitHub", href: "https://github.com/DhruvDS2/phonegym" }],
       media: ph("phonegym.jpg", "PhoneGym"),
-      tile: { color: "#2B6C8A", tagline: "RL environment", caption: "A whole phone, for agents.", detail: "GRAPH ENV" },
+      tile: { color: "#153177", tagline: "RL environment", caption: "A whole phone, for agents.", detail: "GRAPH ENV" },
       tags: ["Python", "Pydantic", "PyYAML", "FastAPI"],
       repo: "https://github.com/DhruvDS2/phonegym",
       demoUrl: "TODO",
@@ -370,7 +368,7 @@ export const site = {
     {
       slug: "faxtract",
       title: "Faxtract",
-      kicker: "04 · HEALTHCARE AI · 2026",
+      kicker: "HEALTHCARE AI · 2026",
       description: "Faxtract reads faxed radiology referrals with Claude vision, verifies insurance over X12 270/271, checks prior auth with RAG over payor policies and sends HL7 orders to a mock RIS. The hard part is a model that can be confidently wrong, so a LangGraph pipeline pauses for a human whenever validation, coverage or prior-auth rules fail, then resumes from a Postgres checkpoint. All data is synthetic.",
       visual: "faxtract",
       subtitle: "Referral intake",
@@ -400,7 +398,7 @@ export const site = {
     {
       slug: "arguslabs",
       title: "ArgusLabs",
-      kicker: "05 · LEGACY CODE · 2026",
+      kicker: "LEGACY CODE · 2026",
       description: "A legacy COBOL rewrite system that runs the old and new code side by side in shadow mode and routes every disagreement to a human on Slack. Rewriting COBOL is risky because nobody can say for sure the new code behaves the same. Built at HackUTD 2026 with Aadit, using NVIDIA Nemotron.",
       visual: "shadowdiff",
       subtitle: "Legacy rewrite",

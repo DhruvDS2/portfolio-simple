@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { site } from "@content/site";
 import { ScrollProvider } from "@/lib/scroll";
 import { TransitionProvider } from "@/lib/transition";
-import { Grain } from "@/components/grain/Grain";
 import { Cursor } from "@/components/cursor/Cursor";
 import { Nav } from "@/components/nav/Nav";
 import { Header } from "@/components/shell/Header";
@@ -33,7 +32,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="bg-bg text-text">
         <a
           href="#main"
-          className="sr-only font-sans focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-(--z-preloader) focus:bg-bg focus:px-4 focus:py-2"
+          data-scheme="dark"
+          className="sr-only font-sans text-text focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-(--z-preloader) focus:bg-bg focus:px-4 focus:py-2"
         >
           {site.ui.skipToContent}
         </a>
@@ -54,7 +54,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </ScrollProvider>
         </TransitionProvider>
         <Cursor />
-        <Grain />
       </body>
     </html>
   );

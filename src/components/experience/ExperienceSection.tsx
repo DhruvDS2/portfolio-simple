@@ -5,7 +5,7 @@ import { RevealBlock } from "@/components/ui/Reveal";
 import { Rows } from "./Rows";
 import s from "./exp.module.css";
 
-// KALEIDA ROWS: the section header (as the Projects deck's), then one row per role, oldest → newest, on stone in normal flow.
+// KALEIDA ROWS: the section header (as the Projects deck's), then one row per role, oldest → newest, on ink in normal flow.
 export function ExperienceSection() {
   const { title, heading } = site.ui.experience;
   return (

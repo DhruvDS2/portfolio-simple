@@ -21,7 +21,6 @@ const REST_MS = 400;
 const STEPS = N + 2; // N cards, the GitHub hold, the sheet into Experience
 const ui = site.ui.projects;
 const github = site.socials.find((s) => s.label === "GitHub")?.href;
-const pad = (n: number) => String(n).padStart(2, "0");
 const STEP_IDS = [...cards.map((c) => c.slug), "github"].map(deckAnchorId); // steps 1…N + 1
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -30,8 +29,9 @@ const num = (name: string) => parseFloat(readToken(name));
 
 // #projects is a stacked deck: one pinned ScrollTrigger (id DECK_TRIGGER_ID, its start is step 0) whose progress runs
 // over N + 2 steps. Card k rises over step k and then stacks back under the next ones; the GitHub pill fades in over
-// step N + 1; over the last step the Experience panel slides up over the shaded deck as a sheet and lands exactly where
-// the pin lets go, where the Experience rows begin. Over the screen before the pin (About fading out) the heading rises
+// step N + 1; over the last step the Experience panel slides up over the last card as a sheet and lands exactly where
+// the pin lets go, where the Experience rows begin: clipped to an inset with round top corners that eases to square as
+// it lands, while the last card scales, lifts and darkens under it and the Experience heading and rows fade up in turn. Over the screen before the pin (About fading out) the heading rises
 // into place and card 1 starts rising. Everything is a function of the scroll position, so reverse plays it back
 // exactly. Sizes are read in px once per refresh (a touch screen re-reads them only when its width changes, never for
 // the address bar). Between gestures the page settles on a whole step (stageSnap). Once the reader is past it the deck
@@ -41,8 +41,6 @@ export function Projects() {
   const reduced = useReducedMotion();
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const inner = useRef<HTMLDivElement>(null);
-  const innerShade = useRef<HTMLSpanElement>(null);
   const head = useRef<HTMLDivElement>(null);
   const dots = useRef<HTMLDivElement>(null);
   const tap = useRef<HTMLDivElement>(null);
@@ -52,11 +50,9 @@ export function Projects() {
   useEffect(() => {
     const rootEl = root.current;
     const stageEl = stage.current;
-    const innerEl = inner.current;
-    const dimEl = innerShade.current;
     const headEl = head.current;
     const dotsEl = dots.current;
-    if (!rootEl || !stageEl || !innerEl || !dimEl || !headEl || !dotsEl) return;
+    if (!rootEl || !stageEl || !headEl || !dotsEl) return;
     const els = items.current.filter((el): el is HTMLElement => !!el);
     const marks = anchors.current.filter((el): el is HTMLSpanElement => !!el);
     const place = () => {
@@ -77,17 +73,21 @@ export function Projects() {
     }
 
     const sheet = document.querySelector<HTMLElement>('[data-panel="experience"]');
+    const fades = sheet ? [...sheet.querySelectorAll<HTMLElement>("#experience > header > *, #experience > div > ol > li")] : [];
     const touch = window.matchMedia("(pointer: coarse)").matches;
     const m = { W: 0, H: 0, Hl: 0, step: 0, D: 0, headTop: 0, headH: 0 };
-    const k = { gap: 0, front: 0, ghBottom: 0, sy: 0, ss: 0, sd: 0, smax: 3, hs: 0, rise: 0, shift: 0, radius: 0, scale: 0, sLift: 0, sDim: 0 };
+    const k = { gap: 0, front: 0, ghBottom: 0, sy: 0, ss: 0, sd: 0, smax: 3, hs: 0, rise: 0, shift: 0, inset: 0, radius: 0, cardScale: 1, cardLift: 0, cardDim: 0, fadeY: 0, stagger: 0 };
+    let clipEase = (t: number) => t;
+    let cardEase = (t: number) => t;
     let mode: "deck" | "list" = "deck";
     let start = 0;
     let active = -1;
-    let radius = -1;
+    let clipped = "-";
     let tapOn: boolean | null = null;
     const shades = els.map((el) => el.querySelector<HTMLElement>(`.${css.shade}`));
     const shown = els.map(() => ({ transform: "", dim: "" }));
-    const last = { head: "", inner: "", innerDim: "", tap: "", sheet: "" };
+    const fadeShown = fades.map(() => ({ transform: "-", opacity: "-" }));
+    const last = { head: "", tap: "", sheet: "" };
 
     const measure = () => {
       const w = window.innerWidth;
@@ -131,11 +131,16 @@ export function Projects() {
         hs: num("--deck-head-scale"),
         rise: num("--deck-head-rise"),
         shift: num("--reveal-shift"),
+        inset: num("--sheet-inset"),
         radius: num("--sheet-radius"),
-        scale: num("--sheet-scale"),
-        sLift: num("--sheet-lift"),
-        sDim: num("--sheet-dim"),
+        cardScale: num("--sheet-card-scale"),
+        cardLift: num("--sheet-card-lift"),
+        cardDim: num("--sheet-card-dim"),
+        fadeY: num("--sheet-fade-y"),
+        stagger: num("--sheet-fade-stagger"),
       });
+      clipEase = gsap.parseEase(readToken("--sheet-clip-ease") || "power4.out");
+      cardEase = gsap.parseEase(readToken("--sheet-card-ease") || "sine.inOut");
     };
 
     const write = (el: HTMLElement, key: keyof typeof last, prop: "transform" | "opacity", value: string) => {
@@ -156,6 +161,9 @@ export function Projects() {
       const front = m.headTop + rise + m.headH * hs + k.gap + k.front;
 
       const pos = Math.min(p, N);
+      // The last step, as the sheet's own travel from the screen's bottom edge to its top: every effect of the step runs on it.
+      const travel = easeInOutCubic(clamp01(p - N - 1));
+      const c = cardEase(travel);
       els.forEach((el, i) => {
         const d = pos - (i + 1);
         let y: number;
@@ -170,6 +178,11 @@ export function Projects() {
           const arrive = i === 0 ? clamp01((p + pre) / (1 + pre)) : clamp01(d + 1);
           const lag = i === 0 ? Math.max(0, -p) * m.step : 0;
           y = Math.max(front, front + (m.H - front) * (1 - easeInOutCubic(arrive)) - lag);
+        }
+        if (i === N - 1 && c > 0) {
+          y -= k.cardLift * c;
+          s *= 1 - (1 - k.cardScale) * c;
+          dim += k.cardDim * c;
         }
         const transform = `translate3d(0,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
         const was = shown[i];
@@ -195,23 +208,26 @@ export function Projects() {
         }
       }
 
-      const t = clamp01(p - N - 1);
-      const e = easeInOutCubic(t);
-      write(innerEl, "inner", "transform", e > 0 ? `translate3d(0,${(-k.sLift * e).toFixed(2)}px,0) scale(${(1 - (1 - k.scale) * e).toFixed(4)})` : "");
-      write(dimEl, "innerDim", "opacity", (k.sDim * e).toFixed(4));
-
       if (!sheet) return;
       // The sheet's own place in the page is the pin's end (its top meets the viewport's top as the pin lets go);
       // the offset holds it below the screen until the last step, then eases it to that place.
       const natural = m.D - p * m.step;
-      const want = t > 0 ? (1 - e) * m.Hl : Math.max(m.Hl, natural);
+      const want = travel > 0 ? (1 - travel) * m.Hl : Math.max(m.Hl, natural);
       const dy = want - natural;
       write(sheet, "sheet", "transform", Math.abs(dy) > 0.01 ? `translate3d(0,${dy.toFixed(2)}px,0)` : "");
-      const r = Math.round(k.radius * (1 - e) * 100) / 100;
-      if (r !== radius) {
-        radius = r;
-        sheet.style.borderTopLeftRadius = sheet.style.borderTopRightRadius = r ? `${r}px` : "";
-      }
+      const q = 1 - clipEase(travel);
+      const clip = q > 0.0001 ? `inset(0px ${(k.inset * q).toFixed(2)}px 0px round ${(k.radius * q).toFixed(2)}px ${(k.radius * q).toFixed(2)}px 0px 0px)` : "";
+      if (clip !== clipped) sheet.style.clipPath = clipped = clip;
+
+      const span = 1 - k.stagger * Math.max(0, fades.length - 1);
+      fades.forEach((el, i) => {
+        const f = cardEase(clamp01((travel - i * k.stagger) / span));
+        const was = fadeShown[i];
+        const transform = f < 1 ? `translate3d(0,${(k.fadeY * (1 - f)).toFixed(2)}px,0)` : "";
+        const opacity = f < 1 ? f.toFixed(4) : "";
+        if (transform !== was.transform) el.style.transform = was.transform = transform;
+        if (opacity !== was.opacity) el.style.opacity = was.opacity = opacity;
+      });
     };
 
     return withScrollTrigger((ST) => {
@@ -258,20 +274,21 @@ export function Projects() {
         onToggle: (self) => {
           for (const el of els) el.style.willChange = self.isActive ? "transform" : "";
           for (const el of shades) if (el) el.style.willChange = self.isActive ? "opacity" : "";
-          innerEl.style.willChange = self.isActive ? "transform" : "";
         },
       });
       // The screen before the pin: same render, driven by the same scroll.
       const enter = ST.create({ trigger: rootEl, start: "top bottom", end: "top top", onUpdate: update });
 
       const clearDeck = () => {
-        for (const el of [...els, ...shades, innerEl, dimEl, headEl, ...(tap.current ? [tap.current] : [])]) {
+        for (const el of [...els, ...shades, ...fades, headEl, ...(tap.current ? [tap.current] : [])]) {
           if (!el) continue;
           for (const prop of ["transform", "opacity", "pointer-events", "will-change"]) el.style.removeProperty(prop);
         }
         shown.forEach((s) => (s.transform = s.dim = ""));
-        Object.assign(last, { head: "", inner: "", innerDim: "", tap: "", sheet: "" });
-        active = radius = -1;
+        fadeShown.forEach((f) => (f.transform = f.opacity = "-"));
+        Object.assign(last, { head: "", tap: "", sheet: "" });
+        active = -1;
+        clipped = "-";
         tapOn = null;
       };
       // Moves the resting page up by `delta` in one go: the native scroll and the smoothed position together.
@@ -292,7 +309,7 @@ export function Projects() {
         rootEl.dataset.mode = "list";
         rootEl.style.height = "";
         if (sheet) {
-          sheet.style.transform = sheet.style.borderTopLeftRadius = sheet.style.borderTopRightRadius = "";
+          sheet.style.transform = sheet.style.clipPath = "";
           sheet.style.boxShadow = "none";
         }
         place();
@@ -370,7 +387,7 @@ export function Projects() {
         delete rootEl.dataset.mode;
         if (sheet) {
           delete sheet.dataset.sheet;
-          sheet.style.transform = sheet.style.borderTopLeftRadius = sheet.style.borderTopRightRadius = sheet.style.boxShadow = "";
+          sheet.style.transform = sheet.style.clipPath = sheet.style.boxShadow = "";
         }
       };
     });
@@ -398,7 +415,7 @@ export function Projects() {
       ))}
       <div ref={stage} className={css.stage}>
         <div data-deck-lens className={css.lens}>
-          <div ref={inner} className={css.inner}>
+          <div className={css.inner}>
             <div ref={head} className={css.head}>
               <div className={css.script}>
                 <Globe R={140} r={50} className={css.globe} />
@@ -439,7 +456,6 @@ export function Projects() {
                 </a>
               </div>
             )}
-            <span ref={innerShade} aria-hidden="true" className={css.deckShade} />
           </div>
           <span data-deck-lens-shade aria-hidden="true" className={css.deckShade} />
         </div>
@@ -469,7 +485,7 @@ function DeckCard({ card, index, ref }: { card: Card; index: number; ref: (el: H
     <li ref={ref} data-deck-card data-demo-host data-deck-step={STEP_IDS[index]} data-slug={card.slug} data-cursor="view" className={css.card} style={style}>
       <div className={css.text}>
         <p className={css.top}>
-          <span>{card.kicker ?? `${pad(index + 1)} / ${pad(N)}`}</span>
+          <span>{card.kicker}</span>
           {card.stackLine && <span>{card.stackLine}</span>}
         </p>
         <h3 className={css.name}>

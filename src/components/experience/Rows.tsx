@@ -27,7 +27,7 @@ export function Rows({ entries }: { entries: ExperienceEntry[] }) {
 
   return (
     <ol className={s.rows}>
-      {entries.map((e, i) => {
+      {entries.map((e) => {
         const isOpen = open === e.id;
         return (
           <li key={e.id} data-open={isOpen || undefined} className={s.row}>
@@ -41,7 +41,6 @@ export function Rows({ entries }: { entries: ExperienceEntry[] }) {
               className={s.head}
             >
               <span className={s.who}>
-                <span className={s.index}>{String(i + 1).padStart(2, "0")}</span>
                 <span className={s.name}>{e.name}</span>
               </span>
               <span className={s.end}>

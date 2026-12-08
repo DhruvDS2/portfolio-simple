@@ -103,6 +103,7 @@ export function Preloader() {
       <script dangerouslySetInnerHTML={{ __html: decide }} />
       <div
         data-preloader-panel
+        data-scheme="dark"
         aria-hidden="true"
         className="fixed inset-0 z-(--z-preloader) hidden items-center justify-center overflow-hidden bg-(--page-bg-intro) px-2 text-text [html[data-preloader=running]_&]:flex"
       >

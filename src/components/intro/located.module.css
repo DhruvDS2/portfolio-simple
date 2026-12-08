@@ -77,8 +77,11 @@
   }
 }
 
-/* The Dallas panel: a wipe from its top-left corner. The open clip reaches past the box so the shadow shows. */
+/* The Dallas panel: a wipe from its top-left corner. The open clip reaches past the box so the shadow shows. It is white
+   inside the navy hero, so it takes back the white ground's accent and focus (the hero's sky would be 2.1:1 here). */
 .panel {
+  --accent: var(--accent-base);
+  --focus: var(--text-base);
   position: absolute;
   top: calc(100% + var(--dallas-gap));
   left: 0;

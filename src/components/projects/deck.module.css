@@ -1,4 +1,4 @@
-/* Without JS or under reduced motion this is a plain list of cards on mist. With motion the same markup is the pinned
+/* Without JS or under reduced motion this is a plain list of cards on white. With motion the same markup is the pinned
    deck (the media block below); Projects.tsx sizes it from one measured height (--deck-h, --deck-hl). */
 .root {
   position: relative;
@@ -48,6 +48,7 @@
   font-size: var(--deck-script);
   font-weight: var(--fw-regular);
   line-height: var(--deck-script-lh);
+  color: var(--script-color);
 }
 
 .title {
@@ -82,6 +83,7 @@
   padding: var(--deck-pad);
   border-radius: var(--deck-radius);
   background: var(--tone);
+  box-shadow: inset 0 0 0 1px var(--line-light);
   color: var(--text-on-dark);
   font-family: var(--font-apple);
 }
@@ -127,7 +129,7 @@
 }
 
 .open:focus-visible::after {
-  outline: var(--focus-width) solid var(--accent-light);
+  outline: var(--focus-width) solid var(--accent-base);
   outline-offset: var(--focus-width);
 }
 
@@ -300,7 +302,7 @@
   margin-top: var(--space-7);
 }
 
-/* The "More on GitHub" pill: on hover a sea-blue fill rises (a transform on the fill layer, which carries its own copy
+/* The "More on GitHub" pill: on hover a navy fill rises (a transform on the fill layer, which carries its own copy
    of the label) and the arrow nudges up and to the right. */
 .gh {
   position: relative;
@@ -614,7 +616,7 @@
   }
 }
 
-/* Black shades: a card's stack dim (above its own content), the sheet's and the open overlay's dim over the whole deck. */
+/* Black shades: a card's stack dim and, on the last card, the sheet's dim (above its own content); the open overlay's dim over the whole deck. */
 .shade,
 .deckShade {
   position: absolute;

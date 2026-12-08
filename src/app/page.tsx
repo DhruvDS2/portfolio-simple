@@ -11,7 +11,7 @@ import { Projects } from "@/components/projects/Projects";
 import { Footer } from "@/components/footer/Footer";
 import { SectionPanel } from "@/components/shell/SectionPanel";
 
-// "/" is one long scroll on mist, Intro → About → Projects → Experience → Life, and the footer (#hi) ends it. Each
+// "/" is one long scroll, Intro → About → Projects → Experience → Life, and the footer (#hi) ends it. Each
 // section after the intro sits in a SectionPanel (its ground, a 1px line on top); Projects is the pinned deck, and
 // Experience's panel is the sheet that slides up over it. The location pill sits at the top left of the hero.
 export default function Page() {

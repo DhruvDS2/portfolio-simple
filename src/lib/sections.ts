@@ -6,11 +6,10 @@ import { site } from "@content/site";
 export const SECTION_IDS = ["about", "projects", "experience", "life", "hi"] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
-export type Section = { id: SectionId; number: string; label: string; href: `/#${SectionId}` };
+export type Section = { id: SectionId; label: string; href: `/#${SectionId}` };
 
-export const sections: Section[] = SECTION_IDS.map((id, i) => ({
+export const sections: Section[] = SECTION_IDS.map((id) => ({
   id,
-  number: String(i + 1).padStart(2, "0"),
   label: site.ui.sections[id],
   href: `/#${id}`,
 }));

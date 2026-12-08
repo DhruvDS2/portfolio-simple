@@ -13,6 +13,16 @@
   transition: transform var(--dur-demo-lift) var(--ease-demo-lift);
 }
 
+/* A hairline over the edge, so a dark window still reads on the ink card */
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--line-light);
+  pointer-events: none;
+}
+
 .window[data-dark] {
   --bar-bg: var(--demo-bar-bg-dark);
   --bar-ink: var(--demo-bar-ink-dark);
