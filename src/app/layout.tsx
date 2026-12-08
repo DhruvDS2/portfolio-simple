@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { site } from "@content/site";
 import { ScrollProvider } from "@/lib/scroll";
 import { TransitionProvider } from "@/lib/transition";
-import { Grain } from "@/components/grain/Grain";
 import { Cursor } from "@/components/cursor/Cursor";
 import { Nav } from "@/components/nav/Nav";
 import { Header } from "@/components/shell/Header";
@@ -54,7 +53,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </ScrollProvider>
         </TransitionProvider>
         <Cursor />
-        <Grain />
       </body>
     </html>
   );
