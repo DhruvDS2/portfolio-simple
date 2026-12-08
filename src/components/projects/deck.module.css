@@ -616,7 +616,7 @@
   }
 }
 
-/* Black shades: a card's stack dim (above its own content), the sheet's and the open overlay's dim over the whole deck. */
+/* Black shades: a card's stack dim and, on the last card, the sheet's dim (above its own content); the open overlay's dim over the whole deck. */
 .shade,
 .deckShade {
   position: absolute;
