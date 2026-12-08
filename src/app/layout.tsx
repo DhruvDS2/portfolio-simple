@@ -32,7 +32,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="bg-bg text-text">
         <a
           href="#main"
-          className="sr-only font-sans focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-(--z-preloader) focus:bg-bg focus:px-4 focus:py-2"
+          data-scheme="dark"
+          className="sr-only font-sans text-text focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-(--z-preloader) focus:bg-bg focus:px-4 focus:py-2"
         >
           {site.ui.skipToContent}
         </a>

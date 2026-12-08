@@ -16,7 +16,7 @@ export function ReturnHome() {
         active ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="flex flex-col items-center gap-2 rounded-pill bg-bg px-4 py-2 font-mono text-label uppercase tracking-label text-text">
+      <div data-scheme="dark" className="flex flex-col items-center gap-2 rounded-pill bg-bg px-4 py-2 font-mono text-label uppercase tracking-label text-text">
         <span>
           <span aria-hidden="true">↑ </span>
           {site.ui.sections.projects}

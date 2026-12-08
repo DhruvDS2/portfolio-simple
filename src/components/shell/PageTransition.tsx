@@ -152,6 +152,7 @@ export function PageTransition() {
     <div
       ref={panel}
       data-page-transition
+      data-scheme="dark"
       aria-hidden="true"
       style={hiddenStyle}
       className="fixed inset-0 z-(--z-transition) flex items-center justify-center overflow-hidden bg-bg"
