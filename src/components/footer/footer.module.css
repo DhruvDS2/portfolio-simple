@@ -1,10 +1,12 @@
-/* SAY HI v3: Soft sky with eight faint column lines, the ticker band on top, at the v2 footer's total height. */
+/* SAY HI (NAVY): navy with eight faint column lines and the ticker band on top, as tall as its content. Sky is the accent
+   on navy, so "hi." and the focus rings read on it. */
 
 .footer {
+  --accent: var(--accent-on-dark);
+  --focus: var(--accent-on-dark);
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: var(--ft-h-sm);
   overflow: hidden;
   background-color: var(--footer-bg);
   background-image: linear-gradient(to right, var(--ft-col-line) 1px, transparent 1px);
@@ -14,7 +16,6 @@
 
 .inner {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: var(--ft-gap);
   padding: var(--ft-pad-top) var(--ft-pad-x-sm) 0;
@@ -22,9 +23,7 @@
 
 .main {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  justify-content: center;
   gap: var(--ft-gap);
 }
 
@@ -35,14 +34,16 @@
 }
 
 .kicker,
-.caption,
 .copy {
   font-family: var(--font-mono);
   font-size: var(--ft-mono);
-  letter-spacing: var(--ft-kicker-track);
   line-height: 1.4;
-  text-transform: uppercase;
   color: var(--ft-muted);
+}
+
+.kicker {
+  letter-spacing: var(--ft-kicker-track);
+  text-transform: uppercase;
 }
 
 .head {
@@ -70,69 +71,49 @@
 
 .ask {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  width: 100%;
-  max-width: var(--ft-ask-w);
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--ft-ask-fs);
+  line-height: 1.3;
 }
 
-.box {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border: var(--ft-rule) solid var(--ft-text);
-}
-
-.input {
-  width: 100%;
-  padding: var(--space-1) 0 var(--space-2);
-  border: 0;
-  border-bottom: 1px solid var(--ft-square-line);
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: var(--fs-small);
-  color: var(--ft-text);
-}
-
-.input::placeholder {
-  color: var(--ft-muted);
-}
-
-.input:focus {
-  outline: none;
-  border-bottom-color: var(--ft-text);
+.lead {
+  font-style: italic;
+  color: var(--ft-ask-lead);
 }
 
 .engines {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
 }
 
-.engine,
-.square {
-  border: 1px solid var(--ft-square-line);
-  font-family: var(--font-mono);
-  font-size: var(--ft-mono);
-  color: var(--ft-text);
-  transition:
-    background-color var(--t-fast) var(--ease),
-    color var(--t-fast) var(--ease);
+.divider {
+  width: 1px;
+  height: 1em;
+  background: var(--ft-ask-line);
 }
 
 .engine {
-  padding: var(--space-2);
-  text-align: center;
-  white-space: nowrap;
+  color: var(--ft-text);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--ft-ask-line);
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--t-fast) var(--ease),
+    text-decoration-color var(--t-fast) var(--ease);
 }
 
-.engine:hover,
-.square:hover {
-  background: var(--ft-text);
-  color: var(--footer-bg);
+.engine:hover {
+  color: var(--ft-ask-hover);
+  text-decoration-color: var(--ft-ask-hover);
 }
 
+/* Phones: the pills wrap centred on their own rows, then the © line and back-to-top share the last one. */
 .bottom {
   display: flex;
   flex-wrap: wrap;
@@ -143,48 +124,67 @@
   border-top: var(--ft-rule) solid var(--ft-text);
 }
 
-.copy {
-  color: var(--ft-text);
-}
-
-.icons,
-.ends {
+.links {
   display: flex;
+  flex-basis: 100%;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-2);
+  order: -1;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.square {
-  display: grid;
-  place-items: center;
-  width: var(--ft-square);
-  height: var(--ft-square);
-  padding: 0;
+.pill,
+.top {
+  display: inline-flex;
+  align-items: center;
+  border: var(--ft-link-border);
+  border-radius: var(--radius-pill);
+  color: var(--ft-text);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.pill {
+  gap: var(--space-2);
+  padding: var(--ft-link-pad);
+  font-family: var(--font-sans);
+  font-size: var(--ft-link-fs);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* a circle as tall as a pill: the pill's vertical padding all round */
+.top {
+  padding: var(--space-2);
   background: transparent;
   cursor: pointer;
 }
 
-.square svg {
-  width: 45%;
-  height: 45%;
+.icon {
+  flex: none;
+  width: var(--ft-link-icon);
+  height: var(--ft-link-icon);
+}
+
+.pill:hover,
+.top:hover {
+  background: var(--ft-link-hover-bg);
+  color: var(--ft-link-hover-text);
 }
 
 .email:focus-visible,
-.input:focus-visible,
 .engine:focus-visible,
-.square:focus-visible {
-  outline: var(--focus-width) solid var(--ft-text);
+.pill:focus-visible,
+.top:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
   outline-offset: var(--focus-width);
 }
 
 @media (min-width: 900px) and (orientation: landscape) {
-  .footer {
-    min-height: var(--ft-h);
-  }
-
   .inner {
     padding: var(--ft-pad-top) var(--ft-pad-x) 0;
   }
@@ -203,16 +203,16 @@
     font-size: var(--ft-email);
   }
 
-  .ask {
-    width: var(--ft-ask-w);
-  }
-
   .bottom {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
   }
 
-  .ends {
+  .links {
+    order: 0;
+  }
+
+  .top {
     justify-self: end;
   }
 }
@@ -220,7 +220,8 @@
 @media (prefers-reduced-motion: reduce) {
   .email,
   .engine,
-  .square {
+  .pill,
+  .top {
     transition: none;
   }
 }

@@ -7,12 +7,12 @@ import { AskAi, BackToTop, FooterMotion } from "./FooterParts";
 import f from "./footer.module.css";
 
 const icon = (d: ReactNode) => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className={f.icon}>
     {d}
   </svg>
 );
 const social = (label: string) => site.socials.find((l) => l.label === label)?.href ?? "";
-const squares = [
+const pills = [
   {
     label: "GitHub",
     href: social("GitHub"),
@@ -38,10 +38,15 @@ const squares = [
     href: social("Devpost"),
     icon: icon(<path d="M6 1.6 0 12l6 10.4h12L24 12 18 1.6H6Zm1.6 4.1h3.94c3.6 0 6.28 1.7 6.28 6.31 0 4.44-3.21 6.3-6.46 6.3H7.6V5.7Zm2.51 2.45v7.71h1.24c2.65 0 3.87-1.55 3.87-3.86 0-2.57-1.1-3.85-3.77-3.85h-1.34Z" />),
   },
+  {
+    label: site.ui.footer.cv,
+    href: hasMedia(site.resumePath) ? site.resumePath : "",
+    icon: icon(<path fillRule="evenodd" d="M6.5 2H14l6 6v12.5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 5 20.5v-17A1.5 1.5 0 0 1 6.5 2Zm.25 1.75v16.5h11.5V9H13V3.75H6.75Zm8 .7V7.25h2.8l-2.8-2.8ZM8.5 12.25h7V14h-7v-1.75Zm0 3.5h7v1.75h-7v-1.75Z" />),
+  },
 ].filter((s) => isFilled(s.href));
 
-// SAY HI v3: the ticker as a band along the top; "Say hi." and the email on the left, the ask-your-AI box on the right,
-// and the © line, the icon squares and back-to-top / CV along the bottom. #hi is the nav "Say hi" target.
+// SAY HI (NAVY): the ticker as a band along the top; "Say hi." and the email on the left, the one-line ask-your-AI row on
+// the right, and the © line, the icon + label link pills and back-to-top along the bottom. #hi is the nav "Say hi" target.
 export function Footer() {
   const t = site.ui.footer;
   return (
@@ -65,23 +70,17 @@ export function Footer() {
 
         <div className={f.bottom}>
           <p className={f.copy}>{t.copyright}</p>
-          <ul className={f.icons}>
-            {squares.map((s) => (
+          <ul className={f.links}>
+            {pills.map((s) => (
               <li key={s.label}>
-                <a href={s.href} aria-label={s.label} {...(s.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={f.square}>
+                <a href={s.href} {...(s.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={f.pill}>
                   {s.icon}
+                  {s.label}
                 </a>
               </li>
             ))}
           </ul>
-          <div className={f.ends}>
-            <BackToTop className={f.square} />
-            {hasMedia(site.resumePath) && (
-              <a href={site.resumePath} target="_blank" rel="noopener noreferrer" aria-label={site.ui.resume} className={f.square}>
-                {t.cv}
-              </a>
-            )}
-          </div>
+          <BackToTop className={f.top} iconClassName={f.icon} />
         </div>
       </FooterMotion>
     </footer>

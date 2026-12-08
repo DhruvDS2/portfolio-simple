@@ -40,6 +40,7 @@
 .h {
   font-size: var(--spotify-h);
   line-height: var(--lh-heading);
+  color: var(--accent);
 }
 
 .sub {
@@ -266,7 +267,7 @@
   font-size: var(--spotify-tab-size);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--spotify-muted);
+  color: var(--sky);
   transition: background var(--spotify-fade-dur), color var(--spotify-fade-dur);
 }
 

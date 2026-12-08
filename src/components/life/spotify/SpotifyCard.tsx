@@ -168,7 +168,7 @@ export function SpotifyCard() {
                         <span className={s.rowTrack}>{track.name}</span>
                         <span className={s.rowArtist}>{track.artists}</span>
                       </span>
-                      <span className={s.when}>{tab === "recent" ? ago(track.playedAt) : `#${i + 1}`}</span>
+                      {tab === "recent" && <span className={s.when}>{ago(track.playedAt)}</span>}
                     </button>
                   </li>
                 );
