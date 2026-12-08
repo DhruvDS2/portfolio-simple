@@ -1,12 +1,13 @@
-/* KALEIDA ROWS: Experience on its stone ground (--bg-experience), with stone-50 text and a sand accent for this section
-   only. Each row is a rule with "+" marks at both ends; the open one grows a stone-800 panel. */
+/* KALEIDA ROWS: Experience on its ink ground (--bg-experience), with white text and a sky accent for this section only.
+   Each row is a rule with "+" marks at both ends; the open one grows a --card-2 panel. */
 
 .section {
-  --text: var(--stone-50);
-  --text-body: var(--stone-50);
-  --muted: color-mix(in srgb, var(--stone-50) calc(var(--exp-dim) * 100%), var(--stone-900));
+  --text: var(--paper);
+  --text-body: var(--paper);
+  --muted: color-mix(in srgb, var(--paper) calc(var(--exp-dim) * 100%), var(--ink));
   --text-muted: var(--muted);
-  --accent: var(--sand);
+  --accent: var(--sky);
+  --focus: var(--sky);
   --line: var(--exp-rule);
   --border: var(--exp-rule);
   padding: var(--exp-pad-top) 0 var(--exp-pad-bottom);
@@ -43,6 +44,7 @@
   font-size: var(--deck-script);
   font-weight: var(--fw-regular);
   line-height: var(--deck-script-lh);
+  color: var(--accent);
 }
 
 .title {
@@ -133,20 +135,12 @@
   gap: var(--space-6);
 }
 
-.index,
 .x {
   display: none;
 }
 
-.row[data-open] .index,
 .row[data-open] .x {
   display: inline;
-}
-
-.index {
-  font-family: var(--font-mono);
-  font-size: var(--exp-index);
-  opacity: var(--exp-dim);
 }
 
 .x {
@@ -176,11 +170,7 @@
   font-family: var(--font-mono);
   font-size: var(--exp-dates);
   white-space: nowrap;
-  opacity: var(--exp-dim);
-}
-
-.row[data-open] .dates {
-  opacity: 1;
+  color: var(--gray);
 }
 
 .reveal {
@@ -205,7 +195,7 @@
   margin-bottom: var(--exp-row-pad);
   overflow: hidden;
   border-radius: var(--exp-panel-radius);
-  background: var(--stone-800);
+  background: var(--card-2);
 }
 
 .info {
