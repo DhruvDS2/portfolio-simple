@@ -21,7 +21,6 @@ const REST_MS = 400;
 const STEPS = N + 2; // N cards, the GitHub hold, the sheet into Experience
 const ui = site.ui.projects;
 const github = site.socials.find((s) => s.label === "GitHub")?.href;
-const pad = (n: number) => String(n).padStart(2, "0");
 const STEP_IDS = [...cards.map((c) => c.slug), "github"].map(deckAnchorId); // steps 1…N + 1
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -469,7 +468,7 @@ function DeckCard({ card, index, ref }: { card: Card; index: number; ref: (el: H
     <li ref={ref} data-deck-card data-demo-host data-deck-step={STEP_IDS[index]} data-slug={card.slug} data-cursor="view" className={css.card} style={style}>
       <div className={css.text}>
         <p className={css.top}>
-          <span>{card.kicker ?? `${pad(index + 1)} / ${pad(N)}`}</span>
+          <span>{card.kicker}</span>
           {card.stackLine && <span>{card.stackLine}</span>}
         </p>
         <h3 className={css.name}>
