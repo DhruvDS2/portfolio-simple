@@ -488,11 +488,18 @@
   --gh-pad: 1rem 1.875rem;
   --gh-nudge: 0.1875rem;
   --gh-bottom: 3rem;
-  --sheet-radius: 1.75rem;
   --sheet-shadow: 0 -1.25rem 2.5rem -1.25rem color-mix(in srgb, var(--ink) 35%, transparent);
-  --sheet-scale: 0.94;        /* the deck under the sheet */
-  --sheet-lift: 1.875rem;
-  --sheet-dim: 0.35;          /* the deck's black shade under the sheet */
+  /* the last step: the Experience sheet rises clipped to inset(0 24px round 32px 32px 0 0) and eases to square as it
+     lands; the last card under it scales, lifts and darkens; the Experience heading and rows fade up one after another */
+  --sheet-inset: 1.5rem;
+  --sheet-radius: 2rem;
+  --sheet-clip-ease: power4.out;
+  --sheet-card-scale: 0.96;
+  --sheet-card-lift: 3.75rem;
+  --sheet-card-dim: 0.45;     /* the last card's black shade */
+  --sheet-card-ease: sine.inOut;
+  --sheet-fade-y: 0.75rem;
+  --sheet-fade-stagger: 0.05; /* of the step */
 }
 
 /* lane A (FINAL-RUN engine): About's love-line depth, the "Take a look" arrow bob. */
