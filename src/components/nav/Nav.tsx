@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, type CSSProperties, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { site } from "@content/site";
@@ -33,10 +33,14 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
 const nudge = "inline-block transition-[color,translate] duration-(--t-fast) ease-(--ease) group-hover:translate-x-1 group-hover:text-accent";
 
+// The grounds the bar goes dark over: the navy hero (no section yet) and Say hi, and ink Experience.
+const DARK_GROUNDS: Partial<Record<string, "navy" | "ink">> = { intro: "navy", experience: "ink", hi: "navy" };
+
 // FINAL-RUN lane C: on desktop the glass pill carries the links and SAY HI, always visible. On phones "Dhruv" + the Menu
 // button open the side panel. Pill labels, scrim and panel all follow one lerped value
 // (--nav-lerp), so opening or closing mid-way turns around from wherever it is. Links stagger in and out on GSAP.
 // The pill pops in once per page load (--ease-pop, the site's only bounce) and is magnetic with the accent fill.
+// The bar takes the tone of the ground under its own middle, not the section at the viewport centre that the links mark.
 export function Nav() {
   const { open } = useNav();
   const pathname = usePathname();
@@ -45,6 +49,11 @@ export function Nav() {
   const navigate = useTransitionNav();
   const reduced = useReducedMotion();
   const bar = useRef<HTMLDivElement>(null);
+  const barMiddle = useCallback(() => {
+    const box = bar.current?.getBoundingClientRect();
+    return box ? box.top + box.height / 2 : 0;
+  }, []);
+  const ground = useActiveSection(barMiddle) ?? "intro";
   const pill = useRef<HTMLButtonElement>(null);
   const pillLabel = useRef<HTMLSpanElement>(null);
   const menuLabel = useRef<HTMLSpanElement>(null);
@@ -251,12 +260,11 @@ export function Nav() {
                 href={s.href}
                 onClick={(e) => go(e, s.id)}
                 aria-current={active === s.id ? "location" : undefined}
-                className="group inline-flex items-start gap-3"
+                className="group inline-flex"
               >
                 <span className={`${nudge} font-sans text-h2 leading-heading font-medium tracking-display ${active === s.id ? "text-accent" : ""}`}>
                   {s.label}
                 </span>
-                <span className="pt-2 font-mono text-label tracking-label text-muted tabular">{s.number}</span>
               </a>
             </li>
           ))}
@@ -272,7 +280,12 @@ export function Nav() {
           </ul>
         </div>
       </nav>
-      <div ref={bar} className={n.bar}>
+      <div
+        ref={bar}
+        data-dark={DARK_GROUNDS[ground]}
+        style={{ "--bar-ground": `var(--bg-${ground})` } as CSSProperties}
+        className={n.bar}
+      >
         <a href="/" onClick={brand} className={n.brand}>
           {site.ui.brand}
         </a>
@@ -307,7 +320,7 @@ export function Nav() {
           aria-expanded={open}
           aria-controls={PANEL_ID}
           onClick={toggleNav}
-          className={`${pillBox} ${n.pill} group/pill relative isolate cursor-pointer overflow-hidden bg-nav-bg text-nav-text focus-visible:outline-accent desktop:hidden`}
+          className={`${pillBox} ${n.pill} group/pill relative isolate cursor-pointer overflow-hidden bg-nav-bg text-nav-text focus-visible:outline-(--bar-accent) desktop:hidden`}
         >
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-pill border border-line" />
           <span

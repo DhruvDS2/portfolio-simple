@@ -13,7 +13,8 @@
 }
 
 /* The top bar: a centred frosted glass pill, always visible on desktop; on phones "Dhruv" and the Menu button spread across the
-   gutters, each inset the same from the bar's ends, with the section in view named between them. */
+   gutters, each inset the same from the bar's ends, with the section in view named between them. It is white over the white
+   sections and dark (data-dark) over the navy and ink ones; its 1px line is an inset ring, so the box never changes size. */
 .bar {
   position: fixed;
   top: var(--topnav-top);
@@ -24,14 +25,28 @@
   align-items: center;
   justify-content: space-between;
   --bar-gap: var(--space-4);
+  --bar-accent: var(--accent-base);
+  --bar-brand: var(--script-color);
   gap: var(--bar-gap);
   padding: var(--space-1) var(--space-4);
   border-radius: var(--radius-pill);
   background: var(--topnav-bg);
   backdrop-filter: blur(var(--topnav-blur));
   -webkit-backdrop-filter: blur(var(--topnav-blur));
-  box-shadow: var(--topnav-shadow);
+  box-shadow: inset 0 0 0 1px var(--topnav-line), var(--topnav-shadow);
   color: var(--text-base);
+}
+
+/* The dark glass is --topnav-bg-dark (white 10%) laid over 85% of the ground under the bar (--bar-ground, set by Nav): over
+   the plain ground that is exactly white 10%, and a bright photo passing behind (the hero portrait, an Experience photo)
+   only shows through at 15%, so the white text stays readable. */
+.bar[data-dark] {
+  --bar-accent: var(--accent-on-dark);
+  --bar-brand: var(--text-on-dark);
+  --focus: var(--accent-on-dark);
+  background: color-mix(in srgb, var(--paper) 10%, color-mix(in srgb, var(--bar-ground) 85%, transparent));
+  box-shadow: inset 0 0 0 1px var(--topnav-line-dark), var(--topnav-shadow);
+  color: var(--text-on-dark);
 }
 
 /* While the page scrolls fast the blur is swapped for a solid fill (Nav sets data-fast). */
@@ -39,6 +54,10 @@
   background: var(--topnav-solid);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+
+.bar[data-dark][data-fast] {
+  background: var(--topnav-solid-dark);
 }
 
 @media (min-width: 900px) and (orientation: landscape) {
@@ -73,7 +92,7 @@
   font-family: var(--font-script);
   font-size: var(--topnav-logo);
   line-height: var(--lh-script);
-  color: var(--script-color);
+  color: var(--bar-brand);
   border-radius: var(--radius-pill);
 }
 
@@ -92,14 +111,20 @@
   inset-inline: 0;
   bottom: 0;
   height: var(--focus-width);
-  background: var(--accent-base);
+  background: var(--bar-accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--t-fast) var(--ease);
 }
 
 .link[aria-current="location"] {
-  color: var(--accent-base);
+  color: var(--bar-accent);
+}
+
+/* Sky is under 4.5:1 on the navy glass (4.46:1 over the hero), so the link the viewport centre marks while the bar is still
+   over the hero stays white there; its sky underline still shows it. */
+.bar[data-dark="navy"] .link[aria-current="location"] {
+  color: inherit;
 }
 
 .link[aria-current="location"]::after,
@@ -149,6 +174,12 @@
     background: var(--accent-base);
     color: var(--text-on-accent);
   }
+}
+
+/* On the dark bar the ink pills get the same light ring as the Menu pill, or they would sink into the glass over ink. */
+.bar[data-dark] .hi,
+.bar[data-dark] .chipButton {
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -205,7 +236,7 @@
   width: var(--ticker-dot-size);
   height: var(--ticker-dot-size);
   border-radius: var(--radius-pill);
-  background: var(--ticker-dot);
+  background: var(--accent-on-dark);
 }
 
 .chip[data-on] .chipDot {
