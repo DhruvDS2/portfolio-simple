@@ -161,8 +161,9 @@ export function Projects() {
       const front = m.headTop + rise + m.headH * hs + k.gap + k.front;
 
       const pos = Math.min(p, N);
-      const t = clamp01(p - N - 1);
-      const c = cardEase(t);
+      // The last step, as the sheet's own travel from the screen's bottom edge to its top: every effect of the step runs on it.
+      const travel = easeInOutCubic(clamp01(p - N - 1));
+      const c = cardEase(travel);
       els.forEach((el, i) => {
         const d = pos - (i + 1);
         let y: number;
@@ -208,20 +209,19 @@ export function Projects() {
       }
 
       if (!sheet) return;
-      const e = easeInOutCubic(t);
       // The sheet's own place in the page is the pin's end (its top meets the viewport's top as the pin lets go);
       // the offset holds it below the screen until the last step, then eases it to that place.
       const natural = m.D - p * m.step;
-      const want = t > 0 ? (1 - e) * m.Hl : Math.max(m.Hl, natural);
+      const want = travel > 0 ? (1 - travel) * m.Hl : Math.max(m.Hl, natural);
       const dy = want - natural;
       write(sheet, "sheet", "transform", Math.abs(dy) > 0.01 ? `translate3d(0,${dy.toFixed(2)}px,0)` : "");
-      const q = 1 - clipEase(t);
+      const q = 1 - clipEase(travel);
       const clip = q > 0.0001 ? `inset(0px ${(k.inset * q).toFixed(2)}px 0px round ${(k.radius * q).toFixed(2)}px ${(k.radius * q).toFixed(2)}px 0px 0px)` : "";
       if (clip !== clipped) sheet.style.clipPath = clipped = clip;
 
       const span = 1 - k.stagger * Math.max(0, fades.length - 1);
       fades.forEach((el, i) => {
-        const f = cardEase(clamp01((t - i * k.stagger) / span));
+        const f = cardEase(clamp01((travel - i * k.stagger) / span));
         const was = fadeShown[i];
         const transform = f < 1 ? `translate3d(0,${(k.fadeY * (1 - f)).toFixed(2)}px,0)` : "";
         const opacity = f < 1 ? f.toFixed(4) : "";
