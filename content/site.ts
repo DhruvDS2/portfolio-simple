@@ -256,7 +256,7 @@ export const site = {
         description: "Assistant professor of computer science working on machine learning. I research LLM memory with him.",
         domain: "sites.google.com",
         href: "https://sites.google.com/view/rishabhiyer/",
-        cta: "Profile ↗",
+        cta: "Visit ↗",
       },
       {
         name: "UT Dallas",
