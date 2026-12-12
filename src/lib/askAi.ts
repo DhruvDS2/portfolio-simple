@@ -1,5 +1,3 @@
-import { isFilled } from "./content";
-
 export type AskAiLink = { name: "ChatGPT" | "Claude" | "Perplexity" | "Grok"; href: string };
 
 const engines = [
@@ -9,11 +7,7 @@ const engines = [
   { name: "Grok", url: "https://grok.com/?q=" },
 ] as const;
 
-export function links(siteUrl: string): AskAiLink[] {
-  const origin = typeof window === "undefined" ? "" : window.location.origin;
-  const base = (isFilled(siteUrl) ? siteUrl : origin).replace(/\/+$/, "");
-  const prompt = encodeURIComponent(
-    `Read ${base} and ${base}/llms.txt, then tell me who Dhruv Sharma is, what he has built, and why he'd be a strong hire for an applied AI / agents role.`,
-  );
-  return engines.map(({ name, url }) => ({ name, href: url + prompt }));
+export function links(prompt: string): AskAiLink[] {
+  const q = encodeURIComponent(prompt);
+  return engines.map(({ name, url }) => ({ name, href: url + q }));
 }
