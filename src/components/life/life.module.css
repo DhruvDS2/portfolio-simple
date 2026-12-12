@@ -33,6 +33,7 @@
   display: flex;
   gap: var(--life-gap);
   width: max-content;
+  will-change: transform;
 }
 
 .tile {

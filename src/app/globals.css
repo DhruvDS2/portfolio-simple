@@ -119,7 +119,6 @@
   html {
     font-size: var(--root-size);
     overscroll-behavior-y: contain;
-    overflow-anchor: none; /* the deck moves the page itself when it swaps to its list; the browser must not as well */
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-body);

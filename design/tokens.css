@@ -362,6 +362,7 @@
   --accent-light: var(--sky);
 
   /* scroll engine (lane A) */
+  --smooth: 1.1;              /* ScrollSmoother smooth (s) */
   --char-x: 7.5rem;            /* love line letters: random x ±, y +, z −min…−max, rotateX ± */
   --char-y: 1.875rem;
   --char-z-min: 15.625rem;

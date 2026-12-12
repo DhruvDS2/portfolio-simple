@@ -73,13 +73,7 @@ export function Intro({ name, line, meta, details, portrait, children }: Props) 
       const tween = gsap.to(drift.current, {
         y: -parseFloat(readToken("--hero-bg-drift")),
         ease: "none",
-        scrollTrigger: {
-          trigger: root.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-          onToggle: (self) => void (drift.current!.style.willChange = self.isActive ? "transform" : ""),
-        },
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
       });
       return () => {
         tween.scrollTrigger?.kill();
