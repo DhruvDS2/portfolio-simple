@@ -16,8 +16,8 @@ import { closeProject, takeTapped } from "./panel-url";
 import { ProjectDemo } from "./visuals";
 import css from "./overlay.module.css";
 
-// The open project; the URL is its state (panel-url.ts). A full-screen layer in the card's tone, rendered on <body>,
-// opens out of the card's rect while the deck behind shrinks under a black shade; its content
+// The open project; the URL is its state (panel-url.ts). A full-screen layer in the card's tone, rendered on <body>
+// (outside the smoother), opens out of the card's rect while the deck behind shrinks under a black shade; its content
 // then fades up group by group. It scrolls natively inside while the page holds still (lockScroll). Closing fades the
 // content, clips the layer back into the card and restores the deck, so the page is exactly where it was.
 
@@ -73,7 +73,7 @@ function focusables(el: HTMLElement): HTMLElement[] {
   return [...el.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex='-1'])")];
 }
 
-// Focus back on the card's link without moving the page: the page's focus handler (lib/scroll) scrolls a focused deck card to
+// Focus back on the card's link without moving the page: the smoother's focus handler scrolls a focused deck card to
 // its own step unless the card carries no step id, so the id is lifted for the (synchronous) focus event.
 function focusCard(slug: string) {
   const card = cardOf(slug);

@@ -118,7 +118,6 @@ export function LifeRow({ photos, speedToken }: { photos: Photo[]; speedToken: s
       if (want && !running) gsap.ticker.add(frame);
       if (!want && running) gsap.ticker.remove(frame);
       running = want;
-      tr.style.willChange = want ? "transform" : "";
     };
     const stopNear = whenNearToggle(vp, (n) => {
       near = n;
