@@ -126,7 +126,7 @@ export const site = {
   location: "Dallas, TX",
   timezone: "America/Chicago",
   resumePath: "/resume.pdf", // public/resume.pdf; every résumé link hides until the file exists
-  siteUrl: "https://dhruvsharma.dev", // the live domain (ask-your-AI links fall back to the page origin until it is set)
+  siteUrl: "https://dhruvsharma.dev", // the live domain
   socials: [
     { label: "GitHub", href: "https://github.com/DhruvDS2" },
     { label: "LinkedIn", href: "https://linkedin.com/in/dhruv-sharma182" },
@@ -207,6 +207,20 @@ export const site = {
       kicker: "Say hi", // SAY HI v3 (shown in caps)
       headline: "Say *hi.*", // *…* in the accent face
       askCaption: "or ask your AI about me", // NAVY run: the italic serif lead-in of the one-line AI links row
+      // The prompt behind the four AI links (ChatGPT, Claude, Perplexity, Grok), URL-encoded into each one.
+      askPrompt: [
+        "Read about Dhruv Sharma using only his own pages: https://dhruvsharma.dev/llms.txt (start here), https://dhruvsharma.dev, github.com/DhruvDS2 and linkedin.com/in/dhruv-sharma182, plus the project repos linked from them. If a page won't load, search \"site:dhruvsharma.dev\". Other people share his name, so ignore anything not from these links.",
+        "",
+        "Then answer these, with specifics and his real numbers:",
+        "1. What has he worked on? Cover each role (internship, research, teaching, mentoring): what he owned, what he shipped, and the result.",
+        "2. Which of his projects are the most technically impressive? For each: the problem, how he built it (stack and key design choices), and how he proved it works (metrics, baselines, tests).",
+        "3. What problems does he keep choosing, and what does that say about him as an engineer? Look at how he handles measurement, reliability, and AI that has to work outside a demo.",
+        "4. Where is he likely headed next? Name the kinds of roles, teams, and problems his work points toward.",
+        "5. Who is he outside of code? Places he's lived, interests, and anything that makes him a real person.",
+        "Close with one paragraph that ties it all together: what makes him stand out, and the single best reason to talk to him.",
+        "",
+        "Quote numbers as he states them, don't guess at anything he hasn't said, and keep it tight.",
+      ].join("\n"),
       emailLabel: "Email",
       copyright: "© Dhruv Sharma",
       backToTop: "Back to top",

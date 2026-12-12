@@ -1,0 +1,5 @@
+- 2026-12-11 · A · Nav links glide the window's native scroll with GSAP (700ms expo.inOut, same offsets), not behavior: "smooth" · the brief keeps every animation timing, and the browser's smooth scroll picks its own duration
+- 2026-12-11 · A · html overflow-anchor: none · native scroll anchoring moved the page a second time when the deck swaps to its list (Life landed 434px low); the smoother's fixed wrapper never anchored
+- 2026-12-11 · A · main overflow-x: clip · the smoother wrapper clipped sideways overflow; without it the Experience globe ran 5px past a 390px phone and zoomed the page out
+- 2026-12-11 · A · The Experience sheet's clip-path and the portrait's clip reveal stay on scroll · both are the look; the rest of the scroll animations are transform and opacity
+- 2026-12-11 · B · Perplexity link stays www.perplexity.ai/search?q= · same page as perplexity.ai, already built

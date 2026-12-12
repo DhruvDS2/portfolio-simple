@@ -3,31 +3,20 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
-import {
-  afterFrames,
-  getSmoother,
-  loadScrollSmoother,
-  loadScrollTrigger,
-  registerGsap,
-  scrollToTarget,
-  setSmoother,
-  useReducedMotion,
-} from "./motion";
-import { readToken } from "./tokens";
+import { afterFrames, loadScrollTrigger, registerGsap, scrollToTarget, useReducedMotion } from "./motion";
 import { deckAnchorId } from "./constants";
 
 export type ScrollTarget = number | HTMLElement;
 export type ScrollOptions = { immediate?: boolean; duration?: number; ease?: string };
 
-// Kept for the callers that predate the smoother: every programmatic scroll is lib/motion's scrollToTarget.
+// Kept for older callers: every programmatic scroll is lib/motion's scrollToTarget.
 export function scrollTo(target: ScrollTarget, opts: ScrollOptions = {}): Promise<boolean> {
   return scrollToTarget(target, opts);
 }
 
-// An open project panel holds the page still: the smoother pauses (nested scrollers like the panel still scroll), and
-// without one the root stops scrolling. The root keeps its scrollbar gutter, so nothing shifts sideways.
+// An open project panel holds the page still: the root stops scrolling (nested scrollers like the panel still scroll).
+// The root keeps its scrollbar gutter, so nothing shifts sideways.
 export function lockScroll(on: boolean) {
-  getSmoother()?.paused(on);
   document.documentElement.toggleAttribute("data-scroll-lock", on);
 }
 
@@ -38,29 +27,70 @@ function deckAnchor(path: string): HTMLElement | null {
   return path.startsWith("/projects/") ? document.getElementById(deckAnchorId(path.split("/")[2] ?? "")) : null;
 }
 
-// Tab focus brings the focused element on screen (the smoother's default). Inside a pinned stage the element's own
+// Tab focus brings the focused element on screen (the browser's default). Inside a pinned stage the element's own
 // offset means nothing: focus in a deck card (or the GitHub pill) lands on its deck step, anywhere else in a pin on the
-// pin's start.
-function onFocusIn(_s: unknown, e: Event): boolean {
+// pin's start. A frame later, after any scroll the browser itself makes to reveal the focus.
+function onFocusIn(e: FocusEvent) {
   const el = e.target instanceof Element ? e.target : null;
-  const spacer = el?.closest(".pin-spacer");
-  if (!el || !spacer) return true;
+  const spacer = el?.closest<HTMLElement>(".pin-spacer");
+  if (!el || !spacer) return;
   const id = el.closest<HTMLElement>("[data-deck-step]")?.dataset.deckStep;
   const step = id ? document.getElementById(id) : null;
-  if (step) {
-    // a frame later, after any scroll the browser itself makes to reveal the focus
-    afterFrames(1, () => Math.abs(step.getBoundingClientRect().top) > 1 && void scrollToTarget(step, { immediate: true }));
-    return false;
-  }
-  const r = el.getBoundingClientRect();
-  if (r.bottom > 0 && r.top < window.innerHeight) return false;
-  void scrollToTarget(spacer as HTMLElement, { immediate: true });
-  return false;
+  afterFrames(1, () => {
+    if (step) {
+      if (Math.abs(step.getBoundingClientRect().top) > 1) void scrollToTarget(step, { immediate: true });
+      return;
+    }
+    const r = el.getBoundingClientRect();
+    if (r.bottom <= 0 || r.top >= window.innerHeight) void scrollToTarget(spacer, { immediate: true });
+  });
 }
 
-// The page's one ScrollSmoother (#smooth-wrapper / #smooth-content, smooth --smooth, speed effects on, scroll input
-// normalized so wheel, touch and the address bar all drive one clock; nested scrollers keep their own) is created
-// right after hydration and dropped under reduced motion, which scrolls natively. On a route change: land on the
+type ScrollTriggerClass = Awaited<ReturnType<typeof loadScrollTrigger>>;
+const speeds = new Map<HTMLElement, () => void>();
+
+// data-speed="0.92": the element moves at that share of the scroll and sits in its own place when centred in the
+// viewport, as ScrollSmoother's speed effect did, now on the native scroll. Only transform, will-change while it runs.
+function speedEffect(ST: ScrollTriggerClass, el: HTMLElement): () => void {
+  const ratio = parseFloat(el.dataset.speed ?? "") || 1;
+  const reach = () => ((window.innerHeight + el.offsetHeight) * (1 - ratio)) / (2 * ratio);
+  const setY = gsap.quickSetter(el, "y", "px");
+  const place = (self: { start: number; end: number; scroll: () => number }) => {
+    const y = Math.min(self.end, Math.max(self.start, self.scroll()));
+    setY((1 - ratio) * (y - (self.start + self.end) / 2));
+  };
+  const st = ST.create({
+    trigger: el,
+    start: () => `top bottom+=${reach()}`,
+    end: () => `bottom top-=${reach()}`,
+    refreshPriority: -999,
+    onRefreshInit: () => setY(0),
+    onRefresh: place,
+    onUpdate: place,
+    onToggle: (self) => void (el.style.willChange = self.isActive ? "transform" : ""),
+  });
+  place(st);
+  return () => {
+    st.kill();
+    el.style.willChange = "";
+    gsap.set(el, { clearProps: "transform" });
+  };
+}
+
+// Speed effects follow the page: new [data-speed] elements (e.g. back on "/" from a case study) get one, ones whose
+// element left lose theirs, and reduced motion has none.
+function syncSpeeds(ST: ScrollTriggerClass, on: boolean) {
+  for (const [el, kill] of speeds) {
+    if (on && el.isConnected) continue;
+    kill();
+    speeds.delete(el);
+  }
+  if (!on) return;
+  for (const el of gsap.utils.toArray<HTMLElement>("[data-speed]")) if (!speeds.has(el)) speeds.set(el, speedEffect(ST, el));
+}
+
+// The page scrolls natively; ScrollTrigger drives the pins and scrubs, and lib/motion's scrollToTarget the glides.
+// On a route change: land on the
 // #section in the URL when there is one (e.g. /#projects from a case study), on the card's deck step for a
 // /projects/<slug> load, otherwise at the top; two frames later, once the new page has laid out. Pins created after that (sections load
 // their engines lazily) re-land it on each ScrollTrigger refresh until the reader's own input. "/" and
@@ -95,31 +125,18 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (reduced) return;
+    document.addEventListener("focusin", onFocusIn);
+    return () => document.removeEventListener("focusin", onFocusIn);
+  }, []);
+
+  useEffect(() => {
     let alive = true;
-    loadScrollSmoother().then((ScrollSmoother) => {
-      if (!alive) return;
-      const smooth = parseFloat(readToken("--smooth")) || 1.1;
-      const s = ScrollSmoother.create({
-        wrapper: "#smooth-wrapper",
-        content: "#smooth-content",
-        smooth,
-        effects: true,
-        smoothTouch: 0.1,
-        normalizeScroll: { allowNestedScroll: true, debounce: true },
-        onFocusIn,
-      });
-      if (document.documentElement.hasAttribute("data-scroll-lock")) s.paused(true);
-      setSmoother(s);
-    });
+    const cancel = afterFrames(2, () => loadScrollTrigger().then((ST) => alive && syncSpeeds(ST, !reduced)));
     return () => {
       alive = false;
-      const s = getSmoother();
-      if (!s) return;
-      setSmoother(null);
-      s.kill();
+      cancel();
     };
-  }, [reduced]);
+  }, [pathname, reduced]);
 
   const shown = useRef<string | null>(null);
   useEffect(() => {
@@ -132,8 +149,7 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       const hash = decodeURIComponent(window.location.hash.slice(1));
       return deckAnchor(window.location.pathname) ?? (hash ? document.getElementById(hash) : null);
     };
-    // Measuring a target can itself refresh ScrollTrigger (the smoother does in its first half second); the refresh
-    // that causes must not land again.
+    // Measuring a target can itself refresh ScrollTrigger; the refresh that causes must not land again.
     let landing = false;
     const land = () => {
       if (landing) return;
@@ -149,14 +165,6 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     };
 
     const cancel = afterFrames(2, () => {
-      // New speed effects (e.g. back on "/" from a case study) join the smoother; ones whose element left go.
-      const s = getSmoother();
-      if (s) {
-        for (const fx of s.effects()) if (!(fx.trigger as Element | undefined)?.isConnected) fx.kill();
-        const known = new Set(s.effects().map((fx) => fx.trigger));
-        const fresh = gsap.utils.toArray<Element>("[data-speed], [data-lag]").filter((el) => !known.has(el));
-        if (fresh.length) s.effects(fresh);
-      }
       land();
       if (!target()) return;
       for (const type of LAND_INPUTS) window.addEventListener(type, release, { passive: true });
