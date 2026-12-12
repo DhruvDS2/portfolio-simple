@@ -194,50 +194,30 @@ export function useMagnetic<T extends HTMLElement>(ref: { current: T | null }, l
 export const EASE_MOVE = "expo.inOut";
 export const EASE_REVEAL = "power3.out";
 
-type SmootherInstance = import("gsap/ScrollSmoother").ScrollSmoother;
-let smoother: SmootherInstance | null = null;
-
-// The page's one ScrollSmoother (null before it is created, under reduced motion, and on the server).
-export function getSmoother(): SmootherInstance | null {
-  return smoother;
-}
-
-// The shell only: registers (or clears) the smoother.
-export function setSmoother(s: SmootherInstance | null) {
-  smoother = s;
-}
-
 export type ScrollToTarget = string | Element | number;
 export type ScrollToOptions = { duration?: number; ease?: string; immediate?: boolean; offset?: number };
 
-// Where a target sits on the page, in scroll px: the smoother's own measure when it exists (pins and speed effects
-// included), the layout otherwise. Clamped to the scrollable range.
+// Where a target sits on the page, in scroll px, clamped to the scrollable range.
 function targetY(target: ScrollToTarget, offset = 0): number | null {
   const el = typeof target === "string" ? document.querySelector(target) : typeof target === "number" ? null : target;
   if (typeof target !== "number" && !el) return null;
   const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  const y = typeof target === "number" ? target : smoother ? smoother.offset(el!, "top top") : el!.getBoundingClientRect().top + window.scrollY;
+  const y = typeof target === "number" ? target : el!.getBoundingClientRect().top + window.scrollY;
   return Math.max(0, Math.min(max, Math.round(y + offset)));
 }
 
 function scrollNow(): number {
-  return smoother ? smoother.scrollTop() : window.scrollY;
+  return window.scrollY;
 }
 
 function setScroll(y: number) {
-  if (!smoother) return window.scrollTo({ top: y, behavior: "instant" });
-  // A paused smoother (an open project panel) only records the value; let it render, then hold again.
-  if (smoother.paused()) {
-    smoother.paused(false);
-    smoother.scrollTop(y);
-    smoother.paused(true);
-  } else smoother.scrollTop(y);
+  window.scrollTo({ top: y, behavior: "instant" });
 }
 
 const glide = { y: 0, tween: null as gsap.core.Tween | null, end: (_landed: boolean) => {} };
 
-// Moves the page to `y` over `seconds`, every frame written straight to the smoother (or the window), so the move is
-// exactly `seconds` long whatever the smoothing. Nothing cuts it but another glide. Resolves true once it lands.
+// Moves the page to `y` over `seconds`, every frame written straight to the window's native scroll, so the move is
+// exactly `seconds` long. Nothing cuts it but another glide. Resolves true once it lands.
 function glideTo(y: number, seconds: number, easing: string = EASE_MOVE): Promise<boolean> {
   glide.end(false);
   if (seconds <= 0.001 || Math.abs(y - scrollNow()) < 1) {
@@ -268,8 +248,8 @@ function glideTo(y: number, seconds: number, easing: string = EASE_MOVE): Promis
 // The reader's own input takes the page back from a nav glide.
 const CUT_BY = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
 
-// Every programmatic scroll (nav links, "Take a look", back-to-top, the stage snap) goes through here: a tween of the smoother's
-// scrollTop (the window's without one) over `duration` (default --t-smooth) on `ease` (default EASE_MOVE); any wheel,
+// Every programmatic scroll (nav links, "Take a look", back-to-top, the stage snap) goes through here: a tween of the
+// window's native scroll over `duration` (default --t-smooth) on `ease` (default EASE_MOVE); any wheel,
 // touch, key or pointer press cuts it short. `immediate`, a zero duration or reduced motion jump. A string is a selector
 // ("#projects"). Resolves true once it lands, false if it was cut short or the target is missing.
 export function scrollToTarget(target: ScrollToTarget, opts: ScrollToOptions = {}): Promise<boolean> {
@@ -359,8 +339,7 @@ export function revealOnce(
 
 // The gentle snap inside a pinned stage (the Projects deck). `stops()` are the stage's resting
 // places in scroll px, ascending. Once nothing has moved for --deck-snap-delay (no wheel or key, no pointer held, and
-// the page itself, smoother catch-up included, still to half a pixel: the stage calls `moved` from its ScrollTrigger's
-// onUpdate), a
+// the page itself still to half a pixel: the stage calls `moved` from its ScrollTrigger's onUpdate), a
 // page resting between the first and last stop glides to the nearest one on sine.inOut over --deck-snap-min…max, longer
 // the farther it has to go. Any input postpones a pending snap and cuts a running one (scrollToTarget). Not while a
 // panel or the preloader holds the page.
@@ -368,7 +347,7 @@ export function stageSnap(stops: () => number[]): { moved: () => void; kill: () 
   registerGsap();
   let held = false;
   const settle = () => {
-    if (held || smoother?.paused() || document.documentElement.hasAttribute("data-scroll-lock")) return;
+    if (held || document.documentElement.hasAttribute("data-scroll-lock")) return;
     const y = window.scrollY;
     const at = stops();
     if (at.length < 2 || y < at[0] - 1 || y > at[at.length - 1] + 1) return;
@@ -427,16 +406,4 @@ export function loadSplitText(): Promise<SplitTextClass> {
     return SplitText;
   });
   return splitText;
-}
-
-type SmootherClass = typeof import("gsap/ScrollSmoother").ScrollSmoother;
-let smootherClass: Promise<SmootherClass> | null = null;
-
-// ScrollSmoother rides on ScrollTrigger; both are fetched right after hydration (lib/scroll creates the smoother).
-export function loadScrollSmoother(): Promise<SmootherClass> {
-  smootherClass ??= Promise.all([loadScrollTrigger(), import("gsap/ScrollSmoother")]).then(([, { ScrollSmoother }]) => {
-    gsap.registerPlugin(ScrollSmoother);
-    return ScrollSmoother;
-  });
-  return smootherClass;
 }

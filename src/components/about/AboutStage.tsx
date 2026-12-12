@@ -109,6 +109,7 @@ export function AboutStage({
             end: "top top",
             scrub: true,
             invalidateOnRefresh: true,
+            onToggle: (self) => void (liftEl.style.willChange = self.isActive ? "transform, opacity" : ""),
             onUpdate: (self) => {
               lifted = self.progress;
               live();

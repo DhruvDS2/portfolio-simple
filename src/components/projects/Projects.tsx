@@ -7,7 +7,7 @@ import { site } from "@content/site";
 import { Emph } from "@/components/ui/Emph";
 import { DECK_TRIGGER_ID, deckAnchorId } from "@/lib/constants";
 import { isFilled } from "@/lib/content";
-import { getSmoother, stageSnap, useReducedMotion, withScrollTrigger } from "@/lib/motion";
+import { stageSnap, useReducedMotion, withScrollTrigger } from "@/lib/motion";
 import { readToken } from "@/lib/tokens";
 import { Globe } from "@/components/ornament/Globe";
 import { allCards, type Card } from "./data";
@@ -256,7 +256,7 @@ export function Projects() {
         render(st.scroll());
         snap.moved();
       };
-      // ScrollTrigger's own snap stalls ScrollSmoother here.
+      // The deck's own snap (lib/motion stageSnap), timed by the --deck-snap tokens.
       const snap = stageSnap(() => (mode === "deck" ? Array.from({ length: STEPS + 1 }, (_, i) => start + i * m.step) : []));
       const st = ST.create({
         id: DECK_TRIGGER_ID,
@@ -265,6 +265,7 @@ export function Projects() {
         end: () => `+=${m.D}`,
         pin: stageEl,
         pinSpacing: false,
+        anticipatePin: 1,
         invalidateOnRefresh: true,
         onUpdate: update,
         onRefresh: (self) => {
@@ -291,13 +292,8 @@ export function Projects() {
         clipped = "-";
         tapOn = null;
       };
-      // Moves the resting page up by `delta` in one go: the native scroll and the smoothed position together.
-      const shift = (delta: number) => {
-        const smoother = getSmoother();
-        const y = Math.max(0, (smoother ? smoother.scrollTop() : window.scrollY) - delta);
-        window.scrollTo({ top: y, behavior: "instant" });
-        smoother?.scrollTop(y);
-      };
+      // Moves the resting page up by `delta` in one go.
+      const shift = (delta: number) => window.scrollTo({ top: Math.max(0, window.scrollY - delta), behavior: "instant" });
       // Past the deck the section collapses to a plain list. That happens only while the whole section, pinned stage
       // included, is above the screen: the page is shortened by what the section lost and scrolled up by the same
       // amount in the same tick. Back to the deck only while it is below the screen, where nothing visible moves.
@@ -325,15 +321,15 @@ export function Projects() {
         st.enable();
       };
       let away: ReturnType<typeof ST.create> | null = null;
-      // The smoothed page trails the native scroll that ScrollTrigger reads: both must be past the section to swap.
+      // The page must be past the section (deck) or back before it (list) to swap.
       const wanted = () => (mode === "deck" ? away?.progress === 1 : away?.progress === 0);
       const seen = () => {
         const rect = rootEl.getBoundingClientRect();
         return mode === "deck" ? rect.bottom + m.Hl <= 0 : rect.top >= window.innerHeight;
       };
       // Never inside a ScrollTrigger update: a ticker listener waits until the swap is due. Collapsing the deck moves
-      // the page, so it also waits until the page has rested (the native scroll still for REST_MS, the smoothed one
-      // caught up with it: no wheel glide or momentum left to carry on from the old position); expanding it changes
+      // the page, so it also waits until the page has rested (the scroll still for REST_MS: no wheel glide or momentum
+      // left to carry on from the old position); expanding it changes
       // nothing on screen and goes at once.
       let waiting = false;
       let restAt = Number.NaN;
@@ -351,7 +347,7 @@ export function Projects() {
           restAt = y;
           restSince = now;
         }
-        const rested = now - restSince >= REST_MS && Math.abs((getSmoother()?.scrollTop() ?? y) - y) < 1.5;
+        const rested = now - restSince >= REST_MS;
         if (!seen() || (mode === "deck" && !rested)) return;
         stop();
         if (mode === "deck") toList();

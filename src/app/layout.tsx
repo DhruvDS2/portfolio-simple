@@ -42,14 +42,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Nav />
             <PageTransition />
             <ReturnHome />
-            <div id="smooth-wrapper">
-              <div id="smooth-content">
-                <Header />
-                <main id="main" className="relative z-(--z-content)">
-                  {children}
-                </main>
-              </div>
-            </div>
+            <Header />
+            <main id="main" className="relative z-(--z-content) overflow-x-clip">
+              {children}
+            </main>
             <Preloader />
           </ScrollProvider>
         </TransitionProvider>

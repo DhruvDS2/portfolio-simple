@@ -22,7 +22,7 @@ type Props = {
 const HEADING_ID = `${LOCATED_POPOVER_ID}-heading`;
 
 // The Located popover (lazy, loaded on intent or the first open): a non-modal dialog with the globe, the header and the
-// ten cities. d3-geo and the atlas load on its first open. It lives on <body> (fixed, outside the smoother) and opens
+// ten cities. d3-geo and the atlas load on its first open. It lives on <body> (fixed) and opens
 // under whichever trigger was clicked, the hero pill or the nav chip. Desktop: revealed from that corner. Phone: a bottom
 // sheet. Reduced motion: fades only. Esc, a pointer down or focus outside close it.
 export default function LocatedPopover({ copy, places }: Props) {
