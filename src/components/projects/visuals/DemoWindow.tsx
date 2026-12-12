@@ -72,7 +72,8 @@ export function DemoWindow({
   const playable = !!(visual || clip || tile);
   const playing =
     playable &&
-    (detail ? open && !(paused ?? reduced) : !held && !reduced && view.any && (autoplay ? view.half && !covered : hovered));
+    view.any &&
+    (detail ? open && !(paused ?? reduced) : !held && !reduced && (autoplay ? view.half && !covered : hovered));
 
   useEffect(() => {
     if (!detail) return;
