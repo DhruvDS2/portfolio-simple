@@ -44,7 +44,7 @@ export function FooterMotion({ className, children }: { className: string; child
 // One serif line: the italic lead-in, then the deep links with thin dividers between them.
 export function AskAi() {
   const [items, setItems] = useState<AskAiLink[]>([]);
-  useEffect(() => setItems(links(site.siteUrl)), []);
+  useEffect(() => setItems(links(site.ui.footer.askPrompt)), []);
 
   return (
     <p className={f.ask}>
