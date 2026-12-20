@@ -17,6 +17,9 @@ export type SpotifyData = {
   offline: boolean;
 };
 
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+
 if (typeof window !== "undefined") {
   throw new Error("src/lib/spotify.ts is server-only");
 }
@@ -41,6 +44,8 @@ type RawTrack = {
 };
 
 let cached: { token: string; expiresAt: number } | null = null;
+let pending: Promise<string | null> | null = null;
+let rotated: { from: string; token: string } | null = null;
 
 function readCredentials(): Credentials | null {
   const id = process.env.SPOTIFY_CLIENT_ID;
@@ -53,11 +58,33 @@ export function basicAuth(id: string, secret: string) {
   return `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`;
 }
 
+export async function saveRefreshTokenLocally(token: string) {
+  if (process.env.VERCEL) return false;
+  const file = path.join(process.cwd(), ".env.local");
+  try {
+    const text = await readFile(file, "utf8").catch(() => "");
+    const line = `SPOTIFY_REFRESH_TOKEN=${token}`;
+    const pattern = /^SPOTIFY_REFRESH_TOKEN=.*$/m;
+    await writeFile(file, pattern.test(text) ? text.replace(pattern, () => line) : `${text.trimEnd()}\n${line}\n`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function getAccessToken(): Promise<string | null> {
   const creds = readCredentials();
   if (!creds) return null;
   if (cached && Date.now() < cached.expiresAt) return cached.token;
+  pending ??= refreshAccessToken(creds).finally(() => {
+    pending = null;
+  });
+  return pending;
+}
 
+// Spotify may answer a refresh with a new refresh token, and then the old one stops working.
+async function refreshAccessToken(creds: Credentials): Promise<string | null> {
+  const refresh = rotated?.from === creds.refresh ? rotated.token : creds.refresh;
   try {
     const res = await fetch(SPOTIFY_TOKEN_URL, {
       method: "POST",
@@ -65,14 +92,22 @@ async function getAccessToken(): Promise<string | null> {
         Authorization: basicAuth(creds.id, creds.secret),
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: creds.refresh }),
+      body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: refresh }),
       cache: "no-store",
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.error(`Spotify token refresh failed: ${res.status} ${await res.text().catch(() => "")}`);
+      return null;
+    }
     const json = (await res.json()) as { access_token?: string; expires_in?: number; refresh_token?: string };
     if (!json.access_token) return null;
-    if (json.refresh_token && json.refresh_token !== creds.refresh) {
-      console.warn("Spotify issued a new refresh token; update SPOTIFY_REFRESH_TOKEN");
+    if (json.refresh_token && json.refresh_token !== refresh) {
+      rotated = { from: creds.refresh, token: json.refresh_token };
+      if (!(await saveRefreshTokenLocally(json.refresh_token))) {
+        console.error(
+          "Spotify rotated the refresh token. This instance keeps the new one in memory; SPOTIFY_REFRESH_TOKEN on the host is now stale, so run /api/spotify/login locally and set the new token.",
+        );
+      }
     }
     cached = { token: json.access_token, expiresAt: Date.now() + ((json.expires_in ?? 3600) - 60) * 1000 };
     return cached.token;

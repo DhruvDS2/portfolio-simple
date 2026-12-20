@@ -4,3 +4,5 @@
 - 2026-12-11 · A · The Experience sheet's clip-path and the portrait's clip reveal stay on scroll · both are the look; the rest of the scroll animations are transform and opacity
 - 2026-12-11 · B · Perplexity link stays www.perplexity.ai/search?q= · same page as perplexity.ai, already built
 - 2026-12-11 · A · ScrollSmoother stays (native-scroll lane reverted) · Dhruv preferred the smoother's feel; the A decisions above no longer apply
+- 2026-12-20 · spotify-token · The setup callback writes the new refresh token into .env.local (never on Vercel) and still shows it · Spotify ends refresh tokens 180 days after approval, so re-auth recurs; no copy step
+- 2026-12-20 · spotify-token · One token refresh in flight per instance; a refresh token Spotify rotates is kept in memory, saved to .env.local locally, and logged as an error on Vercel; failed refreshes log Spotify's error · the docs say a rotated token replaces the old one, and the cold start sent three refreshes at once; no token store added on Vercel for one widget
