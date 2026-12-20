@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { SPOTIFY_REDIRECT_URI, SPOTIFY_TOKEN_URL, basicAuth } from "@/lib/spotify";
+import { SPOTIFY_REDIRECT_URI, SPOTIFY_TOKEN_URL, basicAuth, saveRefreshTokenLocally } from "@/lib/spotify";
 
 export const dynamic = "force-dynamic";
 
@@ -73,10 +73,15 @@ export async function GET(req: NextRequest) {
     return fail(`Spotify rejected the code exchange: ${detail}`, 502);
   }
 
+  const saved = await saveRefreshTokenLocally(json.refresh_token);
   const out = page(
     200,
     "Spotify connected",
-    `<p>Copy this into .env.local as SPOTIFY_REFRESH_TOKEN=, remove SPOTIFY_SETUP=1, then restart preview.</p><pre style="padding:1rem;background:#eee;color:#111;white-space:pre-wrap;word-break:break-all;user-select:all">${escapeHtml(json.refresh_token)}</pre>`,
+    `<p>${
+      saved
+        ? "Saved to .env.local as SPOTIFY_REFRESH_TOKEN. Remove SPOTIFY_SETUP=1, then restart. Set the same token on the host."
+        : "Copy this into .env.local as SPOTIFY_REFRESH_TOKEN=, remove SPOTIFY_SETUP=1, then restart preview."
+    }</p><pre style="padding:1rem;background:#eee;color:#111;white-space:pre-wrap;word-break:break-all;user-select:all">${escapeHtml(json.refresh_token)}</pre>`,
   );
   out.cookies.delete({ name: "spotify_state", path: "/api/spotify" });
   return out;
