@@ -104,6 +104,7 @@
   --tone-3: var(--ink);
   --tone-4: var(--ink);
   --tone-5: var(--ink);
+  --tone-6: var(--ink);
 
   /* semantic aliases used across components */
   --bg: var(--bg-intro);

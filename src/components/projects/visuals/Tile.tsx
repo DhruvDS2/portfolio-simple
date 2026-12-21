@@ -56,7 +56,7 @@ function PhoneGym() {
   );
 }
 
-const LINES = [["MOVE WS-AMT", "out.amt"], ["COMPUTE INT", "interest"], ["PERFORM CALC-FEE", "calc_fee()"]];
+const LINES = [["MOVE WS-AMT", "setAmount()"], ["COMPUTE WS-INT", "computeInterest()"], ["PERFORM 1400-FEES", "computeFees()"]];
 function ShadowDiff() {
   return (
     <ol className={t.code}>

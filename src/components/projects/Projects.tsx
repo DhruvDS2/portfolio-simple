@@ -480,7 +480,7 @@ const onKey = (e: KeyboardEvent<HTMLAnchorElement>, slug: string) => {
 // A solid card. Its name is the link that opens the project, stretched over the whole card; the GitHub link sits above
 // it. Hovering anywhere on the card plays its demo (data-demo-host). Each card stacks above the one before (z-index).
 function DeckCard({ card, index, ref }: { card: Card; index: number; ref: (el: HTMLElement | null) => void }) {
-  const style = { "--tone": `var(--tone-${index + 1})`, zIndex: index + 1 } as CSSProperties;
+  const style = { "--tone": `var(--tone-${index + 1}, var(--ink))`, zIndex: index + 1 } as CSSProperties;
   return (
     <li ref={ref} data-deck-card data-demo-host data-deck-step={STEP_IDS[index]} data-slug={card.slug} data-cursor="view" className={css.card} style={style}>
       <div className={css.text}>
