@@ -334,6 +334,46 @@
   }
 }
 
+/* Endorse: the case ledger fills in step by step, ending on Verified */
+.ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+  width: 32cqw;
+  padding: 2.6cqw 3cqw;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 1.4cqw;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  font-family: var(--font-mono);
+  font-size: 2cqw;
+}
+
+.ledger li {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+}
+
+.ledger li::before {
+  content: "";
+  flex: none;
+  width: 2cqw;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: background-color var(--tile-fade) var(--ease), box-shadow var(--tile-fade) var(--ease);
+}
+
+.ledger li:first-child::before {
+  background: currentColor;
+}
+
+.tile[data-on] .ledger li::before {
+  background: currentColor;
+  box-shadow: 0 0 0 0.6cqw color-mix(in srgb, currentColor 25%, transparent);
+  transition-delay: calc(var(--tile-fade) + var(--n) * var(--tile-stagger) * 2);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tile *,
   .tile *::before {

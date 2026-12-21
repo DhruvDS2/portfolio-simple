@@ -43,7 +43,7 @@ export type ExperienceEntry = {
 
 
 // The live demo window a project card plays (src/components/projects/visuals/<Name>.tsx).
-export type VisualName = "assay" | "kindling" | "phonegym" | "faxtract" | "shadowdiff";
+export type VisualName = "assay" | "kindling" | "phonegym" | "faxtract" | "shadowdiff" | "endorse";
 
 export type Project = {
   slug: string;
@@ -193,7 +193,7 @@ export const site = {
         playing: "Playing",
         play: "Play demo", // the detail window's ▶ toggle
         pause: "Pause demo", // and its ⏸
-        labels: { assay: "assay.run", kindling: "kindling.dashboard", phonegym: "phonegym.env", faxtract: "faxtract.review", shadowdiff: "shadow-diff.run" },
+        labels: { assay: "assay.run", kindling: "kindling.dashboard", phonegym: "phonegym.env", faxtract: "faxtract.review", shadowdiff: "shadow-diff.run", endorse: "endorse.inbox" },
       },
     },
     experience: { title: "Experience", heading: "Where I've *worked*" }, // the section header, as the Projects deck's: the script word, then the serif line (*…* in the accent face, sky here)
@@ -412,9 +412,10 @@ export const site = {
     {
       slug: "endorse",
       title: "Endorse",
-      kicker: "TODO",
+      kicker: "INSURANCE AGENTS · 2026",
       description: "Endorse handles insurance policy changes end to end: it reads the customer's email, follows a plain-English SOP, makes the change in a legacy admin panel through the browser, and checks the change is right before closing the case. Unclear inputs and failed checks go to a human review queue.",
-      visual: null,
+      visual: "endorse",
+      subtitle: "Policy changes",
       year: "2026",
       featured: true,
       status: "building",
@@ -423,6 +424,7 @@ export const site = {
       stack: ["Python", "FastAPI", "SQLite", "Playwright", "Anthropic API", "React", "TypeScript", "Vite", "Bun"],
       links: [{ label: "GitHub", href: "https://github.com/DhruvDS2/endorse" }],
       media: ph("endorse.jpg", "Endorse"),
+      tile: { color: "#C8F06A", tagline: "Insurance ops agent", caption: "Changes the policy, then proves it.", detail: "LEGACY PANEL" },
       preview: clip("endorse"),
       tags: ["Python", "FastAPI", "Playwright", "Anthropic API", "React"],
       repo: "https://github.com/DhruvDS2/endorse",
