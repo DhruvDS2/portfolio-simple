@@ -24,6 +24,7 @@ const demos: Record<VisualName, ComponentType<{ open?: boolean }>> = {
   phonegym: dynamic(() => import("./PhoneGym").then(live("phonegym")), { ssr: false, loading: still("phonegym") }),
   faxtract: dynamic(() => import("./Faxtract").then(live("faxtract")), { ssr: false, loading: still("faxtract") }),
   shadowdiff: dynamic(() => import("./ShadowDiff").then(live("shadowdiff")), { ssr: false, loading: still("shadowdiff") }),
+  endorse: still("endorse"), // no code visual: its card and open view play the clip
 };
 
 // A card shows its tile (and clip); the open project plays its clip, else its code visual, which only loads there.
