@@ -5,7 +5,7 @@ import type { Visual } from "./DemoWindow";
 const PINK = "#ff8fb1";
 const AMBER = "#f5b94a";
 
-// Illustrative snippets, not from the shadow-diff repo: one interest step in COBOL and its Python rewrite, line for line
+// Illustrative snippets, not from the hackathon repo: one interest step in COBOL and its Java rewrite, line for line
 const COBOL = [
   "01 WS-BAL  PIC S9(7)V99.",
   "01 WS-RATE PIC V9(5).",
@@ -15,17 +15,17 @@ const COBOL = [
   "ADD WS-INT TO WS-BAL.",
   "DISPLAY WS-BAL.",
 ];
-const PY = [
-  "bal = Decimal(rec.bal)",
-  "rate = Decimal(rec.rate)",
-  'CENT = Decimal("0.01")',
-  "intr = (bal * rate / 12",
-  "  ).quantize(CENT, HALF_UP)",
-  "bal += intr",
-  "return bal",
+const JAVA = [
+  "BigDecimal bal = r.bal;",
+  "BigDecimal rate = r.rate;",
+  "BigDecimal intr;",
+  "intr = bal.multiply(rate)",
+  "  .divide(N12, 2, HALF_UP);",
+  "bal = bal.add(intr);",
+  "return bal;",
 ];
 const LEGACY = { title: "legacy", file: "INTEREST.CBL", lines: COBOL, nos: COBOL.map((_, i) => String(41 + i)) };
-const REWRITE = { title: "rewrite", file: "interest.py", lines: PY, nos: PY.map((_, i) => String(8 + i)) };
+const REWRITE = { title: "rewrite", file: "Interest.java", lines: JAVA, nos: JAVA.map((_, i) => String(8 + i)) };
 const PATCH = "HALF_UP";
 const PATCH_LINE = 4;
 
