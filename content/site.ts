@@ -43,7 +43,7 @@ export type ExperienceEntry = {
 
 
 // The live demo window a project card plays (src/components/projects/visuals/<Name>.tsx).
-export type VisualName = "assay" | "kindling" | "phonegym" | "faxtract" | "shadowdiff";
+export type VisualName = "assay" | "kindling" | "phonegym" | "faxtract" | "shadowdiff" | "endorse";
 
 export type Project = {
   slug: string;
@@ -193,7 +193,7 @@ export const site = {
         playing: "Playing",
         play: "Play demo", // the detail window's ▶ toggle
         pause: "Pause demo", // and its ⏸
-        labels: { assay: "assay.run", kindling: "kindling.dashboard", phonegym: "phonegym.env", faxtract: "faxtract.review", shadowdiff: "shadow-diff.run" },
+        labels: { assay: "assay.run", kindling: "kindling.dashboard", phonegym: "phonegym.env", faxtract: "faxtract.review", shadowdiff: "shadow-diff.run", endorse: "endorse.inbox" },
       },
     },
     experience: { title: "Experience", heading: "Where I've *worked*" }, // the section header, as the Projects deck's: the script word, then the serif line (*…* in the accent face, sky here)
@@ -410,30 +410,56 @@ export const site = {
       next: "A field-level verifier, since the confidence threshold barely filters, and a keyed re-extraction of the fixed corpus.",
     },
     {
+      slug: "endorse",
+      title: "Endorse",
+      kicker: "INSURANCE AGENTS · 2026",
+      description: "Endorse handles insurance policy changes end to end: it reads the customer's email, follows a plain-English SOP, makes the change in a legacy admin panel through the browser, and checks the change is right before closing the case. Unclear inputs and failed checks go to a human review queue.",
+      visual: "endorse",
+      subtitle: "Policy changes",
+      year: "2026",
+      featured: true,
+      status: "building",
+      oneLiner: "Multi-agent system that makes insurance policy changes in a legacy admin panel, checks its own work, and escalates to a human when unsure (built for Pace).",
+      role: "TODO",
+      stack: ["Python", "FastAPI", "SQLite", "Playwright", "Anthropic API", "React", "TypeScript", "Vite", "Bun"],
+      links: [{ label: "GitHub", href: "https://github.com/DhruvDS2/endorse" }],
+      media: ph("endorse.jpg", "Endorse"),
+      tile: { color: "#C8F06A", tagline: "Insurance ops agent", caption: "Changes the policy, then proves it.", detail: "LEGACY PANEL" },
+      preview: clip("endorse"),
+      tags: ["Python", "FastAPI", "Playwright", "Anthropic API", "React"],
+      repo: "https://github.com/DhruvDS2/endorse",
+      demoUrl: "TODO",
+      problem: "", built: "", howItWorks: "", results: [], next: "",
+    },
+    {
       slug: "arguslabs",
       title: "ArgusLabs",
       kicker: "LEGACY CODE · 2026",
-      description: "A legacy COBOL rewrite system that runs the old and new code side by side in shadow mode and routes every disagreement to a human on Slack. Rewriting COBOL is risky because nobody can say for sure the new code behaves the same. Built at HackUTD 2026 with Aadit, using NVIDIA Nemotron.",
+      description: "ArgusLabs rewrites legacy COBOL into Java one program at a time, runs old and new on the same inputs and diffs the outputs line by line. The hard part is telling a bug from a rule nobody wrote down, so mismatches are grouped into root causes, noise and the legacy run's own errors are set aside, and only the open decisions go to the code's owner on Slack. Built at HackUTD 2026 with Aadit, using NVIDIA Nemotron on AWS CardDemo.",
       visual: "shadowdiff",
       subtitle: "Legacy rewrite",
       year: "2026",
       featured: true,
       status: "hackathon",
-      oneLiner: "A legacy COBOL rewrite system with shadow-mode testing, built at HackUTD 2026.",
+      oneLiner: "Rewrites legacy COBOL into Java, shadow-tests old against new, and asks a person on Slack only when nobody has decided.",
       role: "UI and demo, with Aadit",
-      stack: ["NVIDIA Nemotron", "TODO"],
+      stack: ["TypeScript", "React", "Vite", "SpacetimeDB", "NVIDIA Nemotron", "Slack Bolt", "GnuCOBOL", "PostgreSQL", "Docker", "Java"],
       links: [{ label: "Devpost", href: "https://devpost.com/software/asdf-k20xya" }],
       media: ph("arguslabs.jpg", "ArgusLabs shadow-diff UI"),
-      tile: { color: "#1F3A33", tagline: "HackUTD 2026", caption: "Legacy in, parity out.", detail: "COBOL → MODERN" },
-      tags: ["Agents", "UI"],
+      tile: { color: "#1F3A33", tagline: "HackUTD 2026", caption: "Legacy in, parity out.", detail: "COBOL → JAVA" },
+      tags: ["TypeScript", "SpacetimeDB", "Nemotron", "Slack", "GnuCOBOL"],
       repo: "TODO",
       demoUrl: "TODO",
       devpost: "https://devpost.com/software/asdf-k20xya",
-      problem: "Rewriting legacy COBOL is risky because nobody can say for sure the new code behaves the same.",
-      built: "A shadow-diff system that runs old and new side by side and routes disagreements to a human on Slack.",
-      howItWorks: "TODO: Dhruv to describe.",
-      results: [],
-      next: "",
+      problem: "Banks still run COBOL that nobody fully understands, and the code is the only complete spec. An LLM can write the Java; the hard part is knowing which differences are bugs and which are rules, and who can decide.",
+      built: "A pipeline over AWS CardDemo: a parser maps the COBOL, JCL and CICS config with no LLM, each batch program runs in a GnuCOBOL sandbox with PostgreSQL standing in for DB2, Nemotron reads and rewrites it into Java, and old and new are shadowed on the same inputs.",
+      howItWorks: "Any finding Nemotron cannot cite to a real line is dropped. Mismatches between the COBOL and Java runs are grouped into root causes: noise is waved off, places where the legacy run is provably wrong are set aside, and each open decision becomes one Slack question with four buttons. The answer is saved as a decision, the rewrite reruns with it, and SpacetimeDB pushes the new match rate to the browser within a second.",
+      results: [
+        { value: "44", caption: "COBOL programs mapped, run and read" }, // KJ14GOD/hackutd2026 docs/DEVPOST.md:21 "AWS CardDemo, 44 programs" (d4717d9)
+        { value: "1,549", caption: "findings, each cited to a real line" }, // docs/DEVPOST.md:26, :88 "1,549 cited findings", "zero uncited"
+        { value: "81.4%", caption: "Java vs COBOL match on the interest program" }, // docs/DEVPOST.md:33 "CBACT04C (interest calculation) rewritten and shadowed at 81.4% across 9 scenarios"
+      ],
+      next: "A traffic router that moves live requests through 1% → 10% → 100% with automatic rollback, and every answer saved as a test next to the requirement it settles.",
     },
     {
       slug: "pulseforge",

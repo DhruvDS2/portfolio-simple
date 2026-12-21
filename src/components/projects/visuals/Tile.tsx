@@ -56,7 +56,7 @@ function PhoneGym() {
   );
 }
 
-const LINES = [["MOVE WS-AMT", "out.amt"], ["COMPUTE INT", "interest"], ["PERFORM CALC-FEE", "calc_fee()"]];
+const LINES = [["MOVE WS-AMT", "setAmount()"], ["COMPUTE WS-INT", "computeInterest()"], ["PERFORM 1400-FEES", "computeFees()"]];
 function ShadowDiff() {
   return (
     <ol className={t.code}>
@@ -67,7 +67,18 @@ function ShadowDiff() {
   );
 }
 
-const arts: Record<VisualName, () => JSX.Element> = { assay: Assay, kindling: Kindling, faxtract: Faxtract, phonegym: PhoneGym, shadowdiff: ShadowDiff };
+const STEPS = ["Read email", "Bind & Issue", "Verified"];
+function Endorse() {
+  return (
+    <ol className={t.ledger}>
+      {STEPS.map((step, i) => (
+        <li key={step} style={n(i)}>{step}</li>
+      ))}
+    </ol>
+  );
+}
+
+const arts: Record<VisualName, () => JSX.Element> = { assay: Assay, kindling: Kindling, faxtract: Faxtract, phonegym: PhoneGym, shadowdiff: ShadowDiff, endorse: Endorse };
 
 // The card window's body: a full-bleed colour with the four corner lines and the project's small illustration, which plays
 // its one move while `on`. A project without its own tile is the default colour, text only.
