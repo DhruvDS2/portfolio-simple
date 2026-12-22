@@ -429,7 +429,13 @@ export const site = {
       tags: ["Python", "FastAPI", "Playwright", "Anthropic API", "React"],
       repo: "https://github.com/DhruvDS2/endorse",
       demoUrl: "TODO",
-      problem: "", built: "", howItWorks: "", results: [], next: "",
+      problem: "", built: "", howItWorks: "",
+      results: [
+        { value: "120 / 120", caption: "policy changes correct vs 28 / 40 for a baseline agent" }, // DhruvDS2/endorse README.md:39 @ f5a16d6: "120/120 (3 runs each)" vs baseline "28/40 (1 run each)"
+        { value: "36 / 36", caption: "correct under injected faults vs 12 / 36 for the baseline" }, // README.md:41 @ f5a16d6: fault lab, 6 cases × 6 faults, "36/36" vs "12/36"
+        { value: "$0.033", caption: "per verified change vs $0.063 for the baseline" }, // README.md:46 @ f5a16d6: cost per verified change, original 40, agent only, intake excluded
+      ],
+      next: "",
     },
     {
       slug: "arguslabs",
