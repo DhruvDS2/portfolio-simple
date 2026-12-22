@@ -418,7 +418,7 @@ export const site = {
       subtitle: "Policy changes",
       year: "2026",
       featured: true,
-      status: "building",
+      status: "shipped",
       oneLiner: "Multi-agent system that makes insurance policy changes in a legacy admin panel, checks its own work, and escalates to a human when unsure (built for Pace).",
       role: "TODO",
       stack: ["Python", "FastAPI", "SQLite", "Playwright", "Anthropic API", "React", "TypeScript", "Vite", "Bun"],
