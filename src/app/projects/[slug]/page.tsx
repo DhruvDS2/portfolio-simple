@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { shown } from "@/components/projects/data";
 import { isFilled } from "@/lib/content";
 
@@ -12,16 +12,19 @@ export function generateStaticParams() {
   return shown.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }, parent: ResolvingMetadata): Promise<Metadata> {
   const { slug } = await params;
   const project = shown.find((p) => p.slug === slug);
   if (!project) return {};
   const url = `/projects/${slug}`;
   const description = isFilled(project.oneLiner) ? project.oneLiner : undefined;
+  // Setting openGraph here replaces the root's, so the site's link card (app/opengraph-image.tsx) is carried over.
+  const { openGraph, twitter } = await parent;
   return {
     title: project.title,
     description,
-    openGraph: { title: project.title, description, type: "website", url },
+    openGraph: { title: project.title, description, type: "website", url, images: openGraph?.images },
+    twitter: { card: "summary_large_image", images: twitter?.images },
     alternates: { canonical: url, types: { "text/plain": "/llms.txt" } },
   };
 }
