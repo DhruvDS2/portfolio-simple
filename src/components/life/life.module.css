@@ -1,10 +1,18 @@
-/* Two drifting rows, stacked; each row's viewport pads above and below for the lift and the card, and pulls the next row
-   up by the same, so the rows sit --life-row-gap apart. */
+/* Two drifting rows, stacked; each row's viewport pads above for the lift and pulls itself up by the same, so the rows
+   sit --life-row-gap apart. Vertical swipes stay the page's (pan-y); the row takes horizontal drags itself. */
 .viewport {
   position: relative;
   overflow: hidden;
-  padding: var(--life-lift-room) 0 var(--life-pop-room);
-  margin: calc(var(--life-lift-room) * -1) 0 calc(var(--life-pop-room) * -1);
+  padding-top: var(--life-lift-room);
+  margin-top: calc(var(--life-lift-room) * -1);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.viewport[data-dragging] {
+  cursor: grabbing;
 }
 
 .viewport::before,
@@ -48,17 +56,6 @@
   transition: transform var(--life-lift-dur) var(--life-lift-ease);
 }
 
-.lift::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: var(--life-radius);
-  box-shadow: var(--life-lift-shadow);
-  opacity: 0;
-  transition: opacity var(--life-lift-dur) var(--life-lift-ease);
-}
-
 .frame {
   position: absolute;
   inset: 0;
@@ -78,67 +75,23 @@
 
 .caption {
   position: absolute;
-  left: var(--space-4);
-  bottom: var(--space-3);
+  left: var(--life-caption-x);
+  bottom: var(--life-caption-y);
   font-family: var(--font-mono);
   font-size: var(--life-caption);
-  letter-spacing: var(--tracking-label);
+  line-height: 1;
+  letter-spacing: var(--life-caption-tracking);
   text-transform: uppercase;
   color: var(--life-caption-color);
   text-shadow: var(--life-caption-shadow);
   pointer-events: none;
-  transition: opacity var(--life-pop-dur) ease;
-}
-
-.pop {
-  position: absolute;
-  top: calc(100% + var(--life-pop-gap));
-  left: 50%;
-  translate: calc(-50% + var(--shift, 0px)) 0;
-  width: max-content;
-  max-width: var(--life-pop-max);
-  padding: var(--life-pop-pad);
-  border-radius: var(--life-pop-radius);
-  background: var(--life-pop-bg);
-  box-shadow: var(--life-pop-shadow);
-  color: var(--text-base);
-  font-size: var(--life-pop-text);
-  line-height: var(--life-pop-lh);
-  opacity: 0;
-  transform: translateY(var(--life-pop-from-y)) scale(var(--life-pop-from-scale));
-  transition:
-    opacity var(--life-pop-dur) var(--life-lift-ease),
-    transform var(--life-pop-dur) var(--life-lift-ease);
-  pointer-events: none;
-}
-
-.pop::before {
-  content: "";
-  position: absolute;
-  top: calc(var(--life-pop-arrow) / -2);
-  left: clamp(var(--space-4), calc(50% - var(--shift, 0px)), calc(100% - var(--space-4)));
-  width: var(--life-pop-arrow);
-  height: var(--life-pop-arrow);
-  background: var(--life-pop-bg);
-  translate: -50% 0;
-  rotate: 45deg;
-}
-
-.label {
-  display: block;
-  margin-bottom: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: var(--life-pop-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--life-pop-label-color);
 }
 
 .tile[data-active] {
   z-index: 1;
 }
 
-/* The row with a lifted photo sits over the other row and its edge fades, so its card shows in full. */
+/* The row with a lifted photo sits over the other row and its edge fades. */
 .viewport:has([data-active]) {
   z-index: 4;
 }
@@ -147,45 +100,12 @@
   transform: translateY(calc(var(--life-lift) * -1)) scale(var(--life-lift-scale));
 }
 
-.tile[data-active] .lift::before {
-  opacity: 1;
-}
-
-.tile[data-active] .caption {
-  opacity: 0;
-}
-
-.tile[data-active] .pop {
-  opacity: 1;
-  transform: translateY(var(--life-pop-dy));
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .viewport {
-    overflow-x: auto;
-  }
-
-  .viewport::before,
-  .viewport::after,
-  .tile[data-copy] {
-    display: none;
-  }
-
-  .lift,
-  .lift::before {
+  .lift {
     transition: none;
   }
 
   .tile[data-active] .lift {
-    transform: none;
-  }
-
-  .pop {
-    transform: none;
-    transition: opacity var(--life-pop-dur) ease;
-  }
-
-  .tile[data-active] .pop {
     transform: none;
   }
 }
