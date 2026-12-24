@@ -810,6 +810,9 @@
   --spotify-embed-radius: 0.75rem;
   --spotify-embed-dur: 450ms;
   --spotify-embed-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --spotify-player-h: 352px;                            /* desktop: Spotify's large player (big cover art); px, as the embed lays itself out by its pixel height */
+  --spotify-player-w: 40rem;
+  --spotify-player-gap: var(--space-6);                 /* the heading's sub line to the player */
   --spotify-fade-dur: 200ms;
 }
 

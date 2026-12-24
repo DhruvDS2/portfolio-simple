@@ -8,9 +8,16 @@
   align-items: start;
 }
 
+/* Desktop: the card holds the right column, and a song's player opens large in the space under the heading. */
 @media (min-width: 900px) and (orientation: landscape) {
   .block {
     grid-template-columns: minmax(0, 1fr) var(--spotify-card-w);
+    grid-template-areas: "intro card" "player card";
+    row-gap: 0;
+  }
+
+  .intro {
+    grid-area: intro;
   }
 }
 
@@ -60,7 +67,11 @@
 
 @media (min-width: 900px) and (orientation: landscape) {
   .widget {
-    justify-self: end;
+    display: contents;
+  }
+
+  .card {
+    grid-area: card;
   }
 }
 
@@ -341,4 +352,21 @@
   height: var(--spotify-embed-h);
   border: 0;
   border-radius: var(--spotify-embed-radius);
+}
+
+/* Desktop: the player opens large in the space under the heading (the block's "player" area). */
+@media (min-width: 900px) and (orientation: landscape) {
+  .embed {
+    grid-area: player;
+    max-width: var(--spotify-player-w);
+  }
+
+  .embed[data-open] {
+    height: var(--spotify-player-h);
+    margin-top: var(--spotify-player-gap);
+  }
+
+  .embed iframe {
+    height: var(--spotify-player-h);
+  }
 }
