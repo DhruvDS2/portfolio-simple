@@ -128,6 +128,10 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
+  /* Under reduced motion there is no smoother wrapper to clip sideways overflow (the section globes). */
+  main {
+    overflow-x: clip;
+  }
   body {
     min-height: 100svh;
     font-size: var(--fs-body);
