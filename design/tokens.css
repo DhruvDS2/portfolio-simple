@@ -417,12 +417,12 @@
   --deck-stat-label: rgba(255, 255, 255, 0.55);
 
   /* PROJECT DEMOS: the demo window on each card (visuals/DemoWindow.tsx) */
-  --demo-radius: 0.9rem;
-  --demo-bar-h: 1.4rem;
-  --demo-bar-pad: 0.625rem;
-  --demo-dot: 0.4375rem;
-  --demo-dot-gap: 0.3125rem;
-  --demo-fs-label: 0.5625rem;
+  --demo-radius: 0.75rem;
+  --demo-bar-h: 1.75rem;
+  --demo-bar-pad: 0.75rem;
+  --demo-dot: 0.5rem;
+  --demo-dot-gap: 0.375rem;
+  --demo-fs-label: 0.625rem;
   --demo-lift: 0.25rem;
   --dur-demo-lift: 0.35s;
   --ease-demo-lift: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -440,13 +440,13 @@
   /* PROJECT TILES: the body of each card's demo window (visuals/Tile.tsx); a tile's own colour is content (site.ts) */
   --tile-pad: 1rem;
   /* the corners scale with the tile (cqw of its body), with rem floors for phones and caps for the open view */
-  --tile-fs-name: clamp(1.15rem, 4.4cqw, 2.4rem);
+  --tile-fs-name: clamp(1.15rem, min(4.4cqw, 11cqh), 2.4rem); /* cqh too: the card window is wide and short */
   --tile-fw-name: 500;
-  --tile-fs-tagline: clamp(0.75rem, 2.4cqw, 1.3rem);
+  --tile-fs-tagline: clamp(0.75rem, min(2.4cqw, 6cqh), 1.3rem);
   --tile-tagline-opacity: 0.75;
-  --tile-fs-caption: clamp(0.8rem, 2.7cqw, 1.45rem);
-  --tile-fs-detail: clamp(0.65rem, 1.9cqw, 1.05rem);
-  --tile-fs-building: clamp(0.9rem, 3.4cqw, 1.8rem); /* "● Currently building", bigger than a tagline */
+  --tile-fs-caption: clamp(0.8rem, min(2.7cqw, 6.8cqh), 1.45rem);
+  --tile-fs-detail: clamp(0.65rem, min(1.9cqw, 4.8cqh), 1.05rem);
+  --tile-fs-building: clamp(0.9rem, min(3.4cqw, 8.5cqh), 1.8rem); /* "● Currently building", bigger than a tagline */
   --deck-building-fs: 1.125rem;               /* the "● CURRENTLY BUILDING" badge under a building project's card title */
   --deck-building-fs-sm: 0.8125rem;         /* phones: it takes the subtitle's slot, so the card's window keeps its size */
   --tile-fs-dim: 0.5rem;
@@ -1024,6 +1024,39 @@
 
 /* PORTFOLIO V2 · lane A: project cards and their demo window (new tokens go here) */
 :root {
+  --card-radius: 1.25rem;
+  --card-pad: 1rem;              /* phone; desktop below */
+  --card-gap: 0.75rem;           /* between the window, the name block, the one-liner and the footer */
+  --card-col-gap: 2rem;          /* desktop: the name column to the one-liner column */
+  --card-window-phone: 0.44;     /* phone: the window's share of the card's height */
+  --card-name: 2.3125rem;        /* 37px */
+  --card-name-tracking: -0.04em;
+  --card-name-lh: 1.02;
+  --card-sub: 0.875rem;          /* "subtitle · stack", and the "● Currently building" badge */
+  --card-sub-lh: 1.3;
+  --card-sub-gap: 0.375rem;      /* the name to the sub line */
+  --card-badge-gap: 0.75rem;     /* the name to the badge */
+  --card-live-dot: 0.5em;
+  --card-live-gap: 0.45em;
+  --card-hook: 1rem;             /* the one-liner, always three lines tall */
+  --card-hook-lh: 1.35;
+  --card-hook-lines: 3;
+  --card-foot: 0.8125rem;
+  --card-foot-lh: 1.3;
+  --card-foot-pad: 0.75rem;      /* the footer's hairline to its text */
+  --card-muted: color-mix(in srgb, var(--card-ink) 60%, transparent); /* 5.3:1 on --card-bg */
+  --card-rule: color-mix(in srgb, var(--card-ink) 20%, transparent);
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  /* PORTFOLIO V2 · lane A: desktop */
+  :root {
+    --card-pad: 1.75rem;
+    --card-gap: 1.25rem;
+    --card-name: 3.75rem;        /* 60px at 1512 × 982 */
+    --card-sub: 0.9375rem;
+    --card-hook: 1.0625rem;
+  }
 }
 
 /* PORTFOLIO V2 · lane C: Life rows (new tokens go here; phone values in the phone block below) */
