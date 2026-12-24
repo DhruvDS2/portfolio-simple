@@ -114,6 +114,7 @@
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
   --font-script: var(--font-imperial), "Imperial Script", cursive;
   --font-accent: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-card: var(--font-geist), "Geist", system-ui, sans-serif;
 }
 
 @layer base {

@@ -174,7 +174,8 @@
   --font-body: "Hedvig Letters Serif", "Times New Roman", serif; /* running text; buttons and pills stay --font-sans */
   --font-serif: "Instrument Serif", "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif; /* project cards + panel */
+  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+  --font-card: "Geist", system-ui, sans-serif; /* project cards + the open project page (next/font Geist 500/600) */
   --tracking-apple-title: -0.022em; /* SF titles, weight 600 */
   --fw-semibold: 600;
 
@@ -1005,4 +1006,36 @@
     --deck-name-phone: clamp(34px, 5.4vmin, 56px);
     --ft-pad-x-sm: clamp(20px, 4vmin, 40px);
   }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- */
+
+/* PORTFOLIO V2 · contract (orchestrator, frozen): light project cards, their demo window, the open project page. */
+:root {
+  --card-bg: #f2f2f0;            /* every project card (the same on all six) and the open project layer */
+  --card-ink: var(--ink);        /* #060606: card and open-page text */
+  --card-line: #e3e6ee;          /* the card's 1px inner hairline and the demo window's 1px border */
+  --demo-chrome: #1b1d22;        /* the demo window's title bar */
+  --demo-chrome-dot: #3a3d44;    /* its three dots */
+  --demo-chrome-label: #8b8f97;  /* its mono label */
+  --card-live: var(--tile-live); /* #5fc28f: the "Currently building" dot */
+}
+/* Tile text: --tile-ink-on-light (ink) on the light tiles #F6F8F7, #E8B04B, #C8F06A; --tile-ink-on-dark (white) on the rest. */
+
+/* PORTFOLIO V2 · lane A: project cards and their demo window (new tokens go here) */
+:root {
+}
+
+/* PORTFOLIO V2 · lane C: Life rows (new tokens go here; phone values in the phone block below) */
+:root {
+}
+
+@media not all and (min-width: 900px) and (orientation: landscape) {
+  /* PORTFOLIO V2 · lane C: Life rows, phone */
+  :root {
+  }
+}
+
+/* PORTFOLIO V2 · lane B: Projects deck, open/close, Experience hand-off (new tokens go here) */
+:root {
 }

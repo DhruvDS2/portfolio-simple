@@ -1,0 +1,316 @@
+/* A project card. The deck (deck.module.css .slot) places and sizes it; this lays out what is inside. */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "preview" "text" "foot";
+  row-gap: var(--deck-row-gap);
+  padding: var(--deck-pad);
+  border-radius: var(--deck-radius);
+  background: var(--tone);
+  box-shadow: inset 0 0 0 1px var(--line-light);
+  color: var(--text-on-dark);
+  font-family: var(--font-apple);
+}
+
+.text {
+  grid-area: text;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--deck-meta);
+}
+
+.name {
+  padding-top: var(--deck-name-gap);
+  font-size: var(--deck-name-phone);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--deck-name-tracking);
+  line-height: 1.02;
+}
+
+/* The name's link covers the whole card, so a click anywhere outside the GitHub link opens the project. */
+.open::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: var(--deck-radius);
+}
+
+.open:focus-visible {
+  outline: none;
+}
+
+.open:focus-visible::after {
+  outline: var(--focus-width) solid var(--accent-base);
+  outline-offset: var(--focus-width);
+}
+
+.building {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: var(--space-2);
+  padding: 0.5em 0.95em;
+  border: 1px solid var(--tile-live);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--deck-building-fs-sm);
+  letter-spacing: var(--tracking-label);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.live {
+  width: 0.6em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tile-live);
+  animation: live var(--ticker-pulse) ease-in-out infinite;
+}
+
+@keyframes live {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.building ~ .sub {
+  display: none;
+}
+
+.sub {
+  margin-top: var(--space-1);
+  font-size: var(--deck-fs-sub);
+  color: var(--deck-sub);
+}
+
+.hook {
+  margin-top: var(--space-3);
+  font-size: var(--deck-fs-hook-phone);
+  line-height: var(--deck-lh-hook);
+  color: var(--deck-hook);
+}
+
+.desc {
+  max-width: var(--deck-desc-w);
+  margin-top: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--deck-fs-desc);
+  line-height: var(--deck-lh-desc);
+  color: var(--deck-desc);
+}
+
+/* The stat row: hairlines above and below, a divider between cells and none outside, equal columns. */
+.stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin-top: var(--deck-stats-gap);
+  border-block: 1px solid var(--deck-stat-line);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--deck-stat-pad-y) var(--deck-stat-pad-x);
+}
+
+.stat:first-child {
+  padding-left: 0;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--deck-stat-line);
+}
+
+.statValue {
+  order: -1;
+  font-size: var(--deck-stat-fs-phone);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-apple-title);
+  line-height: 1.1;
+}
+
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: var(--deck-fs-meta);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--deck-stat-label);
+}
+
+.foot {
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--deck-line);
+  font-size: var(--deck-fs-foot);
+}
+
+.hint {
+  color: var(--deck-foot);
+}
+
+.git {
+  position: relative;
+  z-index: 2;
+  color: var(--text-on-dark);
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.git:hover {
+  opacity: 0.8;
+}
+
+.git:focus-visible {
+  outline: var(--focus-width) solid var(--accent-light);
+  outline-offset: var(--focus-width);
+}
+
+/* The demo window (a bar plus a 16:10 body), centred. Where the card has a fixed height the preview is a size container
+   and the window shrinks to fit its height. */
+.preview {
+  grid-area: preview;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.frame {
+  width: 100%;
+}
+
+/* Too short for a readable window (the shortest phones): no window. */
+@container (max-height: 6rem) {
+  .frame {
+    display: none;
+  }
+}
+
+/* No demo: the title on a poster the window's size. */
+.poster {
+  display: grid;
+  place-items: center;
+  box-sizing: content-box;
+  aspect-ratio: 16 / 10;
+  padding-block: calc(var(--demo-bar-h) / 2);
+  border-radius: var(--demo-radius);
+  background: var(--deck-preview-bg);
+  font-size: var(--deck-name-phone);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--deck-name-tracking);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .card {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+
+  .preview {
+    container-type: size;
+  }
+
+  .frame {
+    width: min(100%, (100cqh - var(--demo-bar-h)) * 16 / 10);
+  }
+
+  /* The phone card is capped to fit between the heading and the pill: too short for the window plus these. They show on
+     the desktop card and wherever the card is not capped (reduced motion, no JS). */
+  .desc,
+  .stats {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .building {
+    margin-top: var(--space-3);
+    font-size: var(--deck-building-fs);
+  }
+
+  .building ~ .sub {
+    display: block;
+  }
+
+  .card {
+    grid-template-columns: minmax(0, 1fr) var(--deck-preview-w);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "text preview" "foot preview";
+    column-gap: var(--deck-pad);
+  }
+
+  .name {
+    margin-top: auto;
+    font-size: var(--deck-name);
+  }
+
+  .poster {
+    font-size: var(--deck-name);
+  }
+
+  .hook {
+    font-size: var(--deck-fs-hook);
+  }
+
+  .desc {
+    display: block;
+  }
+
+  .stats {
+    display: grid;
+  }
+
+  .statValue {
+    font-size: var(--deck-stat-fs);
+  }
+
+  .preview {
+    container-type: size;
+  }
+
+  .frame {
+    width: min(100%, (100cqh - var(--demo-bar-h)) * 16 / 10);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .git {
+    transition: none;
+  }
+
+  .live {
+    animation: none;
+  }
+}
+
+/* The black shade the deck dims a card with (above its own content). */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: var(--deck-shade);
+  opacity: 0;
+  pointer-events: none;
+}
