@@ -1,38 +1,11 @@
+/* A dark title bar over the body, a 1px light border round both, no shadow. Every window is the same. */
 .window {
-  --bar-bg: var(--demo-bar-bg);
-  --bar-ink: var(--demo-bar-ink);
-  --dot-bg: var(--demo-dot-bg);
-  --line: var(--demo-line);
-  --body-bg: var(--demo-body-bg);
   position: relative;
   width: 100%;
   overflow: hidden;
+  border: 1px solid var(--card-line);
   border-radius: var(--demo-radius);
-  background: var(--body-bg);
-  box-shadow: var(--demo-shadow);
-  transition: transform var(--dur-demo-lift) var(--ease-demo-lift);
-}
-
-/* A hairline over the edge, so a dark window still reads on the ink card */
-.window::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px var(--line-light);
-  pointer-events: none;
-}
-
-.window[data-dark] {
-  --bar-bg: var(--demo-bar-bg-dark);
-  --bar-ink: var(--demo-bar-ink-dark);
-  --dot-bg: var(--demo-dot-bg-dark);
-  --line: var(--demo-line-dark);
-  --body-bg: var(--demo-body-bg-dark);
-}
-
-.window[data-lift] {
-  transform: translate3d(0, calc(var(--demo-lift) * -1), 0);
+  background: var(--demo-body-bg);
 }
 
 .bar {
@@ -41,12 +14,11 @@
   gap: var(--demo-dot-gap);
   height: var(--demo-bar-h);
   padding: 0 var(--demo-bar-pad);
-  border-bottom: 1px solid var(--line);
-  background: var(--bar-bg);
+  background: var(--demo-chrome);
   font-family: var(--font-mono);
   font-size: var(--demo-fs-label);
   letter-spacing: var(--tracking-label);
-  color: var(--bar-ink);
+  color: var(--demo-chrome-label);
   white-space: nowrap;
 }
 
@@ -55,7 +27,7 @@
   width: var(--demo-dot);
   height: var(--demo-dot);
   border-radius: 50%;
-  background: var(--dot-bg);
+  background: var(--demo-chrome-dot);
 }
 
 .label {
@@ -181,7 +153,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .window,
   .clip,
   .dimW,
   .dimH {

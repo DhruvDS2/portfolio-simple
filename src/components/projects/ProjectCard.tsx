@@ -1,7 +1,7 @@
 "use client";
 
 import NextLink from "next/link";
-import type { CSSProperties, KeyboardEvent, MouseEvent } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
 import { site } from "@content/site";
 import type { Card } from "./data";
 import { openProject } from "./panel-url";
@@ -23,8 +23,9 @@ const onKey = (e: KeyboardEvent<HTMLAnchorElement>, slug: string) => {
   openProject(slug);
 };
 
-// A solid card. Its name is the link that opens the project, stretched over the whole card; the GitHub link sits above
-// it. Hovering anywhere on the card plays its demo (data-demo-host). Each card stacks above the one before (z-index).
+// A light card: the demo window across the top, then the name, the sub line and the one-liner, then the footer. The name
+// is the link that opens the project, stretched over the whole card; the GitHub / Devpost link sits above it. Hovering
+// anywhere on the card plays its demo (data-demo-host). Each card stacks above the one before (z-index).
 // For the deck and the open/close: [data-card-title] holds only the title text, [data-card-window] is the demo window's
 // box, [data-card-shade] is the black shade the deck dims, and `className` is the deck's positioning.
 export function ProjectCard({
@@ -40,7 +41,8 @@ export function ProjectCard({
   className: string;
   ref: (el: HTMLElement | null) => void;
 }) {
-  const style = { "--tone": `var(--tone-${index + 1}, var(--ink))`, zIndex: index + 1 } as CSSProperties;
+  const sub = [card.subtitle, card.stackLine].filter(Boolean).join(" · ");
+  const link = card.repo ? { href: card.repo, label: ui.github } : card.devpost ? { href: card.devpost, label: ui.devpost } : null;
   return (
     <li
       ref={ref}
@@ -50,13 +52,12 @@ export function ProjectCard({
       data-slug={card.slug}
       data-cursor="view"
       className={`${css.card} ${className}`}
-      style={style}
+      style={{ zIndex: index + 1 }}
     >
-      <div className={css.text}>
-        <p className={css.top}>
-          <span>{card.kicker}</span>
-          {card.stackLine && <span>{card.stackLine}</span>}
-        </p>
+      <div aria-hidden="true" data-card-window className={css.window}>
+        {card.visual ? <ProjectDemo name={card.visual} clip={card.clip} tile={card.tile} fill /> : <span className={css.poster}>{card.title}</span>}
+      </div>
+      <div className={css.head}>
         <h3 className={css.name}>
           <NextLink
             href={`/projects/${card.slug}`}
@@ -75,35 +76,14 @@ export function ProjectCard({
             {ui.building}
           </p>
         )}
-        {card.subtitle && <p className={css.sub}>{card.subtitle}</p>}
-        {card.oneLiner && <p className={css.hook}>{card.oneLiner}</p>}
-        {card.description && <p className={css.desc}>{card.description}</p>}
-        {card.stats && (
-          <dl className={css.stats}>
-            {card.stats.map((stat) => (
-              <div key={stat.caption} className={css.stat}>
-                <dt className={css.statLabel}>{stat.caption}</dt>
-                <dd className={css.statValue}>{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        {sub && <p className={css.sub}>{sub}</p>}
       </div>
-      <div aria-hidden="true" className={css.preview}>
-        <div data-card-window className={css.frame}>
-          {card.visual ? <ProjectDemo name={card.visual} clip={card.clip} tile={card.tile} /> : <span className={css.poster}>{card.title}</span>}
-        </div>
-      </div>
+      {card.oneLiner && <p className={css.hook}>{card.oneLiner}</p>}
       <p className={css.foot}>
         <span className={css.hint}>{ui.clickToOpen}</span>
-        {card.repo && (
-          <a href={card.repo} target="_blank" rel="noopener noreferrer" data-cursor="open" className={css.git}>
-            {ui.github} <span aria-hidden="true">↗</span>
-          </a>
-        )}
-        {card.devpost && (
-          <a href={card.devpost} target="_blank" rel="noopener noreferrer" data-cursor="open" className={css.git}>
-            {ui.devpost} <span aria-hidden="true">↗</span>
+        {link && (
+          <a href={link.href} target="_blank" rel="noopener noreferrer" data-cursor="open" className={css.link}>
+            {link.label} <span aria-hidden="true">↗</span>
           </a>
         )}
       </p>

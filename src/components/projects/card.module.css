@@ -1,44 +1,60 @@
-/* A project card. The deck (deck.module.css .slot) places and sizes it; this lays out what is inside. */
+/* A project card. The deck (deck.module.css .slot) places it and gives it its height; the text under the window has a
+   fixed height (one-line name and sub line, a three-line one-liner, the footer), so the window takes what is left and is
+   the same size on every card. A size container: its height is the slot's, also where the slot only sets a min-height. */
 .card {
   position: relative;
+  container-type: size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-areas: "preview" "text" "foot";
-  row-gap: var(--deck-row-gap);
-  padding: var(--deck-pad);
-  border-radius: var(--deck-radius);
-  background: var(--tone);
-  box-shadow: inset 0 0 0 1px var(--line-light);
-  color: var(--text-on-dark);
-  font-family: var(--font-apple);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "window" "head" "hook" "foot";
+  row-gap: var(--card-gap);
+  padding: var(--card-pad);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+  color: var(--card-ink);
+  font-family: var(--font-card);
 }
 
-.text {
-  grid-area: text;
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
+.window {
+  grid-area: window;
+  height: calc(var(--card-window-phone) * (100cqh + 2 * var(--card-pad)));
+  min-height: 0;
+  border-radius: var(--demo-radius);
 }
 
-.top {
+/* No demo: the title on a plain window-sized block. */
+.poster {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: 1px solid var(--card-line);
+  border-radius: inherit;
+  background: var(--tile-default);
+  color: var(--tile-ink-on-light);
+  font-size: var(--card-name);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--card-name-tracking);
+}
+
+/* The name, "● Currently building" after it, and the sub line under them. Where the badge can't fit beside the name
+   (narrow phones) it takes the sub line's place, so the block keeps its height. */
+.head {
+  grid-area: head;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-meta);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--deck-meta);
+  align-items: baseline;
+  gap: var(--card-sub-gap) var(--card-badge-gap);
+  min-width: 0;
 }
 
 .name {
-  padding-top: var(--deck-name-gap);
-  font-size: var(--deck-name-phone);
+  font-size: var(--card-name);
   font-weight: var(--fw-semibold);
-  letter-spacing: var(--deck-name-tracking);
-  line-height: 1.02;
+  letter-spacing: var(--card-name-tracking);
+  line-height: var(--card-name-lh);
+  white-space: nowrap;
 }
 
 /* The name's link covers the whole card, so a click anywhere outside the GitHub link opens the project. */
@@ -47,7 +63,7 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  border-radius: var(--deck-radius);
+  border-radius: var(--card-radius);
 }
 
 .open:focus-visible {
@@ -59,27 +75,25 @@
   outline-offset: var(--focus-width);
 }
 
+.building,
+.sub {
+  font-size: var(--card-sub);
+  line-height: var(--card-sub-lh);
+  white-space: nowrap;
+}
+
 .building {
   display: inline-flex;
-  align-self: flex-start;
   align-items: center;
-  gap: 0.6em;
-  margin-top: var(--space-2);
-  padding: 0.5em 0.95em;
-  border: 1px solid var(--tile-live);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: var(--deck-building-fs-sm);
-  letter-spacing: var(--tracking-label);
-  line-height: 1;
-  text-transform: uppercase;
+  gap: var(--card-live-gap);
+  font-weight: var(--fw-medium);
 }
 
 .live {
-  width: 0.6em;
+  width: var(--card-live-dot);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--tile-live);
+  background: var(--card-live);
   animation: live var(--ticker-pulse) ease-in-out infinite;
 }
 
@@ -89,213 +103,86 @@
   }
 }
 
-.building ~ .sub {
-  display: none;
-}
-
 .sub {
-  margin-top: var(--space-1);
-  font-size: var(--deck-fs-sub);
-  color: var(--deck-sub);
+  flex-basis: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--card-muted);
 }
 
+@container (width < 20rem) {
+  .building {
+    flex-basis: 100%;
+  }
+
+  .building + .sub {
+    display: none;
+  }
+}
+
+/* Always three lines tall, whatever the text, and never more than three. */
 .hook {
-  margin-top: var(--space-3);
-  font-size: var(--deck-fs-hook-phone);
-  line-height: var(--deck-lh-hook);
-  color: var(--deck-hook);
-}
-
-.desc {
-  max-width: var(--deck-desc-w);
-  margin-top: var(--space-2);
-  font-family: var(--font-body);
-  font-size: var(--deck-fs-desc);
-  line-height: var(--deck-lh-desc);
-  color: var(--deck-desc);
-}
-
-/* The stat row: hairlines above and below, a divider between cells and none outside, equal columns. */
-.stats {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  margin-top: var(--deck-stats-gap);
-  border-block: 1px solid var(--deck-stat-line);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--deck-stat-pad-y) var(--deck-stat-pad-x);
-}
-
-.stat:first-child {
-  padding-left: 0;
-}
-
-.stat + .stat {
-  border-left: 1px solid var(--deck-stat-line);
-}
-
-.statValue {
-  order: -1;
-  font-size: var(--deck-stat-fs-phone);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-apple-title);
-  line-height: 1.1;
-}
-
-.statLabel {
-  font-family: var(--font-mono);
-  font-size: var(--deck-fs-meta);
-  letter-spacing: var(--tracking-label);
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: var(--deck-stat-label);
+  grid-area: hook;
+  display: -webkit-box;
+  align-self: start;
+  height: calc(var(--card-hook-lines) * var(--card-hook-lh) * 1em);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--card-hook-lines);
+  line-clamp: var(--card-hook-lines);
+  font-size: var(--card-hook);
+  line-height: var(--card-hook-lh);
 }
 
 .foot {
   grid-area: foot;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--deck-line);
-  font-size: var(--deck-fs-foot);
+  padding-top: var(--card-foot-pad);
+  border-top: 1px solid var(--card-rule);
+  font-size: var(--card-foot);
+  line-height: var(--card-foot-lh);
+  white-space: nowrap;
 }
 
 .hint {
-  color: var(--deck-foot);
+  color: var(--card-muted);
 }
 
-.git {
+.link {
   position: relative;
   z-index: 2;
-  color: var(--text-on-dark);
   transition: opacity var(--t-fast) var(--ease);
 }
 
-.git:hover {
-  opacity: 0.8;
+.link:hover {
+  opacity: 0.7;
 }
 
-.git:focus-visible {
-  outline: var(--focus-width) solid var(--accent-light);
+.link:focus-visible {
+  outline: var(--focus-width) solid var(--accent-base);
   outline-offset: var(--focus-width);
 }
 
-/* The demo window (a bar plus a 16:10 body), centred. Where the card has a fixed height the preview is a size container
-   and the window shrinks to fit its height. */
-.preview {
-  grid-area: preview;
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  min-height: 0;
-}
-
-.frame {
-  width: 100%;
-}
-
-/* Too short for a readable window (the shortest phones): no window. */
-@container (max-height: 6rem) {
-  .frame {
-    display: none;
-  }
-}
-
-/* No demo: the title on a poster the window's size. */
-.poster {
-  display: grid;
-  place-items: center;
-  box-sizing: content-box;
-  aspect-ratio: 16 / 10;
-  padding-block: calc(var(--demo-bar-h) / 2);
-  border-radius: var(--demo-radius);
-  background: var(--deck-preview-bg);
-  font-size: var(--deck-name-phone);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--deck-name-tracking);
-}
-
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .card {
-    grid-template-rows: minmax(0, 1fr) auto auto;
-  }
-
-  .preview {
-    container-type: size;
-  }
-
-  .frame {
-    width: min(100%, (100cqh - var(--demo-bar-h)) * 16 / 10);
-  }
-
-  /* The phone card is capped to fit between the heading and the pill: too short for the window plus these. They show on
-     the desktop card and wherever the card is not capped (reduced motion, no JS). */
-  .desc,
-  .stats {
-    display: none;
-  }
-}
-
+/* Desktop: the window fills everything above the text; the name and sub line on the left, the one-liner on the right. */
 @media (min-width: 900px) and (orientation: landscape) {
-  .building {
-    margin-top: var(--space-3);
-    font-size: var(--deck-building-fs);
-  }
-
-  .building ~ .sub {
-    display: block;
-  }
-
   .card {
-    grid-template-columns: minmax(0, 1fr) var(--deck-preview-w);
-    grid-template-rows: minmax(0, 1fr) auto;
-    grid-template-areas: "text preview" "foot preview";
-    column-gap: var(--deck-pad);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas: "window window" "head hook" "foot foot";
+    column-gap: var(--card-col-gap);
   }
 
-  .name {
-    margin-top: auto;
-    font-size: var(--deck-name);
-  }
-
-  .poster {
-    font-size: var(--deck-name);
-  }
-
-  .hook {
-    font-size: var(--deck-fs-hook);
-  }
-
-  .desc {
-    display: block;
-  }
-
-  .stats {
-    display: grid;
-  }
-
-  .statValue {
-    font-size: var(--deck-stat-fs);
-  }
-
-  .preview {
-    container-type: size;
-  }
-
-  .frame {
-    width: min(100%, (100cqh - var(--demo-bar-h)) * 16 / 10);
+  .window {
+    height: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .git {
+  .link {
     transition: none;
   }
 

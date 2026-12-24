@@ -33,7 +33,7 @@ const showDetail = (shown: boolean) => {
 };
 
 // At rest the body shows one still frame at stillT. Hovering the nearest [data-demo-host] (else the window) plays it from
-// there and lifts the window; leaving resets it. Touch devices and the phone layout autoplay at ≥ 50% in view. Nothing
+// there; leaving resets it. Touch devices and the phone layout autoplay at ≥ 50% in view. Nothing
 // plays offscreen or with reduced motion, and the rAF runs only while playing. Without a visual it is the placeholder.
 // A clip plays the same way from its start, and fetches nothing until it first plays.
 // With `open` set it is a project's detail window: it plays while open (with reduced motion only once ▶ is pressed),
@@ -43,7 +43,6 @@ const showDetail = (shown: boolean) => {
 // With `fill` set it fills its parent's box (the body takes the height under the bar) instead of keeping a 16:10 body.
 export function DemoWindow({
   label,
-  dark,
   visual,
   clip,
   open,
@@ -51,7 +50,6 @@ export function DemoWindow({
   fill,
 }: {
   label: string;
-  dark?: boolean;
   visual?: Visual;
   clip?: Clip;
   open?: boolean;
@@ -203,9 +201,7 @@ export function DemoWindow({
     <div
       ref={root}
       aria-hidden={!detail || undefined}
-      data-dark={dark || undefined}
       data-fill={fill || undefined}
-      data-lift={(!detail && hovered && playing) || undefined}
       data-playing={playing || undefined}
       className={s.window}
     >
