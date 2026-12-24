@@ -559,7 +559,7 @@
 :root {
   --life-h3: calc(2.375rem * 1.15);                     /* row headings, Instrument Serif; TITLES: × 1.15 on phones, × 1.35 on desktop */
   --section-kicker: calc(var(--fs-label) * 1.15);       /* the kicker over a section title; × 1.3 on desktop */
-  --life-caption: 0.625rem;                             /* photo captions, mono 10px */
+  --life-caption: 0.59375rem;                           /* photo corner labels, mono 9.5px */
   --life-caption-color: var(--paper);
   --life-caption-shadow: 0 1px 0.5rem color-mix(in srgb, var(--ink) 45%, transparent);
   --life-radius: 1rem;                                  /* photo tiles */
@@ -726,8 +726,8 @@
   /* Life: a hovered or tapped photo lifts, and a small card pops in under it */
   --life-lift: 0.625rem;
   --life-lift-scale: 1.05;
-  --life-lift-dur: 500ms;
-  --life-lift-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --life-lift-dur: 300ms;
+  --life-lift-ease: var(--ease);                          /* cubic-bezier(0.7, 0, 0.3, 1) */
   --life-lift-shadow: 0 1.75rem 2.75rem -1rem color-mix(in srgb, var(--ink) 50%, transparent);
   --life-lift-room: 1.5rem;                               /* row viewport padding above, so a lifted photo is not clipped */
   --life-pop-room: 9.375rem;                               /* and below, for the card (the next row is pulled up by the same) */
@@ -1028,6 +1028,15 @@
 
 /* PORTFOLIO V2 · lane C: Life rows (new tokens go here; phone values in the phone block below) */
 :root {
+  --life-caption-tracking: 0.14em;
+  --life-caption-x: 0.75rem;                            /* the corner label: 12px from the photo's left edge */
+  --life-caption-y: 0.625rem;                           /* and 10px from its bottom */
+  --life-grab: 6;                                       /* px of mostly horizontal movement before a row is grabbed */
+  --life-fling-max: 4000;                               /* px/s: the release velocity a fling starts from is capped here */
+  --life-fling-decay: 325ms;                            /* fling momentum falls to 1/e of its speed every this long */
+  --life-fling-rest: 10;                                /* px/s: below this the fling has settled */
+  --life-resume-delay: 1500ms;                          /* after a drag, fling or wheel settles, the drift waits this long */
+  --life-resume-ramp: 800ms;                            /* then ramps back up over this, on --ease */
 }
 
 @media not all and (min-width: 900px) and (orientation: landscape) {
