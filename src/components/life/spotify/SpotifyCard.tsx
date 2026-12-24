@@ -93,8 +93,8 @@ export function SpotifyCard() {
   const nap = state.status === "nap" || (state.status === "ok" && !hero);
 
   return (
-    <div ref={ref} className={s.widget}>
-      <div className={s.card} aria-busy={state.status === "loading"}>
+    <div className={s.widget}>
+      <div ref={ref} className={s.card} aria-busy={state.status === "loading"}>
         {state.status === "loading" && <span className="sr-only">{copy.loading}</span>}
         {nap && <p className={s.nap}>{copy.nap}</p>}
         {state.status === "ok" && hero && (
