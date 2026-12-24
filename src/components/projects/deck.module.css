@@ -100,7 +100,8 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 var(--space-3);
-  font-family: var(--font-mono);
+  font-family: var(--font-card);
+  font-weight: var(--fw-medium);
   font-size: var(--deck-fs-meta);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;

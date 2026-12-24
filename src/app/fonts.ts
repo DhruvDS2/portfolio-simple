@@ -1,8 +1,8 @@
-import { Cormorant_Garamond, Hedvig_Letters_Serif, Imperial_Script, Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Cormorant_Garamond, Geist, Hedvig_Letters_Serif, Imperial_Script, Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
 
 // FINAL v2 type, self-hosted by next/font with display: swap and metric-matched fallbacks (the swap never shifts layout).
 // Display: Instrument Serif (regular + italic). Body: Hedvig Letters Serif. Buttons and pills: Inter Tight. Labels and nav: JetBrains Mono. Project cards and the
-// panel use the Apple system stack (--font-apple in design/tokens.css), which needs no download.
+// panel use the Apple system stack (--font-apple in design/tokens.css), which needs no download; the card's kicker / stack line is Geist 500 (--font-card).
 const instrument = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
@@ -26,5 +26,6 @@ const cormorant = Cormorant_Garamond({
 const hedvig = Hedvig_Letters_Serif({ subsets: ["latin"], axes: ["opsz"], variable: "--font-hedvig", display: "swap", adjustFontFallback: true });
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap", adjustFontFallback: true });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap", adjustFontFallback: true });
+const geist = Geist({ subsets: ["latin"], weight: "500", variable: "--font-geist", display: "swap", adjustFontFallback: true });
 
-export const fontVariables = `${instrument.variable} ${imperial.variable} ${cormorant.variable} ${hedvig.variable} ${interTight.variable} ${jetbrainsMono.variable}`;
+export const fontVariables = `${instrument.variable} ${imperial.variable} ${cormorant.variable} ${hedvig.variable} ${interTight.variable} ${jetbrainsMono.variable} ${geist.variable}`;
