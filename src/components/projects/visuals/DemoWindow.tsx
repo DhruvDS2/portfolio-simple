@@ -33,28 +33,27 @@ const showDetail = (shown: boolean) => {
 };
 
 // At rest the body shows one still frame at stillT. Hovering the nearest [data-demo-host] (else the window) plays it from
-// there; leaving resets it. Touch devices and the phone layout autoplay at ≥ 50% in view. Nothing
+// there and lifts the window; leaving resets it. Touch devices and the phone layout autoplay at ≥ 50% in view. Nothing
 // plays offscreen or with reduced motion, and the rAF runs only while playing. Without a visual it is the placeholder.
 // A clip plays the same way from its start, and fetches nothing until it first plays.
 // With `open` set it is a project's detail window: it plays while open (with reduced motion only once ▶ is pressed),
 // the bar's ⏸ / ▶ toggles it, and closing puts the clip back on its poster at 0:00.
 // With `tile` set it is a card window: the body is the project's tile, which plays its illustration, or crossfades to the
 // clip and back; on hover devices blueprint lines give the body's real size.
-// With `fill` set it fills its parent's box (the body takes the height under the bar) instead of keeping a 16:10 body.
 export function DemoWindow({
   label,
+  dark,
   visual,
   clip,
   open,
   tile,
-  fill,
 }: {
   label: string;
+  dark?: boolean;
   visual?: Visual;
   clip?: Clip;
   open?: boolean;
   tile?: TileText & { art: VisualName };
-  fill?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -201,7 +200,8 @@ export function DemoWindow({
     <div
       ref={root}
       aria-hidden={!detail || undefined}
-      data-fill={fill || undefined}
+      data-dark={dark || undefined}
+      data-lift={(!detail && hovered && playing) || undefined}
       data-playing={playing || undefined}
       className={s.window}
     >
