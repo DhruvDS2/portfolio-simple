@@ -1026,9 +1026,11 @@
 :root {
   --card-radius: 1.25rem;
   --card-pad: 1rem;              /* phone; desktop below */
-  --card-gap: 0.75rem;           /* between the window, the name block, the one-liner and the footer */
+  --card-gap: 0.6875rem;         /* between the window, the name block, the one-liner and the footer */
   --card-col-gap: 2rem;          /* desktop: the name column to the one-liner column */
   --card-window-phone: 0.44;     /* phone: the window's share of the card's height */
+  --card-min-h-phone: 396px;     /* phone: the shortest card that fits it all: (2 pads + 3 gaps + text = 221.6px) / (1 - 0.44);
+                                    the deck's floor for its height cap */
   --card-name: 2.3125rem;        /* 37px */
   --card-name-tracking: -0.04em;
   --card-name-lh: 1.02;

@@ -1,4 +1,4 @@
-/* Three columns and three rows. A tall tile (a phone card) puts the illustration in the middle row, between the top and
+/* Three columns and three rows. A phone-sized or tall tile puts the illustration in the middle row, between the top and
    bottom lines; a wide one (the desktop card) puts it in the middle column, between the left and right corners. The
    illustration is a size container and every piece of it is sized from --u (cq of that box), so it always fits there. */
 .tile {
@@ -101,7 +101,7 @@
   container-type: size;
 }
 
-@container (aspect-ratio > 2) {
+@container (aspect-ratio > 2) and (width > 40rem) {
   .tagline {
     grid-area: 1 / 3;
   }
