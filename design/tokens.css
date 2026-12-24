@@ -1048,6 +1048,7 @@
   --card-foot-pad: 0.75rem;      /* the footer's hairline to its text */
   --card-muted: color-mix(in srgb, var(--card-ink) 60%, transparent); /* 5.3:1 on --card-bg */
   --card-rule: color-mix(in srgb, var(--card-ink) 20%, transparent);
+  --card-kicker: 0.625rem;       /* desktop: the mono kicker over the text column */
 }
 
 @media (min-width: 900px) and (orientation: landscape) {
@@ -1056,6 +1057,7 @@
     --card-pad: 1.75rem;
     --card-gap: 1.25rem;
     --card-name: 3.75rem;        /* 60px at 1512 × 982 */
+    --card-window-w: 48%;        /* the window's column, on the right */
     --card-sub: 0.9375rem;
     --card-hook: 1.0625rem;
   }

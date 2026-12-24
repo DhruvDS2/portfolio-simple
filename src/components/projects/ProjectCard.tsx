@@ -23,7 +23,8 @@ const onKey = (e: KeyboardEvent<HTMLAnchorElement>, slug: string) => {
   openProject(slug);
 };
 
-// A light card: the demo window across the top, then the name, the sub line and the one-liner, then the footer. The name
+// A light card. Phone: the demo window on top, then the name, the sub line, the one-liner and the footer. Desktop: the
+// kicker, name, sub line, one-liner and footer on the left, the window on the right. The name
 // is the link that opens the project, stretched over the whole card; the GitHub / Devpost link sits above it. Hovering
 // anywhere on the card plays its demo (data-demo-host). Each card stacks above the one before (z-index).
 // For the deck and the open/close: [data-card-title] holds only the title text, [data-card-window] is the demo window's
@@ -54,6 +55,7 @@ export function ProjectCard({
       className={`${css.card} ${className}`}
       style={{ zIndex: index + 1 }}
     >
+      {card.kicker && <p className={css.kicker}>{card.kicker}</p>}
       <div aria-hidden="true" data-card-window className={css.window}>
         {card.visual ? <ProjectDemo name={card.visual} clip={card.clip} tile={card.tile} fill /> : <span className={css.poster}>{card.title}</span>}
       </div>

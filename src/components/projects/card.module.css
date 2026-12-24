@@ -1,6 +1,7 @@
-/* A project card. The deck (deck.module.css .slot) places it and gives it its height; the text under the window has a
-   fixed height (one-line name and sub line, a three-line one-liner, the footer), so the window takes what is left and is
-   the same size on every card. A size container: its height is the slot's, also where the slot only sets a min-height. */
+/* A project card. The deck (deck.module.css .slot) places it and gives it its height. Phone: the text under the window has
+   a fixed height (one-line name and sub line, a three-line one-liner, the footer), so the window takes what is left. Desktop:
+   the window fills the right column. Either way it is the same size on every card. A size container: its height is the
+   slot's, also where the slot only sets a min-height. */
 .card {
   position: relative;
   container-type: size;
@@ -22,6 +23,17 @@
   height: calc(var(--card-window-phone) * (100cqh + 2 * var(--card-pad)));
   min-height: 0;
   border-radius: var(--demo-radius);
+}
+
+/* Desktop only: the kicker at the top of the text column. */
+.kicker {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: var(--card-kicker);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--card-sub-lh);
+  text-transform: uppercase;
+  color: var(--card-muted);
 }
 
 /* No demo: the title on a plain window-sized block. */
@@ -167,13 +179,19 @@
   outline-offset: var(--focus-width);
 }
 
-/* Desktop: the window fills everything above the text; the name and sub line on the left, the one-liner on the right. */
+/* Desktop: the kicker at the top of the text column, the name, sub line and one-liner at its foot, the footer under them,
+   and the window filling the right column. */
 @media (min-width: 900px) and (orientation: landscape) {
   .card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    grid-template-areas: "window window" "head hook" "foot foot";
+    grid-template-columns: minmax(0, 1fr) var(--card-window-w);
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "kicker window" ". window" "head window" "hook window" "foot window";
     column-gap: var(--card-col-gap);
+  }
+
+  .kicker {
+    display: block;
+    grid-area: kicker;
   }
 
   .window {
