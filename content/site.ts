@@ -420,7 +420,7 @@ export const site = {
       featured: true,
       status: "shipped",
       oneLiner: "Multi-agent system that makes insurance policy changes in a legacy admin panel, checks its own work, and escalates to a human when unsure (built for Pace).",
-      role: "TODO",
+      role: "Solo build",
       stack: ["Python", "FastAPI", "SQLite", "Playwright", "Anthropic API", "React", "TypeScript", "Vite", "Bun"],
       links: [{ label: "GitHub", href: "https://github.com/DhruvDS2/endorse" }],
       media: ph("endorse.jpg", "Endorse"),
@@ -429,13 +429,15 @@ export const site = {
       tags: ["Python", "FastAPI", "Playwright", "Anthropic API", "React"],
       repo: "https://github.com/DhruvDS2/endorse",
       demoUrl: "TODO",
-      problem: "", built: "", howItWorks: "",
+      problem: "Mid-term changes to an insurance policy, such as a new address or an added driver, arrive by email. Someone reads it, checks the written procedure and retypes the change into a legacy admin system with no usable API. Browser agents that try this can write the same change twice or report success on a change that never landed.", // DhruvDS2/endorse sops/address_change.md, sops/add_driver.md @ f012154; duplicate writes: README.md:43 (baseline 9)
+      built: "An agent that takes a policy-change email through to a verified change. Claude turns the email into a request with a confidence per field, the agent checks it against five procedures and a servicing manual, makes the change in PolicyDesk 2004, a mock legacy panel, through a browser, and reads it back before closing. Unclear fields and rule blocks go to a person. Synthetic data only.", // README.md:10, :55, :69, :72 @ f012154
+      howItWorks: "No part grades its own work. A Reader plans the change, old value to new, without editing anything, and a Writer types exactly that plan. Plain code then presses Bind & Issue and compares a fresh-session read-back with the plan, so a fake success or fake failure from the panel can't close the case. A separate Judge logs in on its own and audits the result without seeing anyone's reasoning.", // README.md:14–17, :21, :27–28, :48 @ f012154
       results: [
         { value: "120 / 120", caption: "policy changes correct vs 28 / 40 for a baseline agent" }, // DhruvDS2/endorse README.md:39 @ f5a16d6: "120/120 (3 runs each)" vs baseline "28/40 (1 run each)"
         { value: "36 / 36", caption: "correct under injected faults vs 12 / 36 for the baseline" }, // README.md:41 @ f5a16d6: fault lab, 6 cases × 6 faults, "36/36" vs "12/36"
         { value: "$0.033", caption: "per verified change vs $0.063 for the baseline" }, // README.md:46 @ f5a16d6: cost per verified change, original 40, agent only, intake excluded
       ],
-      next: "",
+      next: "The unseen hard set: on 20 held-out cases Endorse ties the single-loop baseline at 10/20 and made 15 changes nobody asked for, so that's the next thing to fix.", // README.md:40 (hard set 10/20 vs 10/20), :42 (15 changes nobody asked for), :31 (the single-loop baseline) @ f012154
     },
     {
       slug: "arguslabs",
