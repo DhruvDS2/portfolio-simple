@@ -40,6 +40,7 @@ const showDetail = (shown: boolean) => {
 // the bar's ⏸ / ▶ toggles it, and closing puts the clip back on its poster at 0:00.
 // With `tile` set it is a card window: the body is the project's tile, which plays its illustration, or crossfades to the
 // clip and back; on hover devices blueprint lines give the body's real size.
+// With `fill` set it fills its parent's box (the body takes the height under the bar) instead of keeping a 16:10 body.
 export function DemoWindow({
   label,
   dark,
@@ -47,6 +48,7 @@ export function DemoWindow({
   clip,
   open,
   tile,
+  fill,
 }: {
   label: string;
   dark?: boolean;
@@ -54,6 +56,7 @@ export function DemoWindow({
   clip?: Clip;
   open?: boolean;
   tile?: TileText & { art: VisualName };
+  fill?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -201,6 +204,7 @@ export function DemoWindow({
       ref={root}
       aria-hidden={!detail || undefined}
       data-dark={dark || undefined}
+      data-fill={fill || undefined}
       data-lift={(!detail && hovered && playing) || undefined}
       data-playing={playing || undefined}
       className={s.window}

@@ -14,11 +14,11 @@ const still = (name: VisualName) => () => <DemoWindow label={labels[name]} dark=
 const live =
   (name: VisualName) =>
   ({ default: visual }: { default: Visual }) =>
-    function Demo({ open }: { open?: boolean }) {
-      return <DemoWindow label={labels[name]} dark={name === DARK} visual={visual} open={open} />;
+    function Demo({ open, fill }: { open?: boolean; fill?: boolean }) {
+      return <DemoWindow label={labels[name]} dark={name === DARK} visual={visual} open={open} fill={fill} />;
     };
 
-const demos: Record<VisualName, ComponentType<{ open?: boolean }>> = {
+const demos: Record<VisualName, ComponentType<{ open?: boolean; fill?: boolean }>> = {
   assay: dynamic(() => import("./Assay").then(live("assay")), { ssr: false, loading: still("assay") }),
   kindling: dynamic(() => import("./Kindling").then(live("kindling")), { ssr: false, loading: still("kindling") }),
   phonegym: dynamic(() => import("./PhoneGym").then(live("phonegym")), { ssr: false, loading: still("phonegym") }),
@@ -29,9 +29,9 @@ const demos: Record<VisualName, ComponentType<{ open?: boolean }>> = {
 
 // A card shows its tile (and clip); the open project plays its clip, else its code visual, which only loads there.
 // A project still being built has neither yet, so its open view shows the tile too.
-export function ProjectDemo({ name, clip, open, tile }: { name: VisualName; clip?: Clip; open?: boolean; tile?: TileText }) {
-  if (tile) return <DemoWindow label={labels[name]} dark={name === DARK} clip={clip} tile={{ ...tile, art: name }} open={open} />;
-  if (clip) return <DemoWindow label={labels[name]} dark={name === DARK} clip={clip} open={open} />;
+export function ProjectDemo({ name, clip, open, tile, fill }: { name: VisualName; clip?: Clip; open?: boolean; tile?: TileText; fill?: boolean }) {
+  if (tile) return <DemoWindow label={labels[name]} dark={name === DARK} clip={clip} tile={{ ...tile, art: name }} open={open} fill={fill} />;
+  if (clip) return <DemoWindow label={labels[name]} dark={name === DARK} clip={clip} open={open} fill={fill} />;
   const Demo = demos[name];
-  return <Demo open={open} />;
+  return <Demo open={open} fill={fill} />;
 }

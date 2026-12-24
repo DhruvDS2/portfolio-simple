@@ -86,6 +86,22 @@
   aspect-ratio: 16 / 10;
 }
 
+.window[data-fill] {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.window[data-fill] .bar {
+  flex: none;
+}
+
+.window[data-fill] .body {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
 .canvas,
 .video {
   position: absolute;
